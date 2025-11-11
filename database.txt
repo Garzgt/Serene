@@ -1,0 +1,391 @@
+-- ============================================
+-- SERENE: Web-Based Guidance Counseling System
+-- DATABASE SCHEMA - TABLES ONLY
+-- PamSU-Sto. Tomas Campus
+-- ============================================
+
+CREATE DATABASE IF NOT EXISTS serene_db;
+USE serene_db;
+
+SET NAMES utf8mb4;
+SET FOREIGN_KEY_CHECKS = 0;
+
+-- ============================================
+-- Table: tbl_users
+-- ============================================
+DROP TABLE IF EXISTS tbl_users;
+CREATE TABLE tbl_users (
+    user_id INT PRIMARY KEY AUTO_INCREMENT,
+    email VARCHAR(100) UNIQUE NOT NULL,
+    password VARCHAR(255) NOT NULL,
+    role ENUM('student', 'counselor', 'admin') NOT NULL DEFAULT 'student',
+    first_name VARCHAR(50) NOT NULL,
+    last_name VARCHAR(50) NOT NULL,
+    middle_name VARCHAR(50) DEFAULT NULL,
+    contact_number VARCHAR(15) DEFAULT NULL,
+    profile_picture VARCHAR(255) DEFAULT NULL,
+    status ENUM('active', 'inactive', 'suspended') DEFAULT 'active',
+    reset_token VARCHAR(64) DEFAULT NULL,
+    reset_token_expiry DATETIME DEFAULT NULL,
+    email_verified BOOLEAN DEFAULT FALSE,
+    email_verification_token VARCHAR(64) DEFAULT NULL,
+    last_login DATETIME DEFAULT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    INDEX idx_email (email),
+    INDEX idx_role (role),
+    INDEX idx_status (status)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- ============================================
+-- Table: tbl_students
+-- ============================================
+DROP TABLE IF EXISTS tbl_students;
+CREATE TABLE tbl_students (
+    student_id INT PRIMARY KEY AUTO_INCREMENT,
+    user_id INT NOT NULL UNIQUE,
+    student_number VARCHAR(20) UNIQUE NOT NULL,
+    course VARCHAR(100) NOT NULL,
+    year_level ENUM('1', '2', '3', '4', '5') NOT NULL,
+    section VARCHAR(10) NOT NULL,
+    date_of_birth DATE DEFAULT NULL,
+    gender ENUM('Male', 'Female', 'Other', 'Prefer not to say') DEFAULT NULL,
+    address TEXT DEFAULT NULL,
+    city VARCHAR(100) DEFAULT NULL,
+    province VARCHAR(100) DEFAULT NULL,
+    zip_code VARCHAR(10) DEFAULT NULL,
+    emergency_contact_name VARCHAR(100) DEFAULT NULL,
+    emergency_contact_number VARCHAR(15) DEFAULT NULL,
+    emergency_contact_relationship VARCHAR(50) DEFAULT NULL,
+    parent_guardian_name VARCHAR(100) DEFAULT NULL,
+    parent_guardian_contact VARCHAR(15) DEFAULT NULL,
+    agreed_to_confidentiality BOOLEAN DEFAULT FALSE,
+    confidentiality_agreed_at DATETIME DEFAULT NULL,
+    enrollment_status ENUM('Enrolled', 'Not Enrolled', 'Graduated', 'Dropped') DEFAULT 'Enrolled',
+    scholarship_status VARCHAR(100) DEFAULT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    FOREIGN KEY (user_id) REFERENCES tbl_users(user_id) ON DELETE CASCADE,
+    INDEX idx_student_number (student_number),
+    INDEX idx_user_id (user_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- ============================================
+-- Table: tbl_counselors
+-- ============================================
+DROP TABLE IF EXISTS tbl_counselors;
+CREATE TABLE tbl_counselors (
+    counselor_id INT PRIMARY KEY AUTO_INCREMENT,
+    user_id INT NOT NULL UNIQUE,
+    employee_number VARCHAR(20) UNIQUE,
+    specialization VARCHAR(100) DEFAULT NULL,
+    license_number VARCHAR(50) DEFAULT NULL,
+    department VARCHAR(100) DEFAULT NULL,
+    position VARCHAR(100) DEFAULT 'Guidance Counselor',
+    availability_status ENUM('available', 'busy', 'unavailable') DEFAULT 'available',
+    office_location VARCHAR(100) DEFAULT NULL,
+    consultation_hours TEXT DEFAULT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    FOREIGN KEY (user_id) REFERENCES tbl_users(user_id) ON DELETE CASCADE,
+    INDEX idx_user_id (user_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- ============================================
+-- Table: tbl_mental_health_assessments
+-- ============================================
+DROP TABLE IF EXISTS tbl_mental_health_assessments;
+CREATE TABLE tbl_mental_health_assessments (
+    assessment_id INT PRIMARY KEY AUTO_INCREMENT,
+    student_id INT NOT NULL,
+    assessment_type ENUM('PHQ-9', 'GAD-7') NOT NULL,
+    q1 TINYINT NOT NULL,
+    q2 TINYINT NOT NULL,
+    q3 TINYINT NOT NULL,
+    q4 TINYINT NOT NULL,
+    q5 TINYINT NOT NULL,
+    q6 TINYINT NOT NULL,
+    q7 TINYINT NOT NULL,
+    q8 TINYINT DEFAULT NULL,
+    q9 TINYINT DEFAULT NULL,
+    total_score INT NOT NULL,
+    severity_level ENUM('Minimal', 'Mild', 'Moderate', 'Moderately Severe', 'Severe') NOT NULL,
+    sent_to_counselor BOOLEAN DEFAULT FALSE,
+    reviewed_by_counselor INT DEFAULT NULL,
+    reviewed_at DATETIME DEFAULT NULL,
+    counselor_remarks TEXT DEFAULT NULL,
+    status ENUM('pending', 'reviewed', 'forwarded') DEFAULT 'pending',
+    submitted_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (student_id) REFERENCES tbl_students(student_id) ON DELETE CASCADE,
+    FOREIGN KEY (reviewed_by_counselor) REFERENCES tbl_counselors(counselor_id) ON DELETE SET NULL,
+    INDEX idx_student_id (student_id),
+    INDEX idx_status (status)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- ============================================
+-- Table: tbl_student_concerns
+-- ============================================
+DROP TABLE IF EXISTS tbl_student_concerns;
+CREATE TABLE tbl_student_concerns (
+    concern_id INT PRIMARY KEY AUTO_INCREMENT,
+    student_id INT NOT NULL,
+    assigned_counselor_id INT DEFAULT NULL,
+    concern_type ENUM('Academic', 'Personal', 'Social', 'Family', 'Financial', 'Mental Health', 'Career', 'Relationship', 'Others') NOT NULL,
+    concern_title VARCHAR(200) DEFAULT NULL,
+    description TEXT NOT NULL,
+    urgency ENUM('Low', 'Medium', 'High', 'Critical') DEFAULT 'Low',
+    preferred_response ENUM('Chat', 'Call', 'Face-to-face', 'Email') DEFAULT 'Face-to-face',
+    status ENUM('Pending', 'In Progress', 'Resolved', 'Closed', 'Cancelled') DEFAULT 'Pending',
+    priority TINYINT DEFAULT 0,
+    counselor_notes TEXT DEFAULT NULL,
+    resolution_notes TEXT DEFAULT NULL,
+    resolved_at DATETIME DEFAULT NULL,
+    submitted_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    FOREIGN KEY (student_id) REFERENCES tbl_students(student_id) ON DELETE CASCADE,
+    FOREIGN KEY (assigned_counselor_id) REFERENCES tbl_counselors(counselor_id) ON DELETE SET NULL,
+    INDEX idx_student_id (student_id),
+    INDEX idx_status (status)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- ============================================
+-- Table: tbl_appointments
+-- ============================================
+DROP TABLE IF EXISTS tbl_appointments;
+CREATE TABLE tbl_appointments (
+    appointment_id INT PRIMARY KEY AUTO_INCREMENT,
+    student_id INT NOT NULL,
+    counselor_id INT DEFAULT NULL,
+    appointment_date DATE NOT NULL,
+    appointment_time TIME NOT NULL,
+    appointment_type ENUM('Initial Consultation', 'Follow-up', 'Crisis Intervention', 'Academic Advising', 'Career Counseling', 'Others') DEFAULT 'Initial Consultation',
+    reason TEXT NOT NULL,
+    meeting_mode ENUM('Face-to-face', 'Online', 'Phone Call') DEFAULT 'Face-to-face',
+    meeting_link VARCHAR(255) DEFAULT NULL,
+    status ENUM('Pending', 'Approved', 'Rejected', 'Completed', 'Cancelled', 'No Show') DEFAULT 'Pending',
+    counselor_remarks TEXT DEFAULT NULL,
+    session_notes TEXT DEFAULT NULL,
+    approved_at DATETIME DEFAULT NULL,
+    completed_at DATETIME DEFAULT NULL,
+    cancelled_at DATETIME DEFAULT NULL,
+    cancellation_reason TEXT DEFAULT NULL,
+    reminder_sent BOOLEAN DEFAULT FALSE,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    FOREIGN KEY (student_id) REFERENCES tbl_students(student_id) ON DELETE CASCADE,
+    FOREIGN KEY (counselor_id) REFERENCES tbl_counselors(counselor_id) ON DELETE SET NULL,
+    INDEX idx_student_id (student_id),
+    INDEX idx_status (status),
+    INDEX idx_appointment_date (appointment_date)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- ============================================
+-- Table: tbl_incidents
+-- ============================================
+DROP TABLE IF EXISTS tbl_incidents;
+CREATE TABLE tbl_incidents (
+    incident_id INT PRIMARY KEY AUTO_INCREMENT,
+    student_id INT NOT NULL,
+    counselor_id INT NOT NULL,
+    incident_type ENUM('Academic Advising', 'Discipline Concern', 'Behavioral Issue', 'Mental Health Crisis', 'Bullying', 'Harassment', 'Substance Abuse', 'Family Issue', 'Others') NOT NULL,
+    incident_category ENUM('Minor', 'Moderate', 'Major', 'Critical') DEFAULT 'Minor',
+    description TEXT NOT NULL,
+    incident_date DATE NOT NULL,
+    incident_time TIME DEFAULT NULL,
+    incident_location VARCHAR(200) DEFAULT NULL,
+    action_taken TEXT DEFAULT NULL,
+    supporting_file VARCHAR(255) DEFAULT NULL,
+    prepared_by VARCHAR(100) NOT NULL,
+    witnesses TEXT DEFAULT NULL,
+    remarks TEXT DEFAULT NULL,
+    conforme_name VARCHAR(100) DEFAULT NULL,
+    conforme_signature VARCHAR(255) DEFAULT NULL,
+    conforme_contact VARCHAR(15) DEFAULT NULL,
+    conforme_date DATE DEFAULT NULL,
+    dean_noted BOOLEAN DEFAULT FALSE,
+    dean_name VARCHAR(100) DEFAULT NULL,
+    dean_noted_at DATETIME DEFAULT NULL,
+    status ENUM('Draft', 'Submitted', 'Under Review', 'Reviewed', 'Closed') DEFAULT 'Submitted',
+    is_confidential BOOLEAN DEFAULT TRUE,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    FOREIGN KEY (student_id) REFERENCES tbl_students(student_id) ON DELETE CASCADE,
+    FOREIGN KEY (counselor_id) REFERENCES tbl_counselors(counselor_id) ON DELETE CASCADE,
+    INDEX idx_student_id (student_id),
+    INDEX idx_status (status)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- ============================================
+-- Table: tbl_incident_persons_involved
+-- ============================================
+DROP TABLE IF EXISTS tbl_incident_persons_involved;
+CREATE TABLE tbl_incident_persons_involved (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    incident_id INT NOT NULL,
+    person_type ENUM('Student', 'Faculty', 'Staff', 'Other') DEFAULT 'Student',
+    person_name VARCHAR(100) NOT NULL,
+    student_number VARCHAR(20) DEFAULT NULL,
+    year_section VARCHAR(50) DEFAULT NULL,
+    role_in_incident ENUM('Victim', 'Offender', 'Witness', 'Reporter', 'Other') DEFAULT 'Other',
+    remarks TEXT DEFAULT NULL,
+    FOREIGN KEY (incident_id) REFERENCES tbl_incidents(incident_id) ON DELETE CASCADE,
+    INDEX idx_incident_id (incident_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- ============================================
+-- Table: tbl_active_cases
+-- ============================================
+DROP TABLE IF EXISTS tbl_active_cases;
+CREATE TABLE tbl_active_cases (
+    case_id INT PRIMARY KEY AUTO_INCREMENT,
+    student_id INT NOT NULL,
+    counselor_id INT NOT NULL,
+    case_number VARCHAR(50) UNIQUE NOT NULL,
+    case_title VARCHAR(200) NOT NULL,
+    case_type ENUM('Mental Health', 'Academic', 'Behavioral', 'Family', 'Social', 'Crisis', 'Others') NOT NULL,
+    case_description TEXT DEFAULT NULL,
+    severity ENUM('Low', 'Medium', 'High', 'Critical') DEFAULT 'Medium',
+    progress TEXT DEFAULT NULL,
+    intervention_plan TEXT DEFAULT NULL,
+    goals TEXT DEFAULT NULL,
+    status ENUM('Active', 'On-hold', 'Follow-up Required', 'Closed', 'Referred') DEFAULT 'Active',
+    sessions_count INT DEFAULT 0,
+    next_session_date DATE DEFAULT NULL,
+    last_update DATETIME DEFAULT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    closed_at DATETIME DEFAULT NULL,
+    closure_reason TEXT DEFAULT NULL,
+    FOREIGN KEY (student_id) REFERENCES tbl_students(student_id) ON DELETE CASCADE,
+    FOREIGN KEY (counselor_id) REFERENCES tbl_counselors(counselor_id) ON DELETE CASCADE,
+    INDEX idx_student_id (student_id),
+    INDEX idx_status (status)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- ============================================
+-- Table: tbl_case_sessions
+-- ============================================
+DROP TABLE IF EXISTS tbl_case_sessions;
+CREATE TABLE tbl_case_sessions (
+    session_id INT PRIMARY KEY AUTO_INCREMENT,
+    case_id INT NOT NULL,
+    session_number INT NOT NULL,
+    session_date DATE NOT NULL,
+    session_time TIME DEFAULT NULL,
+    duration_minutes INT DEFAULT NULL,
+    session_type ENUM('Individual', 'Group', 'Family', 'Online', 'Phone') DEFAULT 'Individual',
+    attendance_status ENUM('Present', 'Absent', 'Late', 'Cancelled') DEFAULT 'Present',
+    session_notes TEXT DEFAULT NULL,
+    student_mood ENUM('Positive', 'Neutral', 'Negative', 'Distressed') DEFAULT NULL,
+    progress_rating TINYINT DEFAULT NULL,
+    homework_assigned TEXT DEFAULT NULL,
+    next_session_plan TEXT DEFAULT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    FOREIGN KEY (case_id) REFERENCES tbl_active_cases(case_id) ON DELETE CASCADE,
+    INDEX idx_case_id (case_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- ============================================
+-- Table: tbl_notifications
+-- ============================================
+DROP TABLE IF EXISTS tbl_notifications;
+CREATE TABLE tbl_notifications (
+    notification_id INT PRIMARY KEY AUTO_INCREMENT,
+    user_id INT NOT NULL,
+    title VARCHAR(200) NOT NULL,
+    message TEXT NOT NULL,
+    type ENUM('info', 'warning', 'success', 'danger', 'primary') DEFAULT 'info',
+    is_read BOOLEAN DEFAULT FALSE,
+    read_at DATETIME DEFAULT NULL,
+    related_to ENUM('concern', 'appointment', 'incident', 'assessment', 'case', 'system', 'account') DEFAULT NULL,
+    related_id INT DEFAULT NULL,
+    action_url VARCHAR(255) DEFAULT NULL,
+    priority ENUM('low', 'normal', 'high', 'urgent') DEFAULT 'normal',
+    expires_at DATETIME DEFAULT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (user_id) REFERENCES tbl_users(user_id) ON DELETE CASCADE,
+    INDEX idx_user_id (user_id),
+    INDEX idx_is_read (is_read)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- ============================================
+-- Table: tbl_system_settings
+-- ============================================
+DROP TABLE IF EXISTS tbl_system_settings;
+CREATE TABLE tbl_system_settings (
+    setting_id INT PRIMARY KEY AUTO_INCREMENT,
+    setting_key VARCHAR(100) UNIQUE NOT NULL,
+    setting_value TEXT DEFAULT NULL,
+    setting_type ENUM('text', 'number', 'boolean', 'json') DEFAULT 'text',
+    description TEXT DEFAULT NULL,
+    is_editable BOOLEAN DEFAULT TRUE,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    INDEX idx_setting_key (setting_key)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- ============================================
+-- Table: tbl_audit_logs
+-- ============================================
+DROP TABLE IF EXISTS tbl_audit_logs;
+CREATE TABLE tbl_audit_logs (
+    log_id INT PRIMARY KEY AUTO_INCREMENT,
+    user_id INT DEFAULT NULL,
+    action VARCHAR(255) NOT NULL,
+    action_type ENUM('create', 'read', 'update', 'delete', 'login', 'logout', 'export', 'import') NOT NULL,
+    table_affected VARCHAR(100) DEFAULT NULL,
+    record_id INT DEFAULT NULL,
+    old_values TEXT DEFAULT NULL,
+    new_values TEXT DEFAULT NULL,
+    ip_address VARCHAR(45) DEFAULT NULL,
+    user_agent VARCHAR(255) DEFAULT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (user_id) REFERENCES tbl_users(user_id) ON DELETE SET NULL,
+    INDEX idx_user_id (user_id),
+    INDEX idx_created_at (created_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- ============================================
+-- Table: tbl_courses
+-- ============================================
+DROP TABLE IF EXISTS tbl_courses;
+CREATE TABLE tbl_courses (
+    course_id INT PRIMARY KEY AUTO_INCREMENT,
+    course_code VARCHAR(20) UNIQUE NOT NULL,
+    course_name VARCHAR(200) NOT NULL,
+    course_description TEXT DEFAULT NULL,
+    department VARCHAR(100) DEFAULT NULL,
+    is_active BOOLEAN DEFAULT TRUE,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    INDEX idx_course_code (course_code)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- ============================================
+-- Table: tbl_referrals
+-- ============================================
+DROP TABLE IF EXISTS tbl_referrals;
+CREATE TABLE tbl_referrals (
+    referral_id INT PRIMARY KEY AUTO_INCREMENT,
+    student_id INT NOT NULL,
+    counselor_id INT NOT NULL,
+    case_id INT DEFAULT NULL,
+    referral_type ENUM('Psychiatrist', 'Psychologist', 'Medical Doctor', 'Social Worker', 'External Counselor', 'Other Specialist') NOT NULL,
+    referred_to VARCHAR(200) NOT NULL,
+    institution VARCHAR(200) DEFAULT NULL,
+    contact_info VARCHAR(100) DEFAULT NULL,
+    reason_for_referral TEXT NOT NULL,
+    urgency ENUM('Routine', 'Urgent', 'Emergency') DEFAULT 'Routine',
+    referral_date DATE NOT NULL,
+    status ENUM('Pending', 'Accepted', 'Declined', 'Completed', 'Cancelled') DEFAULT 'Pending',
+    feedback TEXT DEFAULT NULL,
+    follow_up_date DATE DEFAULT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    FOREIGN KEY (student_id) REFERENCES tbl_students(student_id) ON DELETE CASCADE,
+    FOREIGN KEY (counselor_id) REFERENCES tbl_counselors(counselor_id) ON DELETE CASCADE,
+    FOREIGN KEY (case_id) REFERENCES tbl_active_cases(case_id) ON DELETE SET NULL,
+    INDEX idx_student_id (student_id),
+    INDEX idx_status (status)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+SET FOREIGN_KEY_CHECKS = 1;

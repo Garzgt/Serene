@@ -1,0 +1,360 @@
+Project Title: SERENE: A Web-Based Guidance Counseling and Mental Health Monitoring System for PamSU–Sto. Tomas Campus
+Introduction
+
+build using html,css,javascript,bootstrap,php and also phpmyadmin
+
+
+The mental well-being of students is a critical factor in their academic success and overall development. In recent years, educational institutions have recognized the growing importance of providing accessible and effective guidance and counseling services to address the various personal, social, and academic challenges students face. The traditional manual methods of managing guidance and counseling services, however, often prove to be inefficient and unable to meet the increasing demand, especially in a growing student population. This can lead to difficulties in tracking student progress, ensuring confidentiality, and providing timely support.
+The advancement of web-based technologies offers a significant opportunity to enhance the delivery of guidance and counseling services within educational settings. A centralized online platform can streamline processes, improve communication between students and counselors, and provide valuable tools for monitoring student well-being. This project, titled "SERENE: A Web-Based Guidance Counseling and Mental Health Monitoring System for PamSU–Sto. Tomas Campus," aims to develop such a system to address the limitations of the current manual approach. By leveraging technology, SERENE will provide a secure and user-friendly environment for students to seek help, access resources, and for counselors and administrators to manage and monitor student mental health effectively.
+Objectives of the Study
+The primary objective of this study is to design, develop, and implement "SERENE: A Web--Based Guidance Counseling and Mental Health Monitoring System for PamSU–Sto. Tomas Campus."
+The specific objectives are as follows:
+To develop a secure and confidential student module that allows students to:
+oCreate and manage their user accounts.
+oAgree to a confidentiality statement before accessing the system.
+oAccess a dashboard with quick links to system features and notifications.
+oUtilize a mental health checker with standardized questionnaires (PHQ-9 and GAD-7) to self-assess their well-being.
+oSubmit concerns or requests for help to the guidance office.
+oTrack the status of their submitted concerns.
+oBook and manage appointments with counselors.
+oReceive notifications regarding their appointments and concerns.
+To create a comprehensive admin module that enables administrators to:
+oManage user accounts for students and counselors.
+oMonitor and manage student-submitted concerns and incident reports.
+oOversee active counseling cases and track their progress.
+oGenerate reports and view system-wide statistics.
+oSend notifications to students and counselors.
+To design and implement a robust backend and database system that:
+oSecurely stores and manages user data, mental health records, concerns, appointments, and other relevant information.
+oEnsures data integrity and confidentiality through encryption and role-based access control.
+oFacilitates real-time communication and notifications between system users.
+Scope and Limitation
+Scope:
+The "SERENE" system will be a web-based platform accessible to the students and guidance office personnel of Pamantasan ng Silangan University–Sto. Tomas Campus. The scope of the project encompasses the development of three main modules: Student, Counselor (implied through admin and student features), and Admin.
+The system's core functionalities will include:
+User authentication and role-based access.
+A mental health assessment tool for students using the PHQ-9 and GAD-7 questionnaires.
+A confidential platform for students to submit and track their personal, academic, or social concerns.
+An appointment booking system for counseling sessions.
+A notification system for updates on appointments and concerns.
+An administrative dashboard for monitoring and managing student data, concerns, and appointments.
+Reporting features for the guidance office to analyze trends and identify students who may require support.
+Limitations:
+This project will focus solely on the development of the web-based system and will not include the provision of professional counseling or mental health treatment. The system is a tool to facilitate and support the existing guidance and counseling services at PamSU–Sto. Tomas Campus.
+Other limitations include:
+The system's effectiveness is dependent on the active participation of both students and guidance personnel.
+The mental health checker is a screening tool and not a diagnostic instrument. A formal diagnosis can only be made by a qualified mental health professional.
+The "Forgot Password" feature on the student side may initially be non-functional.
+The system will not handle financial transactions or online payments.
+The initial implementation will be limited to the PamSU–Sto. Tomas Campus.
+Significance of the Study
+The development of the "SERENE" system is significant for several key stakeholders:
+To the Students: This system will provide a more accessible, confidential, and less intimidating way to seek guidance and support. It empowers them to take a proactive role in their mental well-being by providing self-assessment tools and a direct line of communication with counselors.
+To the Guidance Office and Counselors: SERENE will streamline their workflow, allowing them to manage student cases more efficiently. The system will provide a centralized database of student concerns and mental health data, enabling them to identify at-risk students earlier and provide timely interventions. This data-driven approach can enhance the effectiveness of their counseling services. 
+To the PamSU–Sto. Tomas Campus Administration: The system will provide valuable insights into the overall mental health climate of the student population. The aggregated data can inform the development of more targeted mental health programs and initiatives, contributing to a more supportive and healthier campus environment.
+To Future Researchers: This study can serve as a foundation for further research into the application of technology in student mental health and guidance and counseling. The developed system can be a model for other educational institutions looking to implement similar solutions. The findings and methodologies can contribute to the growing body of knowledge in this important field.
+
+
+
+
+
+
+
+
+
+Admin Side
+
+🔐 1. Login Page
+Simple login form for admin (email + password).
+PamSU logo and system title “SERENE: Admin Portal.”
+Redirect dashboard after login.
+
+🏠 2. Admin Dashboard
+Sidebar navigation:
+oDashboard
+oIncident Management
+oMental Heath Concerns
+oStudent Concerns
+oActive Cases
+oUser Monitoring
+oNotifications
+oLogout
+Top summary cards:
+oTotal Incidents
+oTotal Student Concerns
+oTotal Active Cases
+oTotal Users (Students, Counselors, Admins)
+
+🧾 3. Incident Management
+Table listing all incidents:
+oStudent | Counselor | Type | Date | Status | Action (View/Edit/Delete)
+“Create New Incident” button opens a form: (for walk-in)
+oStudent Name (dropdown)
+oCounselor Name (dropdown)
+oIncident Type
+oDescription
+oDate of Incident
+oAction Taken
+oUpload Supporting File (optional)
+
+🧠 4. Mental Health Concerns
+To monitor all mental health check submissions from students.
+Displays a list/table of all PHQ-9/GAD-7 results sent by students.
+Columns:
+oStudent name, counselor assigned, score, result, status, date submitted.
+Admin can:
+oView details of each report.
+oPrint or export results to PDF.
+oTag or mark as Reviewed or Forwarded.
+
+💬 5. Student Concerns
+Table view:
+o Student | Type | Urgency | Status | Date Submitted | Action (View/Resolve)
+Filter by status (Pending, In Progress, Resolved).
+“View” opens modal with full details and counselor notes.
+
+📋 6. Active Cases
+Display ongoing cases that require follow-up.
+Columns:
+o Student | Assigned Counselor | Progress | Last Update | Status | Action (View)
+
+👥 7. User Monitoring
+Table listing all users:
+o Name | Role | Email | Last Login | Status | Action (Edit/Deactivate)
+Include a search box and filters for role type.
+“Add User” button to register new counselor/admin/student.
+
+🔔 8. Notification
+Bell icon with dropdown showing:
+o“New incident filed by Counselor X.”
+o“Student Y submitted a concern.”
+o“Appointment marked as complete.”
+Option to view all notifications in full page.
+
+⚙️ 9. Settings (Optional)
+Page to change admin password, theme mode, or contact info.
+
+🚪 10. Logout
+Destroy session and redirect to login page
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Counselor Side
+🔐 1. Login Page
+Simple login form with email/username + password.
+PamSU maroon theme.
+Redirect to counselor’s dashboard
+
+🏠 2. Counselor Dashboard
+Sidebar navigation:
+oDashboard
+oMental Health Reports
+oStudent Concerns
+oAppointments
+oIncident Reports
+oNotifications
+oLogout
+Overview cards showing:
+oof new concerns
+oof pending appointments
+oof flagged (severe) mental health cases
+
+🧠 3. Mental Health Reports
+Table view showing student results:
+oStudent Name | PHQ-9 Score | GAD-7 Score | Remarks | Date Taken | Action (View Profile)
+Filter by date or severity level.
+
+💬 4. Student Concerns
+Display table of submitted concerns:
+oStudent Name | Concern Type | Urgency | Preferred Response | Status | Date | Action (View)
+“View” button opens modal with full concern description.
+Dropdown to update concern status (Pending, In Progress, Resolved).
+Generate printable PDF reports.
+(✅ Form Title:
+PamSU-Sto. Tomas Campus
+Office of Student Affairs
+Incident Report Form
+✅ Form Fields:
+1.Date: (auto-filled with current date but editable)
+2.Time: (auto-filled with current time but editable)
+3.Person/s Involved: text input fields (add more using “+ Add another person”)
+4.Year & Section: dropdown or text field per person
+5.Nature of Concern:
+oAcademic Advising
+oDiscipline Concern
+oOthers (with text input)
+6.Narrative Report of Concern: textarea box (multi-line input for detailed case report)
+7.Prepared by: auto-fills with counselor’s name (from session login)
+8.Signature Over Printed Name: auto-fills counselor name but can be edited before saving
+9.Course / Year & Section: optional (for student reference)
+10.Remarks: textarea
+11.Conforme Section:
+oName
+oSignature (digital or typed)
+oContact Number
+12.Dean/Campus Director Noted by: auto-filled footer field
+✅ Buttons:
+🖨️ Generate PDF / Print
+→ Converts the filled-out form into a printable PDF with official formatting (PamSU logo, date, and counselor info).
+💾 Save as Draft
+→ Saves incomplete report in database (for later editing).
+📤 Submit Final Copy
+→ Locks report and stores it in database (visible to admin).
+✅ UI Design Style:
+Clean light-gray background (consistent with system theme).
+Header with maroon accent.
+Card-style white container with subtle shadow.
+PamSU logo at the top-left corner.
+Auto-format spacing for readability when exported as PDF.)
+
+🧾 5. Incident Reports
+Create and manage incident reports.
+Form fields:
+oStudent Name (dropdown)
+oIncident Type
+oDescription
+oDate of Incident
+oAction Taken
+Table view below listing all incident reports.
+
+📅 6. Appointments Management
+Two sections:
+1.Appointment Requests:
+Table: Student | Date | Reason | Status | Action (Approve/Reject)
+2.Approved Appointments:
+Table: Student | Date | Status | Action (View/Mark as Done)
+
+🔔 7. Notifications
+Notification bell with dropdown list.
+Shows messages like:
+o“New mental health submission from [Student Name].”
+o“New concern submitted.”
+o“Appointment request pending approval.”
+
+🚪 9. Logout
+Destroy PHP session and redirect to login page
+
+Student Side
+🔐 1. Login
+Login form with username/email and password fields.
+Simple design using PamSU maroon theme.
+“Forgot Password” link (non-functional is okay).
+
+🧾 2. Confidentiality Agreement
+Display a short confidentiality statement.
+Include a checkbox “I agree to the terms and conditions.”
+Add a “Proceed” button.
+
+🏠 3. Dashboard
+Main navigation menu with links:
+oMental Health Checker
+oSubmit Concern / Request Help
+oMy Submissions
+oBook Appointment
+oMy Appointments
+oNotifications
+oLogout
+Display student name and short greeting message.
+
+🧠 4. Mental Health Checker
+Display PHQ-9 and GAD-7 questions in a form with radio buttons (0–3 scale).
+Display total score and interpretation after pressing the “Show my Score”.
+oShow option selection (“Just check my results privately” or “Send results to counselor for review”)
+“Submit Assessment” button.
+
+
+(Remarks auto-generated based on score:
+0–4: Minimal
+5–9: Mild
+10–14: Moderate
+15–19: Moderately Severe
+20–27: Severe
+If score ≥10 → insert a notification to counselor.)
+
+💬 5. Submit Concern / Request Help
+Form fields:
+oConcern Type (select dropdown)
+oDescription (textarea)
+oUrgency (radio buttons: Low, Medium, High)
+oPreferred Response (dropdown: Chat, Call, Face-to-face)
+
+📜 6. My Submissions
+Table showing all submitted concerns:
+oConcern Type | Date | Status | Action (View)
+
+📅 7. Book Appointment
+Calendar or dropdown list to pick date & time.
+Reason for appointment (textarea).
+“Submit Request” button.
+
+📖 8. My Appointments
+Table list:
+oDate | Counselor | Status | Actions (View/Cancel)
+
+
+🔔 9. Notifications
+Frontend:
+Bell icon in navbar.
+Dropdown showing latest notifications with timestamps.
+Example: “Your appointment was approved.”
+
+🚪 10. Logout
+Backend:
+End PHP session.
+Redirect to login page
+
+
+ROLE BREAKDOWN
+🎓 1. STUDENT ROLE
+Purpose: Self-service mental health assessment and guidance support
+
+What Students Can Do:
+
+Feature	Description	Action
+Mental Health Checker	Take PHQ-9 or GAD-7 assessment	Self-assess depression/anxiety levels
+Submit Concerns	Report personal/academic/social issues	Request help from counselors
+Book Appointments	Schedule counseling sessions	Choose date/time for meeting
+Track Submissions	View status of submitted concerns	Monitor progress (Pending → In Progress → Resolved)
+View Appointments	See upcoming/past appointments	Check approval status
+Receive Notifications	Get alerts about appointments/concerns	Stay informed
+🩺 2. COUNSELOR ROLE
+Purpose: Provide guidance, monitor mental health, and manage cases
+
+What Counselors Can Do:
+
+Feature	Description	Action
+View Mental Health Reports	See all student PHQ-9/GAD-7 results	Identify at-risk students
+Review Student Concerns	Access submitted concerns	Provide support, update status
+Manage Appointments	Approve/reject appointment requests	Schedule sessions, mark as complete
+Create Incident Reports	Document walk-in cases or incidents	Generate official reports (PDF)
+Track Active Cases	Monitor ongoing counseling cases	Update progress notes
+Send Notifications	Alert students about updates	Communicate status changes
+⚙️ 3. ADMIN ROLE
+Purpose: System oversight, user management, and reporting
+
+What Admins Can Do:
+
+Feature	Description	Action
+User Management	Add/edit/deactivate users	Create student/counselor accounts
+Monitor All Activities	View all concerns, incidents, cases	Oversee entire system
+Generate Reports	System-wide statistics	Analyze trends (mental health, concerns)
+Assign Counselors	Distribute cases to counselors	Balance workload
+System Settings	Configure system parameters	Manage thresholds, settings
+Send Announcements	Broadcast notifications	Inform all users
+
