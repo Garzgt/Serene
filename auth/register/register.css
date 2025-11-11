@@ -1,0 +1,348 @@
+/**
+ * SERENE SYSTEM - REGISTRATION PAGE STYLES
+ * PamSU - Sto. Tomas Campus
+ */
+
+/* ===================================
+   REGISTER CONTAINER
+=================================== */
+.register-container {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #800000 0%, #5C0000 100%);
+    padding: 40px 20px;
+    position: relative;
+    overflow: hidden;
+}
+
+.register-container::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+    background-size: 50px 50px;
+    animation: patternMove 20s linear infinite;
+    opacity: 0.3;
+}
+
+@keyframes patternMove {
+    0% { transform: translate(0, 0); }
+    100% { transform: translate(50px, 50px); }
+}
+
+.register-wrapper {
+    position: relative;
+    z-index: 1;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.register-card {
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    overflow: hidden;
+    animation: slideUp 0.6s ease;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ===================================
+   HEADER
+=================================== */
+.register-header {
+    background: linear-gradient(135deg, #800000 0%, #5C0000 100%);
+    color: white;
+    padding: 40px;
+    text-align: center;
+}
+
+.logo-circle {
+    width: 80px;
+    height: 80px;
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 36px;
+    color: white;
+    border: 3px solid rgba(255, 255, 255, 0.3);
+    animation: pulse 2s ease infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { 
+        transform: scale(1); 
+        box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.7); 
+    }
+    50% { 
+        transform: scale(1.05); 
+        box-shadow: 0 0 0 15px rgba(255, 255, 255, 0); 
+    }
+}
+
+.register-header h1 {
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.register-header p {
+    font-size: 15px;
+    opacity: 0.9;
+    margin: 0;
+}
+
+.university-badge {
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.university-badge i {
+    margin-right: 8px;
+    color: #FFD700;
+}
+
+/* ===================================
+   BODY
+=================================== */
+.register-body {
+    padding: 40px;
+}
+
+/* ===================================
+   SECTION TITLES
+=================================== */
+.section-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: #800000;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #f0f0f0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.section-title i {
+    font-size: 20px;
+}
+
+/* ===================================
+   FORM ELEMENTS
+=================================== */
+.required-mark {
+    color: #DC3545;
+    margin-left: 3px;
+}
+
+.input-group-text {
+    background: #F8F9FA;
+    border: 2px solid #E9ECEF;
+    border-left: none;
+    color: #6C757D;
+    font-size: 14px;
+}
+
+.input-group .form-control {
+    border-right: none;
+}
+
+.input-group .form-control:focus {
+    border-right: none;
+}
+
+.input-group .form-control:focus + .input-group-text {
+    border-color: #800000;
+    background: #FFF;
+}
+
+/* ===================================
+   PASSWORD STRENGTH
+=================================== */
+.password-strength {
+    height: 5px;
+    background: #e9ecef;
+    border-radius: 3px;
+    margin-top: 8px;
+    overflow: hidden;
+}
+
+.password-strength-bar {
+    height: 100%;
+    width: 0%;
+    transition: all 0.3s ease;
+    border-radius: 3px;
+}
+
+.strength-weak { 
+    background: #dc3545; 
+    width: 33%; 
+}
+
+.strength-medium { 
+    background: #ffc107; 
+    width: 66%; 
+}
+
+.strength-strong { 
+    background: #28a745; 
+    width: 100%; 
+}
+
+.password-requirements {
+    font-size: 12px;
+    color: #6c757d;
+    margin-top: 8px;
+}
+
+.password-requirements ul {
+    margin: 5px 0 0 0;
+    padding-left: 20px;
+    list-style: none;
+}
+
+.password-requirements li {
+    margin: 3px 0;
+}
+
+.password-requirements li i {
+    font-size: 10px;
+    margin-right: 5px;
+}
+
+.password-requirements li.valid {
+    color: #28a745;
+}
+
+.password-requirements li.valid i {
+    color: #28a745;
+}
+
+/* ===================================
+   SUBMIT BUTTON
+=================================== */
+.btn-register-submit {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(135deg, #800000 0%, #5C0000 100%);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(128, 0, 0, 0.3);
+}
+
+.btn-register-submit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(128, 0, 0, 0.4);
+}
+
+.btn-register-submit:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* ===================================
+   BACK TO LOGIN
+=================================== */
+.back-to-login {
+    text-align: center;
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid #e9ecef;
+}
+
+.back-to-login p {
+    color: #6C757D;
+    font-size: 14px;
+    margin: 0;
+}
+
+.back-to-login a {
+    color: #800000;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.back-to-login a:hover {
+    color: #5C0000;
+    text-decoration: underline;
+}
+
+/* ===================================
+   RESPONSIVE DESIGN
+=================================== */
+@media (max-width: 768px) {
+    .register-container {
+        padding: 20px 10px;
+    }
+
+    .register-header {
+        padding: 30px 20px;
+    }
+
+    .register-header h1 {
+        font-size: 26px;
+    }
+
+    .register-header p {
+        font-size: 14px;
+    }
+
+    .logo-circle {
+        width: 70px;
+        height: 70px;
+        font-size: 32px;
+    }
+
+    .register-body {
+        padding: 30px 20px;
+    }
+
+    .section-title {
+        font-size: 16px;
+    }
+}
+
+@media (max-width: 480px) {
+    .register-header {
+        padding: 25px 15px;
+    }
+
+    .register-header h1 {
+        font-size: 22px;
+    }
+
+    .register-body {
+        padding: 20px 15px;
+    }
+
+    .btn-register-submit {
+        padding: 12px;
+        font-size: 15px;
+    }
+}

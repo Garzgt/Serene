@@ -1,14 +1,3 @@
--- ============================================
--- SERENE: Web-Based Guidance Counseling System
--- DATABASE SCHEMA - TABLES ONLY
--- PamSU-Sto. Tomas Campus
--- ============================================
-
-CREATE DATABASE IF NOT EXISTS serene_db;
-USE serene_db;
-
-SET NAMES utf8mb4;
-SET FOREIGN_KEY_CHECKS = 0;
 
 -- ============================================
 -- Table: tbl_users

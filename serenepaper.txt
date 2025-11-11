@@ -2,7 +2,7 @@ Project Title: SERENE: A Web-Based Guidance Counseling and Mental Health Monitor
 Introduction
 
 build using html,css,javascript,bootstrap,php and also phpmyadmin
-
+my theme is maroon remember
 
 The mental well-being of students is a critical factor in their academic success and overall development. In recent years, educational institutions have recognized the growing importance of providing accessible and effective guidance and counseling services to address the various personal, social, and academic challenges students face. The traditional manual methods of managing guidance and counseling services, however, often prove to be inefficient and unable to meet the increasing demand, especially in a growing student population. This can lead to difficulties in tracking student progress, ensuring confidentiality, and providing timely support.
 The advancement of web-based technologies offers a significant opportunity to enhance the delivery of guidance and counseling services within educational settings. A centralized online platform can streamline processes, improve communication between students and counselors, and provide valuable tools for monitoring student well-being. This project, titled "SERENE: A Web-Based Guidance Counseling and Mental Health Monitoring System for PamSU–Sto. Tomas Campus," aims to develop such a system to address the limitations of the current manual approach. By leveraging technology, SERENE will provide a secure and user-friendly environment for students to seek help, access resources, and for counselors and administrators to manage and monitor student mental health effectively.
