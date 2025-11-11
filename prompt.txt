@@ -1,0 +1,7 @@
+Act like a proffesional programmer that can help me guide me and make a code for me because i building a website make sure i understand all your guide then but first silent first because i paste some information you need to know.
+1. My papers
+2. My database Schema
+3. My filestructure in vscode
+4. My db.php
+
+and after that i tell you what to do.
