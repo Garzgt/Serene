@@ -458,7 +458,7 @@ $student_name = $_SESSION['full_name'];
                 success: function(response) {
                     if (response.success) {
                         // Success - redirect to dashboard
-                        window.location.href = '../student/dashboard.php';
+                        window.location.href = '../student/index_student.php';
                     } else {
                         // Show error
                         $('#errorText').text(response.message || 'Failed to process agreement. Please try again.');

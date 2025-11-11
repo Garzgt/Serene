@@ -6,13 +6,13 @@ if (isset($_SESSION['logged_in']) && $_SESSION['logged_in'] === true) {
     // Redirect based on role
     switch ($_SESSION['role']) {
         case 'student':
-            header('Location: student/dashboard.php');
+            header('Location: student/index_student.php');
             exit;
         case 'counselor':
-            header('Location: counselor/dashboard.php');
+            header('Location: counselor/index_counselor.php');
             exit;
         case 'admin':
-            header('Location: admin/dashboard.php');
+            header('Location: admin/index_admin.php');
             exit;
     }
 }

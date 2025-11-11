@@ -162,18 +162,18 @@ try {
         case 'student':
             // Check if student agreed to confidentiality
             if ($user['agreed_to_confidentiality']) {
-                $redirect_url = 'student/dashboard.php';
+                $redirect_url = 'student/index_student.php';
             } else {
                 $redirect_url = 'auth/confidentiality.php';
             }
             break;
             
         case 'counselor':
-            $redirect_url = 'counselor/dashboard.php';
+            $redirect_url = 'counselor/index_counselor.php';
             break;
             
         case 'admin':
-            $redirect_url = 'admin/dashboard.php';
+            $redirect_url = 'admin/index_admin.php';
             break;
             
         default:
