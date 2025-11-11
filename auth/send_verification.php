@@ -2,15 +2,33 @@
 session_start();
 header('Content-Type: application/json');
 
-// Get POST data
-$email = filter_var($_POST['email'] ?? '', FILTER_VALIDATE_EMAIL);
-$first_name = $_POST['first_name'] ?? 'Student';
+// Get POST data - Get the email from the hidden field
+$email = trim($_POST['email'] ?? '');
+$first_name = trim($_POST['first_name'] ?? 'Student');
 
-// Validate email domain
-if (!$email || !str_ends_with($email, '@pampangastateu.edu.ph')) {
+// Validate email
+if (empty($email)) {
     echo json_encode([
         'success' => false,
-        'message' => 'Invalid PamSU email address'
+        'message' => 'Email is required'
+    ]);
+    exit;
+}
+
+// Validate email format
+if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+    echo json_encode([
+        'success' => false,
+        'message' => 'Invalid email format'
+    ]);
+    exit;
+}
+
+// Validate email domain
+if (!str_ends_with($email, '@pampangastateu.edu.ph')) {
+    echo json_encode([
+        'success' => false,
+        'message' => 'Must use PamSU email (@pampangastateu.edu.ph)'
     ]);
     exit;
 }
@@ -24,6 +42,11 @@ $_SESSION['verification_email'] = $email;
 $_SESSION['verification_expiry'] = time() + (10 * 60); // 10 minutes
 $_SESSION['verification_attempts'] = 0;
 $_SESSION['registration_data'] = $_POST; // Store all form data
+
+// Debug log (remove after fixing)
+error_log("Verification Code Generated: " . $verification_code);
+error_log("Email: " . $email);
+error_log("Session ID: " . session_id());
 
 // Brevo API Configuration
 $apiKey = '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';

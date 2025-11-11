@@ -5,7 +5,12 @@ require_once '../config/db.php';
 header('Content-Type: application/json');
 
 // Get POST data
-$entered_code = $_POST['code'] ?? '';
+$entered_code = trim($_POST['code'] ?? '');
+
+// Debug logging (remove after fixing)
+error_log("Verification attempt - Entered: " . $entered_code);
+error_log("Session Code: " . ($_SESSION['verification_code'] ?? 'NOT SET'));
+error_log("Session ID: " . session_id());
 
 // Check if session data exists
 if (!isset($_SESSION['verification_code']) || !isset($_SESSION['verification_email'])) {
@@ -30,7 +35,12 @@ if (time() > $_SESSION['verification_expiry']) {
 }
 
 // Check attempts
+if (!isset($_SESSION['verification_attempts'])) {
+    $_SESSION['verification_attempts'] = 0;
+}
+
 $_SESSION['verification_attempts']++;
+
 if ($_SESSION['verification_attempts'] > 3) {
     unset($_SESSION['verification_code']);
     unset($_SESSION['verification_email']);
@@ -43,9 +53,12 @@ if ($_SESSION['verification_attempts'] > 3) {
     exit;
 }
 
-// Verify the code
+// Verify the code (use strict comparison)
 if ($entered_code !== $_SESSION['verification_code']) {
     $remaining = 3 - $_SESSION['verification_attempts'];
+    
+    error_log("Code mismatch - Expected: " . $_SESSION['verification_code'] . ", Got: " . $entered_code);
+    
     echo json_encode([
         'success' => false,
         'message' => "Incorrect code. {$remaining} attempts remaining."
@@ -57,6 +70,11 @@ if ($entered_code !== $_SESSION['verification_code']) {
 try {
     // Get registration data from session
     $data = $_SESSION['registration_data'];
+    
+    // Validate required data
+    if (empty($data['email']) || empty($data['student_number']) || empty($data['password'])) {
+        throw new Exception('Missing required registration data');
+    }
     
     // Start transaction
     $conn->beginTransaction();
@@ -76,7 +94,7 @@ try {
         ':password' => password_hash($data['password'], PASSWORD_DEFAULT),
         ':first_name' => $data['first_name'],
         ':last_name' => $data['last_name'],
-        ':middle_name' => $data['middle_name'] ?? null,
+        ':middle_name' => !empty($data['middle_name']) ? $data['middle_name'] : null,
         ':contact_number' => $data['contact_number']
     ]);
     
@@ -102,15 +120,15 @@ try {
         ':course' => $data['course'],
         ':year_level' => $data['year_level'],
         ':section' => $data['section'],
-        ':date_of_birth' => $data['date_of_birth'] ?: null,
-        ':gender' => $data['gender'] ?: null,
-        ':address' => $data['address'] ?: null,
-        ':city' => $data['city'] ?: null,
-        ':province' => $data['province'] ?: null,
-        ':zip_code' => $data['zip_code'] ?: null,
-        ':emergency_contact_name' => $data['emergency_contact_name'] ?: null,
-        ':emergency_contact_number' => $data['emergency_contact_number'] ?: null,
-        ':emergency_contact_relationship' => $data['emergency_contact_relationship'] ?: null
+        ':date_of_birth' => !empty($data['date_of_birth']) ? $data['date_of_birth'] : null,
+        ':gender' => !empty($data['gender']) ? $data['gender'] : null,
+        ':address' => !empty($data['address']) ? $data['address'] : null,
+        ':city' => !empty($data['city']) ? $data['city'] : null,
+        ':province' => !empty($data['province']) ? $data['province'] : null,
+        ':zip_code' => !empty($data['zip_code']) ? $data['zip_code'] : null,
+        ':emergency_contact_name' => !empty($data['emergency_contact_name']) ? $data['emergency_contact_name'] : null,
+        ':emergency_contact_number' => !empty($data['emergency_contact_number']) ? $data['emergency_contact_number'] : null,
+        ':emergency_contact_relationship' => !empty($data['emergency_contact_relationship']) ? $data['emergency_contact_relationship'] : null
     ]);
     
     // Create welcome notification
@@ -129,12 +147,14 @@ try {
     $stmt4 = $conn->prepare($sql4);
     $stmt4->execute([
         ':user_id' => $user_id,
-        ':ip' => $_SERVER['REMOTE_ADDR'],
-        ':agent' => $_SERVER['HTTP_USER_AGENT']
+        ':ip' => $_SERVER['REMOTE_ADDR'] ?? 'Unknown',
+        ':agent' => $_SERVER['HTTP_USER_AGENT'] ?? 'Unknown'
     ]);
     
     // Commit transaction
     $conn->commit();
+    
+    error_log("Registration successful for user_id: " . $user_id);
     
     // Clear session data
     unset($_SESSION['verification_code']);
@@ -143,20 +163,34 @@ try {
     unset($_SESSION['verification_expiry']);
     unset($_SESSION['verification_attempts']);
     
-    echo json_encode([
+    // Make sure no output before this
+    $response = [
         'success' => true,
         'message' => 'Registration successful! Redirecting to login...',
         'redirect' => '../../index.php?success=registered'
-    ]);
+    ];
+    
+    error_log("Sending success response: " . json_encode($response));
+    
+    echo json_encode($response);
+    exit; // Important: stop execution here
     
 } catch (Exception $e) {
-    $conn->rollBack();
+    if ($conn->inTransaction()) {
+        $conn->rollBack();
+    }
     
     error_log("Registration error: " . $e->getMessage());
+    error_log("Stack trace: " . $e->getTraceAsString());
     
-    echo json_encode([
+    $errorResponse = [
         'success' => false,
-        'message' => 'Registration failed. Please try again.'
-    ]);
+        'message' => 'Registration failed: ' . $e->getMessage()
+    ];
+    
+    error_log("Sending error response: " . json_encode($errorResponse));
+    
+    echo json_encode($errorResponse);
+    exit; // Important: stop execution here
 }
 ?>

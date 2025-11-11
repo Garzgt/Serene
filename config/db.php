@@ -22,7 +22,6 @@ try {
         ]
     );
     // ✅ Connected successfully — SERENE database ready
-echo "Connection Success!";
 } catch (PDOException $e) {
     // 🔒 Log error silently
     file_put_contents(

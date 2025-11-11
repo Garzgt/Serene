@@ -359,6 +359,12 @@ $(document).ready(function() {
         return isValid;
     }
 
+    // ===================================
+    // EMAIL VERIFICATION SYSTEM
+    // ===================================
+    let verificationTimer;
+    let timeLeft = 600; // 10 minutes in seconds
+
     function submitRegistrationForm() {
         const form = $('#registerForm');
         const submitBtn = $('#registerBtn');
@@ -373,7 +379,7 @@ $(document).ready(function() {
         // Get form data
         const formData = form.serialize();
         
-        // AJAX request
+        // Send verification email
         $.ajax({
             url: '../send_verification.php',
             type: 'POST',
@@ -381,26 +387,22 @@ $(document).ready(function() {
             dataType: 'json',
             success: function(response) {
                 if (response.success) {
-                    // Success
-                    showAlert('success', response.message);
+                    // Show verification modal
+                    $('#emailDisplay').text(response.email);
+                    $('#verificationModal').modal('show');
+                    startTimer();
                     
-                    // Redirect to login after 2 seconds
-                    setTimeout(function() {
-                        window.location.href = '../../index.php?success=registered';
-                    }, 2000);
+                    // Focus on first input
+                    $('.verification-input').first().focus();
                     
                 } else {
-                    // Error from server
                     showAlert('danger', response.message);
-                    resetSubmitButton();
-                    
-                    // Scroll to top
-                    $('html, body').animate({ scrollTop: 0 }, 500);
                 }
+                resetSubmitButton();
             },
             error: function(xhr, status, error) {
-                console.error('Registration error:', error);
-                showAlert('danger', 'An error occurred. Please try again later.');
+                console.error('Email error:', error);
+                showAlert('danger', 'Failed to send verification email. Please try again.');
                 resetSubmitButton();
             }
         });
@@ -451,238 +453,236 @@ $(document).ready(function() {
         $('#alertMessage').slideUp(300);
     }
 
-});
-
-
-
-// Add these functions to register.js
-
-// ===================================
-// EMAIL VERIFICATION SYSTEM
-// ===================================
-let verificationTimer;
-let timeLeft = 600; // 10 minutes in seconds
-
-function submitRegistrationForm() {
-    const form = $('#registerForm');
-    const submitBtn = $('#registerBtn');
-    const btnText = submitBtn.find('.btn-text');
-    const btnLoader = submitBtn.find('.btn-loader');
+    // ===================================
+    // VERIFICATION INPUT HANDLING
+    // ===================================
     
-    // Show loading state
-    submitBtn.prop('disabled', true);
-    btnText.hide();
-    btnLoader.show();
-    
-    // Get form data
-    const formData = form.serialize();
-    
-    // Send verification email
-    $.ajax({
-        url: '../send_verification.php',
-        type: 'POST',
-        data: formData,
-        dataType: 'json',
-        success: function(response) {
-            if (response.success) {
-                // Show verification modal
-                $('#emailDisplay').text(response.email);
-                $('#verificationModal').modal('show');
-                startTimer();
-                
-                // Focus on first input
-                $('.verification-input').first().focus();
-                
-            } else {
-                showAlert('danger', response.message);
+    // Verification input handling
+    $(document).on('input', '.verification-input', function() {
+        const $this = $(this);
+        const value = $this.val();
+        
+        // Remove non-numeric
+        if (!/^[0-9]$/.test(value)) {
+            $this.val('');
+            return;
+        }
+        
+        // Auto-focus next input
+        if (value.length === 1) {
+            const $next = $this.next('.verification-input');
+            if ($next.length) {
+                $next.focus();
             }
-            resetSubmitButton();
-        },
-        error: function(xhr, status, error) {
-            console.error('Email error:', error);
-            showAlert('danger', 'Failed to send verification email. Please try again.');
-            resetSubmitButton();
         }
     });
-}
 
-// Verification input handling
-$(document).on('input', '.verification-input', function() {
-    const $this = $(this);
-    const value = $this.val();
-    
-    // Remove non-numeric
-    if (!/^[0-9]$/.test(value)) {
-        $this.val('');
-        return;
-    }
-    
-    // Auto-focus next input
-    if (value.length === 1) {
-        const $next = $this.next('.verification-input');
-        if ($next.length) {
-            $next.focus();
+    // Handle backspace and Enter key
+    $(document).on('keydown', '.verification-input', function(e) {
+        const $this = $(this);
+        
+        if (e.key === 'Backspace' && $this.val() === '') {
+            const $prev = $this.prev('.verification-input');
+            if ($prev.length) {
+                $prev.focus();
+            }
         }
-    }
-});
-
-// Handle backspace
-$(document).on('keydown', '.verification-input', function(e) {
-    const $this = $(this);
-    
-    if (e.key === 'Backspace' && $this.val() === '') {
-        const $prev = $this.prev('.verification-input');
-        if ($prev.length) {
-            $prev.focus();
-        }
-    }
-});
-
-// Handle paste
-$(document).on('paste', '.verification-input:first', function(e) {
-    e.preventDefault();
-    const pastedData = e.originalEvent.clipboardData.getData('text');
-    const digits = pastedData.replace(/\D/g, '').slice(0, 6);
-    
-    $('.verification-input').each(function(index) {
-        if (digits[index]) {
-            $(this).val(digits[index]);
+        
+        // Submit on Enter key
+        if (e.key === 'Enter') {
+            e.preventDefault();
+            $('#verifyBtn').click();
         }
     });
-    
-    // Focus last filled or first empty
-    $('.verification-input').each(function() {
-        if ($(this).val() === '') {
-            $(this).focus();
-            return false;
-        }
-    });
-});
 
-// Verify button click
-$('#verifyBtn').on('click', function() {
-    const code = $('.verification-input').map(function() {
-        return $(this).val();
-    }).get().join('');
-    
-    if (code.length !== 6) {
-        showVerificationError('Please enter all 6 digits');
-        $('.verification-input').addClass('error');
-        setTimeout(() => $('.verification-input').removeClass('error'), 500);
-        return;
-    }
-    
-    // Hide error
-    $('#verificationError').hide();
-    
-    // Show loading
-    const $btn = $(this);
-    $btn.find('.verify-text').hide();
-    $btn.find('.verify-loader').show();
-    $btn.prop('disabled', true);
-    
-    // Verify code
-    $.ajax({
-        url: '../verify_code.php',
-        type: 'POST',
-        data: { code: code },
-        dataType: 'json',
-        success: function(response) {
-            if (response.success) {
-                // Success!
-                clearInterval(verificationTimer);
-                $('#verificationModal').modal('hide');
-                showAlert('success', response.message);
+    // Handle paste
+    $(document).on('paste', '.verification-input:first', function(e) {
+        e.preventDefault();
+        const pastedData = e.originalEvent.clipboardData.getData('text');
+        const digits = pastedData.replace(/\D/g, '').slice(0, 6);
+        
+        $('.verification-input').each(function(index) {
+            if (digits[index]) {
+                $(this).val(digits[index]);
+            }
+        });
+        
+        // Focus last filled or first empty
+        $('.verification-input').each(function() {
+            if ($(this).val() === '') {
+                $(this).focus();
+                return false;
+            }
+        });
+    });
+
+    // Verify button click
+    $('#verifyBtn').on('click', function() {
+        const $btn = $(this);
+        
+        // Prevent multiple clicks
+        if ($btn.prop('disabled')) {
+            return;
+        }
+        
+        const code = $('.verification-input').map(function() {
+            return $(this).val();
+        }).get().join('');
+        
+        if (code.length !== 6) {
+            showVerificationError('Please enter all 6 digits');
+            $('.verification-input').addClass('error');
+            setTimeout(() => $('.verification-input').removeClass('error'), 500);
+            return;
+        }
+        
+        // Hide error
+        $('#verificationError').hide();
+        
+        // Show loading and disable button
+        $btn.find('.verify-text').hide();
+        $btn.find('.verify-loader').show();
+        $btn.prop('disabled', true);
+        
+        // Verify code
+        $.ajax({
+            url: '../verify_code.php',
+            type: 'POST',
+            data: { code: code },
+            dataType: 'json',
+            success: function(response) {
+                console.log('Verification response:', response); // Debug log
                 
-                // Redirect after 2 seconds
-                setTimeout(function() {
-                    window.location.href = response.redirect;
-                }, 2000);
+                if (response.success) {
+                    // Success!
+                    clearInterval(verificationTimer);
+                    
+                    // Show success message
+                    showVerificationError(response.message || 'Registration successful!', 'success');
+                    
+                    // Disable all inputs
+                    $('.verification-input').prop('disabled', true);
+                    $('#cancelVerification').prop('disabled', true);
+                    
+                    // Redirect immediately
+                    setTimeout(function() {
+                        window.location.href = response.redirect || '../../index.php';
+                    }, 1500);
+                    
+                } else {
+                    // Error - re-enable button
+                    showVerificationError(response.message || 'Verification failed');
+                    $('.verification-input').val('').first().focus();
+                    
+                    $btn.find('.verify-text').show();
+                    $btn.find('.verify-loader').hide();
+                    $btn.prop('disabled', false);
+                }
+            },
+            error: function(xhr, status, error) {
+                console.error('AJAX error details:');
+                console.error('Status:', status);
+                console.error('Error:', error);
+                console.error('Response:', xhr.responseText);
                 
-            } else {
-                // Error
-                showVerificationError(response.message);
-                $('.verification-input').val('').first().focus();
+                // Try to parse response
+                try {
+                    const response = JSON.parse(xhr.responseText);
+                    console.log('Parsed error response:', response);
+                    
+                    if (response.success) {
+                        // Actually successful but caught as error
+                        clearInterval(verificationTimer);
+                        showVerificationError(response.message || 'Registration successful!', 'success');
+                        
+                        $('.verification-input').prop('disabled', true);
+                        $('#cancelVerification').prop('disabled', true);
+                        
+                        setTimeout(function() {
+                            window.location.href = response.redirect || '../../index.php';
+                        }, 1500);
+                        return;
+                    }
+                    
+                    showVerificationError(response.message || 'Verification failed. Please try again.');
+                } catch(e) {
+                    showVerificationError('Verification failed. Please try again.');
+                }
+                
+                $btn.find('.verify-text').show();
+                $btn.find('.verify-loader').hide();
+                $btn.prop('disabled', false);
+            }
+        });
+    });
+
+    // Resend code
+    $('#resendCode').on('click', function() {
+        const $btn = $(this);
+        $btn.prop('disabled', true);
+        
+        // Get form data
+        const formData = $('#registerForm').serialize();
+        
+        $.ajax({
+            url: '../send_verification.php',
+            type: 'POST',
+            data: formData,
+            dataType: 'json',
+            success: function(response) {
+                if (response.success) {
+                    showVerificationError('New code sent to your email!', 'success');
+                    timeLeft = 600; // Reset timer
+                    startTimer();
+                    $('.verification-input').val('').first().focus();
+                } else {
+                    showVerificationError('Failed to resend code. Please try again.');
+                }
+            }
+        });
+    });
+
+    // Cancel verification
+    $('#cancelVerification').on('click', function() {
+        if (confirm('Are you sure you want to cancel? You will need to start registration again.')) {
+            clearInterval(verificationTimer);
+            $('#verificationModal').modal('hide');
+            resetSubmitButton();
+        }
+    });
+
+    // Timer function
+    function startTimer() {
+        clearInterval(verificationTimer);
+        timeLeft = 600; // Reset to 10 minutes
+        $('#resendCode').prop('disabled', true);
+        
+        verificationTimer = setInterval(function() {
+            timeLeft--;
+            
+            const minutes = Math.floor(timeLeft / 60);
+            const seconds = timeLeft % 60;
+            $('#timer').text(`${minutes}:${seconds.toString().padStart(2, '0')}`);
+            
+            // Enable resend after 1 minute
+            if (timeLeft === 540) {
+                $('#resendCode').prop('disabled', false);
             }
             
-            $btn.find('.verify-text').show();
-            $btn.find('.verify-loader').hide();
-            $btn.prop('disabled', false);
-        },
-        error: function() {
-            showVerificationError('Verification failed. Please try again.');
-            $btn.find('.verify-text').show();
-            $btn.find('.verify-loader').hide();
-            $btn.prop('disabled', false);
-        }
-    });
-});
-
-// Resend code
-$('#resendCode').on('click', function() {
-    const $btn = $(this);
-    $btn.prop('disabled', true);
-    
-    // Get form data
-    const formData = $('#registerForm').serialize();
-    
-    $.ajax({
-        url: '../send_verification.php',
-        type: 'POST',
-        data: formData,
-        dataType: 'json',
-        success: function(response) {
-            if (response.success) {
-                showVerificationError('New code sent to your email!', 'success');
-                timeLeft = 600; // Reset timer
-                startTimer();
-                $('.verification-input').val('').first().focus();
-            } else {
-                showVerificationError('Failed to resend code. Please try again.');
+            if (timeLeft <= 0) {
+                clearInterval(verificationTimer);
+                $('#timer').text('0:00');
+                showVerificationError('Code has expired. Please request a new one.');
+                $('#resendCode').prop('disabled', false);
             }
-        }
-    });
-});
-
-// Cancel verification
-$('#cancelVerification').on('click', function() {
-    if (confirm('Are you sure you want to cancel? You will need to start registration again.')) {
-        clearInterval(verificationTimer);
-        $('#verificationModal').modal('hide');
-        resetSubmitButton();
+        }, 1000);
     }
+
+    function showVerificationError(message, type = 'danger') {
+        const $error = $('#verificationError');
+        $error.removeClass('alert-danger alert-success').addClass('alert-' + type);
+        $('#verificationErrorText').text(message);
+        $error.show();
+    }
+
 });
-
-// Timer function
-function startTimer() {
-    clearInterval(verificationTimer);
-    timeLeft = 600; // Reset to 10 minutes
-    $('#resendCode').prop('disabled', true);
-    
-    verificationTimer = setInterval(function() {
-        timeLeft--;
-        
-        const minutes = Math.floor(timeLeft / 60);
-        const seconds = timeLeft % 60;
-        $('#timer').text(`${minutes}:${seconds.toString().padStart(2, '0')}`);
-        
-        // Enable resend after 1 minute
-        if (timeLeft === 540) {
-            $('#resendCode').prop('disabled', false);
-        }
-        
-        if (timeLeft <= 0) {
-            clearInterval(verificationTimer);
-            $('#timer').text('0:00');
-            showVerificationError('Code has expired. Please request a new one.');
-            $('#resendCode').prop('disabled', false);
-        }
-    }, 1000);
-}
-
-function showVerificationError(message, type = 'danger') {
-    const $error = $('#verificationError');
-    $error.removeClass('alert-danger alert-success').addClass('alert-' + type);
-    $('#verificationErrorText').text(message);
-    $error.show();
-}

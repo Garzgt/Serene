@@ -26,6 +26,8 @@
 <body>
 
     <div class="register-container">
+        <!-- Add this temporarily at the top of the form for testing -->
+
         <div class="register-wrapper">
             
             <div class="register-card">
