@@ -94,11 +94,11 @@ $(document).ready(function() {
         btnLoader.show();
         
         // Get form data
-        const formData = {
-            email: $('#email').val().trim(),
-            password: $('#password').val(),
-            remember: $('#rememberMe').is(':checked')
-        };
+const formData = {
+    email: $('#email').val().trim(),
+    password: $('#password').val(),
+    remember: $('#rememberMe').is(':checked') ? 'true' : 'false'
+};
         
         // AJAX request
         $.ajax({
@@ -262,6 +262,430 @@ $(document).ready(function() {
         $('body').removeClass('modal-open');
     });
 
+
+
+
+ // ===================================
+    // FORGOT PASSWORD SYSTEM
+    // ===================================
+
+    let resetTimer;
+    let resetTimeLeft = 600; // 10 minutes
+    let resetEmail = '';
+
+    // Open forgot password modal
+    $('#forgotPasswordLink').on('click', function(e) {
+        e.preventDefault();
+        $('#forgotPasswordModal').modal('show');
+        $('#forgot_email').val('').focus();
+        $('#forgotEmailError').hide();
+    });
+
+    // Send Reset Code
+$('#sendResetCodeBtn').on('click', function() {
+    const email = $('#forgot_email').val().trim();
+    const $btn = $(this);
+    
+    // Validate email
+    if (!email) {
+        showForgotError('Please enter your email address');
+        $('#forgot_email').addClass('is-invalid');
+        return;
+    }
+    
+    if (!email.endsWith('@pampangastateu.edu.ph')) {
+        showForgotError('Please use your PamSU email (@pampangastateu.edu.ph)');
+        $('#forgot_email').addClass('is-invalid');
+        return;
+    }
+    
+    // Show loading
+    $btn.find('.btn-text').hide();
+    $btn.find('.btn-loader').show();
+    $btn.prop('disabled', true);
+    
+    // Send request
+    $.ajax({
+        url: 'auth/forgot_password/send_reset_code.php',
+        type: 'POST',
+        data: { email: email },
+        dataType: 'json',
+        success: function(response) {
+            console.log('Success response:', response); // DEBUG
+            if (response.success) {
+                resetEmail = email;
+                $('#forgotPasswordModal').modal('hide');
+                $('#resetEmailDisplay').text(email);
+                $('#verifyResetCodeModal').modal('show');
+                startResetTimer();
+                $('.reset-code-input').first().focus();
+                $('#forgotEmailError').hide();
+            } else {
+                showForgotError(response.message);
+            }
+            resetModalButton($btn);
+        },
+        error: function(xhr, status, error) {
+            console.error('AJAX Error Details:'); // DEBUG
+            console.error('Status:', status);
+            console.error('Error:', error);
+            console.error('Response Text:', xhr.responseText);
+            console.error('Status Code:', xhr.status);
+            
+            // Try to parse error response
+            try {
+                const errorResponse = JSON.parse(xhr.responseText);
+                showForgotError(errorResponse.message || 'Failed to send code');
+            } catch(e) {
+                showForgotError('Server error: ' + xhr.responseText.substring(0, 100));
+            }
+            
+            resetModalButton($btn);
+        }
+    });
+});
+
+    // Reset Code Input Handling
+    $(document).on('input', '.reset-code-input', function() {
+        const $this = $(this);
+        const value = $this.val();
+        
+        if (!/^[0-9]$/.test(value)) {
+            $this.val('');
+            return;
+        }
+        
+        if (value.length === 1) {
+            const $next = $this.next('.reset-code-input');
+            if ($next.length) {
+                $next.focus();
+            }
+        }
+    });
+
+    $(document).on('keydown', '.reset-code-input', function(e) {
+        const $this = $(this);
+        
+        if (e.key === 'Backspace' && $this.val() === '') {
+            const $prev = $this.prev('.reset-code-input');
+            if ($prev.length) {
+                $prev.focus();
+            }
+        }
+        
+        if (e.key === 'Enter') {
+            e.preventDefault();
+            $('#verifyResetCodeBtn').click();
+        }
+    });
+
+    $(document).on('paste', '.reset-code-input:first', function(e) {
+        e.preventDefault();
+        const pastedData = e.originalEvent.clipboardData.getData('text');
+        const digits = pastedData.replace(/\D/g, '').slice(0, 6);
+        
+        $('.reset-code-input').each(function(index) {
+            if (digits[index]) {
+                $(this).val(digits[index]);
+            }
+        });
+    });
+
+    // Verify Reset Code
+    $('#verifyResetCodeBtn').on('click', function() {
+        const $btn = $(this);
+        
+        if ($btn.prop('disabled')) return;
+        
+        const code = $('.reset-code-input').map(function() {
+            return $(this).val();
+        }).get().join('');
+        
+        if (code.length !== 6) {
+            showResetCodeError('Please enter all 6 digits');
+            $('.reset-code-input').addClass('error');
+            setTimeout(() => $('.reset-code-input').removeClass('error'), 500);
+            return;
+        }
+        
+        $('#resetCodeError').hide();
+        
+        $btn.find('.verify-text').hide();
+        $btn.find('.verify-loader').show();
+        $btn.prop('disabled', true);
+        
+        $.ajax({
+            url: 'auth/forgot_password/verify_reset_code.php',
+            type: 'POST',
+            data: { code: code },
+            dataType: 'json',
+            success: function(response) {
+                if (response.success) {
+                    clearInterval(resetTimer);
+                    $('#verifyResetCodeModal').modal('hide');
+                    $('#resetPasswordModal').modal('show');
+                    $('#new_password').focus();
+                } else {
+                    showResetCodeError(response.message);
+                    $('.reset-code-input').val('').first().focus();
+                }
+                resetModalButton($btn);
+            },
+            error: function() {
+                showResetCodeError('Verification failed. Please try again.');
+                resetModalButton($btn);
+            }
+        });
+    });
+
+    // Back to Email Step
+    $('#backToEmailStep').on('click', function() {
+        clearInterval(resetTimer);
+        $('#verifyResetCodeModal').modal('hide');
+        $('#forgotPasswordModal').modal('show');
+        $('.reset-code-input').val('');
+    });
+
+    // Resend Reset Code
+    $('#resendResetCode').on('click', function() {
+        const $btn = $(this);
+        $btn.prop('disabled', true);
+        
+        $.ajax({
+            url: 'auth/forgot_password/send_reset_code.php',
+            type: 'POST',
+            data: { email: resetEmail },
+            dataType: 'json',
+            success: function(response) {
+                if (response.success) {
+                    showResetCodeError('New code sent to your email!', 'success');
+                    resetTimeLeft = 600;
+                    startResetTimer();
+                    $('.reset-code-input').val('').first().focus();
+                } else {
+                    showResetCodeError('Failed to resend code.');
+                }
+            }
+        });
+    });
+
+    // New Password Toggle
+    $('#toggleNewPassword').on('click', function() {
+        togglePasswordVisibility('#new_password', $(this));
+    });
+
+    $('#toggleConfirmNewPassword').on('click', function() {
+        togglePasswordVisibility('#confirm_new_password', $(this));
+    });
+
+    function togglePasswordVisibility(inputId, button) {
+        const input = $(inputId);
+        const icon = button.find('i');
+        
+        if (input.attr('type') === 'password') {
+            input.attr('type', 'text');
+            icon.removeClass('fa-eye').addClass('fa-eye-slash');
+        } else {
+            input.attr('type', 'password');
+            icon.removeClass('fa-eye-slash').addClass('fa-eye');
+        }
+    }
+
+    // New Password Strength Checker
+    $('#new_password').on('input', function() {
+        const password = $(this).val();
+        checkNewPasswordStrength(password);
+        validateNewPasswordRequirements(password);
+    });
+
+    function checkNewPasswordStrength(password) {
+        const strengthBar = $('#newStrengthBar');
+        let strength = 0;
+
+        if (password.length >= 8) strength++;
+        if (password.length >= 12) strength++;
+        if (/[a-z]/.test(password)) strength++;
+        if (/[A-Z]/.test(password)) strength++;
+        if (/[0-9]/.test(password)) strength++;
+        if (/[^A-Za-z0-9]/.test(password)) strength++;
+
+        strengthBar.removeClass('strength-weak strength-medium strength-strong');
+        
+        if (strength <= 2) {
+            strengthBar.addClass('strength-weak');
+        } else if (strength <= 4) {
+            strengthBar.addClass('strength-medium');
+        } else {
+            strengthBar.addClass('strength-strong');
+        }
+    }
+
+    function validateNewPasswordRequirements(password) {
+        if (password.length >= 8) {
+            $('#new-req-length').addClass('valid').find('i').removeClass('fa-circle').addClass('fa-check-circle');
+        } else {
+            $('#new-req-length').removeClass('valid').find('i').removeClass('fa-check-circle').addClass('fa-circle');
+        }
+
+        if (/[A-Z]/.test(password)) {
+            $('#new-req-uppercase').addClass('valid').find('i').removeClass('fa-circle').addClass('fa-check-circle');
+        } else {
+            $('#new-req-uppercase').removeClass('valid').find('i').removeClass('fa-check-circle').addClass('fa-circle');
+        }
+
+        if (/[a-z]/.test(password)) {
+            $('#new-req-lowercase').addClass('valid').find('i').removeClass('fa-circle').addClass('fa-check-circle');
+        } else {
+            $('#new-req-lowercase').removeClass('valid').find('i').removeClass('fa-check-circle').addClass('fa-circle');
+        }
+
+        if (/[0-9]/.test(password)) {
+            $('#new-req-number').addClass('valid').find('i').removeClass('fa-circle').addClass('fa-check-circle');
+        } else {
+            $('#new-req-number').removeClass('valid').find('i').removeClass('fa-check-circle').addClass('fa-circle');
+        }
+    }
+
+    // Confirm New Password Match
+    $('#confirm_new_password').on('input', function() {
+        const password = $('#new_password').val();
+        const confirmPassword = $(this).val();
+
+        if (confirmPassword !== '' && password !== confirmPassword) {
+            $(this).addClass('is-invalid');
+        } else {
+            $(this).removeClass('is-invalid');
+        }
+    });
+
+    // Reset Password Button
+    $('#resetPasswordBtn').on('click', function() {
+        const newPassword = $('#new_password').val();
+        const confirmPassword = $('#confirm_new_password').val();
+        const $btn = $(this);
+        
+        // Validate
+        if (!newPassword || newPassword.length < 8) {
+            showResetPasswordError('Password must be at least 8 characters');
+            return;
+        }
+        
+        if (!/[A-Z]/.test(newPassword)) {
+            showResetPasswordError('Password must contain at least one uppercase letter');
+            return;
+        }
+        
+        if (!/[a-z]/.test(newPassword)) {
+            showResetPasswordError('Password must contain at least one lowercase letter');
+            return;
+        }
+        
+        if (!/[0-9]/.test(newPassword)) {
+            showResetPasswordError('Password must contain at least one number');
+            return;
+        }
+        
+        if (newPassword !== confirmPassword) {
+            showResetPasswordError('Passwords do not match');
+            $('#confirm_new_password').addClass('is-invalid');
+            return;
+        }
+        
+        $('#resetPasswordError').hide();
+        
+        $btn.find('.btn-text').hide();
+        $btn.find('.btn-loader').show();
+        $btn.prop('disabled', true);
+        
+        $.ajax({
+            url: 'auth/forgot_password/reset_password.php',
+            type: 'POST',
+            data: { new_password: newPassword },
+            dataType: 'json',
+            success: function(response) {
+                if (response.success) {
+                    $('#resetPasswordModal').modal('hide');
+                    
+                    // Show success message
+                    showAlert('success', 'Password reset successfully! You can now login with your new password.');
+                    
+                    // Clear form
+                    $('#email').val('');
+                    $('#password').val('');
+                    
+                    // Redirect or just focus on login
+                    setTimeout(function() {
+                        $('#email').focus();
+                    }, 2000);
+                } else {
+                    showResetPasswordError(response.message);
+                    resetModalButton($btn);
+                }
+            },
+            error: function() {
+                showResetPasswordError('Failed to reset password. Please try again.');
+                resetModalButton($btn);
+            }
+        });
+    });
+
+    // Timer for Reset Code
+    function startResetTimer() {
+        clearInterval(resetTimer);
+        resetTimeLeft = 600;
+        $('#resendResetCode').prop('disabled', true);
+        
+        resetTimer = setInterval(function() {
+            resetTimeLeft--;
+            
+            const minutes = Math.floor(resetTimeLeft / 60);
+            const seconds = resetTimeLeft % 60;
+            $('#resetTimer').text(`${minutes}:${seconds.toString().padStart(2, '0')}`);
+            
+            if (resetTimeLeft === 540) {
+                $('#resendResetCode').prop('disabled', false);
+            }
+            
+            if (resetTimeLeft <= 0) {
+                clearInterval(resetTimer);
+                $('#resetTimer').text('0:00');
+                showResetCodeError('Code has expired. Please request a new one.');
+                $('#resendResetCode').prop('disabled', false);
+            }
+        }, 1000);
+    }
+
+    // Helper Functions for Forgot Password
+    function showForgotError(message) {
+        $('#forgotEmailErrorText').text(message);
+        $('#forgotEmailError').show();
+    }
+
+    function showResetCodeError(message, type = 'danger') {
+        const $error = $('#resetCodeError');
+        $error.removeClass('alert-danger alert-success').addClass('alert-' + type);
+        $('#resetCodeErrorText').text(message);
+        $error.show();
+    }
+
+    function showResetPasswordError(message) {
+        $('#resetPasswordErrorText').text(message);
+        $('#resetPasswordError').show();
+    }
+
+    function resetModalButton($btn) {
+        $btn.find('.btn-text, .verify-text').show();
+        $btn.find('.btn-loader, .verify-loader').hide();
+        $btn.prop('disabled', false);
+    }
+
+
+
+
+
+
+
+
 });
 
 // ===================================
@@ -270,3 +694,4 @@ $(document).ready(function() {
 window.addEventListener('load', function() {
     document.body.classList.add('loaded');
 });
+

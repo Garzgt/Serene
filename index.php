@@ -1,3 +1,30 @@
+<?php
+session_start();
+
+// Check if already logged in
+if (isset($_SESSION['logged_in']) && $_SESSION['logged_in'] === true) {
+    // Redirect based on role
+    switch ($_SESSION['role']) {
+        case 'student':
+            header('Location: student/dashboard.php');
+            exit;
+        case 'counselor':
+            header('Location: counselor/dashboard.php');
+            exit;
+        case 'admin':
+            header('Location: admin/dashboard.php');
+            exit;
+    }
+}
+
+// Check for Remember Me cookie
+require_once 'auth/check_remember.php';
+?>
+
+
+
+
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -177,7 +204,7 @@
                                     Remember me
                                 </label>
                             </div>
-                            <a href="auth/forgot_password.php" class="forgot-link">Forgot Password?</a>
+                            <a href="#forgotPassword" class="forgot-link" id="forgotPasswordLink">Forgot Password?</a>
                         </div>
 
                         <!-- Submit Button -->
@@ -297,6 +324,356 @@
             </div>
         </div>
     </div>
+
+
+
+
+
+    <!-- ============================================ -->
+    <!-- FORGOT PASSWORD MODALS - ADD THIS SECTION -->
+    <!-- ============================================ -->
+
+    <!-- Modal 1: Enter Email -->
+    <div class="modal fade" id="forgotPasswordModal" tabindex="-1" data-bs-backdrop="static" data-bs-keyboard="false">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header bg-maroon text-white">
+                    <h5 class="modal-title">
+                        <i class="fas fa-key me-2"></i>Forgot Password
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="text-center mb-4">
+                        <div class="forgot-icon">
+                            <i class="fas fa-lock"></i>
+                        </div>
+                        <p class="text-muted mt-3">
+                            Enter your registered PamSU email address and we'll send you a verification code to reset your password.
+                        </p>
+                    </div>
+                    
+                    <form id="forgotPasswordForm">
+                        <div class="mb-3">
+                            <label for="forgot_email" class="form-label">PamSU Email Address</label>
+                            <input 
+                                type="email" 
+                                class="form-control" 
+                                id="forgot_email" 
+                                name="forgot_email" 
+                                placeholder="your.email@pampangastateu.edu.ph"
+                                required
+                            >
+                            <div class="invalid-feedback">Please enter a valid PamSU email</div>
+                        </div>
+                        
+                        <div id="forgotEmailError" class="alert alert-danger" style="display: none;">
+                            <i class="fas fa-exclamation-circle me-2"></i>
+                            <span id="forgotEmailErrorText"></span>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-maroon" id="sendResetCodeBtn">
+                        <span class="btn-text">
+                            <i class="fas fa-paper-plane me-1"></i>Send Code
+                        </span>
+                        <span class="btn-loader" style="display: none;">
+                            <i class="fas fa-spinner fa-spin"></i> Sending...
+                        </span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 2: Verify Code -->
+    <div class="modal fade" id="verifyResetCodeModal" tabindex="-1" data-bs-backdrop="static" data-bs-keyboard="false">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header bg-maroon text-white">
+                    <h5 class="modal-title">
+                        <i class="fas fa-shield-check me-2"></i>Verify Code
+                    </h5>
+                </div>
+                <div class="modal-body text-center">
+                    <div class="mb-4">
+                        <div class="verification-icon">
+                            <i class="fas fa-envelope-circle-check"></i>
+                        </div>
+                        <h5 class="mt-3">Enter Verification Code</h5>
+                        <p class="text-muted">
+                            We've sent a 6-digit code to:<br>
+                            <strong id="resetEmailDisplay"></strong>
+                        </p>
+                    </div>
+                    
+                    <!-- Code Input -->
+                    <div class="verification-input-group">
+                        <input type="text" class="reset-code-input" maxlength="1" pattern="[0-9]" inputmode="numeric">
+                        <input type="text" class="reset-code-input" maxlength="1" pattern="[0-9]" inputmode="numeric">
+                        <input type="text" class="reset-code-input" maxlength="1" pattern="[0-9]" inputmode="numeric">
+                        <input type="text" class="reset-code-input" maxlength="1" pattern="[0-9]" inputmode="numeric">
+                        <input type="text" class="reset-code-input" maxlength="1" pattern="[0-9]" inputmode="numeric">
+                        <input type="text" class="reset-code-input" maxlength="1" pattern="[0-9]" inputmode="numeric">
+                    </div>
+                    
+                    <!-- Error Message -->
+                    <div id="resetCodeError" class="alert alert-danger mt-3" style="display: none;">
+                        <i class="fas fa-exclamation-circle me-2"></i>
+                        <span id="resetCodeErrorText"></span>
+                    </div>
+                    
+                    <!-- Timer -->
+                    <div class="mt-3">
+                        <p class="text-muted mb-2">
+                            <i class="fas fa-clock me-1"></i>
+                            Code expires in: <span id="resetTimer" class="text-danger fw-bold">10:00</span>
+                        </p>
+                    </div>
+                    
+                    <!-- Resend Link -->
+                    <div class="mt-2">
+                        <button type="button" class="btn btn-link btn-sm" id="resendResetCode" disabled>
+                            <i class="fas fa-redo me-1"></i>Resend Code
+                        </button>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" id="backToEmailStep">
+                        <i class="fas fa-arrow-left me-1"></i>Back
+                    </button>
+                    <button type="button" class="btn btn-maroon" id="verifyResetCodeBtn">
+                        <span class="verify-text">Verify Code</span>
+                        <span class="verify-loader" style="display: none;">
+                            <i class="fas fa-spinner fa-spin"></i> Verifying...
+                        </span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 3: Reset Password -->
+    <div class="modal fade" id="resetPasswordModal" tabindex="-1" data-bs-backdrop="static" data-bs-keyboard="false">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header bg-maroon text-white">
+                    <h5 class="modal-title">
+                        <i class="fas fa-lock-open me-2"></i>Create New Password
+                    </h5>
+                </div>
+                <div class="modal-body">
+                    <div class="text-center mb-4">
+                        <div class="forgot-icon">
+                            <i class="fas fa-check-circle text-success"></i>
+                        </div>
+                        <p class="text-muted mt-3">
+                            Code verified! Now create your new password.
+                        </p>
+                    </div>
+                    
+                    <form id="newPasswordForm">
+                        <!-- New Password -->
+                        <div class="mb-3">
+                            <label for="new_password" class="form-label">
+                                New Password <span class="text-danger">*</span>
+                            </label>
+                            <div class="password-wrapper">
+                                <input 
+                                    type="password" 
+                                    class="form-control" 
+                                    id="new_password" 
+                                    name="new_password" 
+                                    placeholder="Enter new password"
+                                    required
+                                >
+                                <button type="button" class="password-toggle" id="toggleNewPassword">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                            <div class="password-strength mt-2">
+                                <div class="password-strength-bar" id="newStrengthBar"></div>
+                            </div>
+                            <div class="password-requirements mt-2">
+                                <small><strong>Password must contain:</strong></small>
+                                <ul id="newPasswordReqs" style="font-size: 12px; margin-top: 5px; list-style: none; padding-left: 0;">
+                                    <li id="new-req-length"><i class="fas fa-circle"></i> At least 8 characters</li>
+                                    <li id="new-req-uppercase"><i class="fas fa-circle"></i> One uppercase letter</li>
+                                    <li id="new-req-lowercase"><i class="fas fa-circle"></i> One lowercase letter</li>
+                                    <li id="new-req-number"><i class="fas fa-circle"></i> One number</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Confirm New Password -->
+                        <div class="mb-3">
+                            <label for="confirm_new_password" class="form-label">
+                                Confirm New Password <span class="text-danger">*</span>
+                            </label>
+                            <div class="password-wrapper">
+                                <input 
+                                    type="password" 
+                                    class="form-control" 
+                                    id="confirm_new_password" 
+                                    name="confirm_new_password" 
+                                    placeholder="Re-enter new password"
+                                    required
+                                >
+                                <button type="button" class="password-toggle" id="toggleConfirmNewPassword">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                            <div class="invalid-feedback">Passwords do not match</div>
+                        </div>
+                        
+                        <div id="resetPasswordError" class="alert alert-danger" style="display: none;">
+                            <i class="fas fa-exclamation-circle me-2"></i>
+                            <span id="resetPasswordErrorText"></span>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-maroon w-100" id="resetPasswordBtn">
+                        <span class="btn-text">
+                            <i class="fas fa-check me-1"></i>Reset Password
+                        </span>
+                        <span class="btn-loader" style="display: none;">
+                            <i class="fas fa-spinner fa-spin"></i> Resetting...
+                        </span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Modal Styles -->
+    <style>
+    .bg-maroon {
+        background: linear-gradient(135deg, #800000 0%, #5C0000 100%);
+    }
+
+    .btn-maroon {
+        background: linear-gradient(135deg, #800000 0%, #5C0000 100%);
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        font-weight: 500;
+        transition: all 0.3s ease;
+    }
+
+    .btn-maroon:hover {
+        background: linear-gradient(135deg, #5C0000 0%, #800000 100%);
+        color: white;
+        transform: translateY(-1px);
+        box-shadow: 0 4px 8px rgba(128, 0, 0, 0.3);
+    }
+
+    .forgot-icon {
+        width: 80px;
+        height: 80px;
+        background: rgba(128, 0, 0, 0.1);
+        border-radius: 50%;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 40px;
+        color: #800000;
+    }
+
+    .verification-icon {
+        width: 100px;
+        height: 100px;
+        background: rgba(128, 0, 0, 0.1);
+        border-radius: 50%;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 48px;
+        color: #800000;
+    }
+
+    .verification-input-group {
+        display: flex;
+        gap: 10px;
+        justify-content: center;
+        margin: 20px 0;
+    }
+
+    .reset-code-input {
+        width: 50px;
+        height: 60px;
+        text-align: center;
+        font-size: 24px;
+        font-weight: bold;
+        border: 2px solid #dee2e6;
+        border-radius: 8px;
+        transition: all 0.3s ease;
+    }
+
+    .reset-code-input:focus {
+        outline: none;
+        border-color: #800000;
+        box-shadow: 0 0 0 3px rgba(128, 0, 0, 0.1);
+    }
+
+    .reset-code-input.error {
+        border-color: #dc3545;
+        animation: shake 0.5s;
+    }
+
+    @keyframes shake {
+        0%, 100% { transform: translateX(0); }
+        10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+        20%, 40%, 60%, 80% { transform: translateX(5px); }
+    }
+
+    .password-strength {
+        height: 5px;
+        background: #e0e0e0;
+        border-radius: 3px;
+        overflow: hidden;
+    }
+
+    .password-strength-bar {
+        height: 100%;
+        width: 0%;
+        transition: all 0.3s ease;
+    }
+
+    .password-strength-bar.strength-weak {
+        width: 33%;
+        background: #dc3545;
+    }
+
+    .password-strength-bar.strength-medium {
+        width: 66%;
+        background: #ffc107;
+    }
+
+    .password-strength-bar.strength-strong {
+        width: 100%;
+        background: #28a745;
+    }
+
+    .password-requirements li {
+        color: #999;
+        font-size: 13px;
+        margin: 5px 0;
+    }
+
+    .password-requirements li.valid {
+        color: #28a745;
+    }
+
+    .password-requirements li i {
+        font-size: 10px;
+        margin-right: 5px;
+    }
+    </style>
+
+
 
     <!-- jQuery -->
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>

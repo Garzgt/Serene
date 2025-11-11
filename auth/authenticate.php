@@ -15,7 +15,7 @@ header('Content-Type: application/json');
 // Get POST data
 $email = isset($_POST['email']) ? trim($_POST['email']) : '';
 $password = isset($_POST['password']) ? $_POST['password'] : '';
-$remember = isset($_POST['remember']) ? $_POST['remember'] : false;
+$remember = isset($_POST['remember']) && $_POST['remember'] === 'true'; // Convert to boolean
 
 // Validation
 if (empty($email) || empty($password)) {
@@ -96,6 +96,49 @@ try {
         $_SESSION['agreed_to_confidentiality'] = $user['agreed_to_confidentiality'];
     } elseif ($user['role'] === 'counselor') {
         $_SESSION['counselor_id'] = $user['counselor_id'];
+    }
+
+    // ✅ REMEMBER ME FUNCTIONALITY
+    if ($remember) {
+        // Generate secure random token
+        $token = bin2hex(random_bytes(32)); // 64 character token
+        $expiry = date('Y-m-d H:i:s', strtotime('+30 days')); // Valid for 30 days
+        
+        // Store token in database
+        $rememberSql = "UPDATE tbl_users 
+                        SET remember_token = :token, 
+                            remember_token_expiry = :expiry 
+                        WHERE user_id = :user_id";
+        $rememberStmt = $conn->prepare($rememberSql);
+        $rememberStmt->execute([
+            ':token' => hash('sha256', $token), // Store hashed token for security
+            ':expiry' => $expiry,
+            ':user_id' => $user['user_id']
+        ]);
+        
+        // Set cookie (store plain token in cookie, hashed in DB)
+        setcookie(
+            'serene_remember',           // Cookie name
+            $token,                      // Plain token value
+            time() + (30 * 24 * 60 * 60), // 30 days
+            '/',                         // Path
+            '',                          // Domain (empty = current domain)
+            false,                       // Secure (set true if using HTTPS)
+            true                         // HTTP only (prevent JavaScript access)
+        );
+    } else {
+        // Clear remember me if unchecked
+        $clearRememberSql = "UPDATE tbl_users 
+                             SET remember_token = NULL, 
+                                 remember_token_expiry = NULL 
+                             WHERE user_id = :user_id";
+        $clearRememberStmt = $conn->prepare($clearRememberSql);
+        $clearRememberStmt->execute([':user_id' => $user['user_id']]);
+        
+        // Delete cookie if exists
+        if (isset($_COOKIE['serene_remember'])) {
+            setcookie('serene_remember', '', time() - 3600, '/');
+        }
     }
 
     // Update last login
