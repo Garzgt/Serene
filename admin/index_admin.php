@@ -63,8 +63,10 @@ try {
 
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
     <!-- SweetAlert2 CSS -->
     <link href="https://cdn.jsdelivr.net/npm/sweetalert2@11.10.0/dist/sweetalert2.min.css" rel="stylesheet">
+
     <!-- Custom CSS -->
     <link rel="stylesheet" href="index_admin.css">
 </head>
@@ -153,7 +155,8 @@ try {
                     </li>
                     <li class="menu-item">
                         <a href="#" class="logout-link">
-                            <i class="fas fa-sign-out-alt"></i> Logout
+                            <i class="fas fa-sign-out-alt"></i>
+                            <span>Logout</span>
                         </a>
                     </li>
                 </ul>
@@ -192,7 +195,7 @@ try {
                 <!-- Search Bar -->
                 <div class="search-bar">
                     <i class="fas fa-search"></i>
-                    <input type="text" placeholder="Search...">
+                    <input type="text" placeholder="Search..." id="searchInput">
                 </div>
 
                 <!-- Notifications -->
@@ -218,14 +221,16 @@ try {
                         <i class="fas fa-chevron-down"></i>
                     </button>
                     <div class="dropdown-menu" id="profileDropdownMenu">
-                        <a href="#profile" class="menu-link-profile"><i class="fas fa-user"></i> My Profile</a>
-                        <a href="#settings" class="menu-link-settings"><i class="fas fa-cog"></i> Settings</a>
+                        <a href="#profile" class="menu-link-profile">
+                            <i class="fas fa-user"></i> My Profile
+                        </a>
+                        <a href="#settings" class="menu-link-settings">
+                            <i class="fas fa-cog"></i> Settings
+                        </a>
                         <div class="dropdown-divider"></div>
-                        <li class="menu-item">
                         <a href="#" class="logout-link">
                             <i class="fas fa-sign-out-alt"></i> Logout
                         </a>
-                    </li>
                     </div>
                 </div>
             </div>
@@ -258,6 +263,7 @@ try {
 
     <!-- Bootstrap 5 JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
     <!-- SweetAlert2 JS -->
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.10.0/dist/sweetalert2.all.min.js"></script>
 

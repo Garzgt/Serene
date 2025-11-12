@@ -5,3 +5,7 @@ Act like a proffesional programmer that can help me guide me and make a code for
 4. My db.php
 
 and after that i tell you what to do.
+
+ok now next lets start building the settings.php css and js in admin make sure its responsive and fully functional and connected also to database the css will having unique identifier and also make the design simple and the features put only importance dont include unesessary just simple code for it and also make her own ajax js to load in index_admin php to handle the proper ajax of and make sure if having search box and drop down combo box make sure it auto refresh the table have that then build base on system now show me the full code of each file needed ready to copy paste.
+
+ok now next mental_health.php in admin Mental Health concerns how it work in admin base on papers? dont code yet.

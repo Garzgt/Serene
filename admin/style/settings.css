@@ -1,0 +1,458 @@
+/**
+ * Settings Styles
+ * SERENE System - Admin
+ */
+
+/* ============================================
+   SETTINGS CONTAINER
+   ============================================ */
+.settings-container {
+    padding: 0;
+}
+
+/* ============================================
+   SETTINGS HEADER
+   ============================================ */
+.settings-header {
+    margin-bottom: 2rem;
+}
+
+.settings-header h2 {
+    margin: 0;
+    font-size: 1.75rem;
+    font-weight: 600;
+    color: #2c3e50;
+    display: flex;
+    align-items: center;
+}
+
+.settings-header p {
+    margin: 0.25rem 0 0 0;
+    color: #7f8c8d;
+}
+
+/* ============================================
+   SETTINGS TABS
+   ============================================ */
+.settings-tabs {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+}
+
+.settings-tabs .nav-tabs {
+    border-bottom: 2px solid #ecf0f1;
+    padding: 1rem 1.5rem 0;
+    background: #f8f9fa;
+}
+
+.settings-tabs .nav-link {
+    border: none;
+    color: #6c757d;
+    font-weight: 500;
+    padding: 0.75rem 1.25rem;
+    border-radius: 8px 8px 0 0;
+    transition: all 0.3s ease;
+    margin-right: 0.5rem;
+}
+
+.settings-tabs .nav-link:hover {
+    color: #800000;
+    background: rgba(128, 0, 0, 0.05);
+}
+
+.settings-tabs .nav-link.active {
+    color: #800000;
+    background: white;
+    border-bottom: 3px solid #800000;
+}
+
+.settings-tabs .tab-content {
+    padding: 2rem 1.5rem;
+}
+
+/* ============================================
+   SETTINGS SECTION
+   ============================================ */
+.settings-section {
+    margin-bottom: 2.5rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid #ecf0f1;
+}
+
+.settings-section:last-child {
+    border-bottom: none;
+}
+
+.section-header-settings {
+    margin-bottom: 1.5rem;
+}
+
+.section-header-settings h5 {
+    margin: 0 0 0.5rem 0;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #2c3e50;
+    display: flex;
+    align-items: center;
+}
+
+.section-header-settings p {
+    margin: 0;
+    color: #7f8c8d;
+    font-size: 0.95rem;
+}
+
+/* ============================================
+   FORM ELEMENTS
+   ============================================ */
+.form-label {
+    font-weight: 500;
+    color: #495057;
+    margin-bottom: 0.5rem;
+}
+
+.form-control,
+.form-select {
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+    padding: 0.65rem 1rem;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: #800000;
+    box-shadow: 0 0 0 0.2rem rgba(128, 0, 0, 0.1);
+}
+
+/* Password Input Wrapper */
+.password-input-wrapper {
+    position: relative;
+}
+
+.password-input-wrapper input {
+    padding-right: 3rem;
+}
+
+.btn-toggle-password {
+    position: absolute;
+    right: 0.75rem;
+    top: 50%;
+    transform: translateY(-50%);
+    background: transparent;
+    border: none;
+    color: #6c757d;
+    cursor: pointer;
+    padding: 0.5rem;
+    transition: color 0.3s ease;
+}
+
+.btn-toggle-password:hover {
+    color: #800000;
+}
+
+/* Password Strength Indicator */
+.password-strength {
+    margin-top: 1rem;
+    padding: 1rem;
+    background: #f8f9fa;
+    border-radius: 8px;
+}
+
+.strength-label {
+    font-size: 0.9rem;
+    color: #495057;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+}
+
+.strength-bar {
+    height: 8px;
+    background: #e9ecef;
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 0.5rem;
+}
+
+.strength-fill {
+    height: 100%;
+    transition: all 0.3s ease;
+    border-radius: 4px;
+}
+
+.strength-fill.weak {
+    width: 33%;
+    background: #dc3545;
+}
+
+.strength-fill.medium {
+    width: 66%;
+    background: #ffc107;
+}
+
+.strength-fill.strong {
+    width: 100%;
+    background: #28a745;
+}
+
+.strength-text {
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+.strength-text.weak {
+    color: #dc3545;
+}
+
+.strength-text.medium {
+    color: #ffc107;
+}
+
+.strength-text.strong {
+    color: #28a745;
+}
+
+/* ============================================
+   PREFERENCE ITEMS
+   ============================================ */
+.preference-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.25rem;
+    background: #f8f9fa;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+}
+
+.preference-info h6 {
+    margin: 0 0 0.25rem 0;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #2c3e50;
+}
+
+.preference-info p {
+    margin: 0;
+    font-size: 0.9rem;
+    color: #6c757d;
+}
+
+.preference-toggle .form-switch {
+    margin: 0;
+}
+
+.preference-toggle .form-check-input {
+    width: 3rem;
+    height: 1.5rem;
+    cursor: pointer;
+}
+
+.preference-toggle .form-check-input:checked {
+    background-color: #800000;
+    border-color: #800000;
+}
+
+.preference-control {
+    min-width: 200px;
+}
+
+/* ============================================
+   SESSION INFO
+   ============================================ */
+.session-info {
+    background: #f8f9fa;
+    border-radius: 8px;
+    padding: 1rem;
+}
+
+.session-item {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+}
+
+.session-icon {
+    width: 50px;
+    height: 50px;
+    background: rgba(128, 0, 0, 0.1);
+    color: #800000;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+}
+
+.session-details {
+    flex: 1;
+}
+
+.session-details h6 {
+    margin: 0 0 0.25rem 0;
+    font-weight: 600;
+    color: #2c3e50;
+}
+
+.session-details p {
+    margin: 0;
+    font-size: 0.9rem;
+    color: #6c757d;
+}
+
+/* ============================================
+   SYSTEM INFO GRID
+   ============================================ */
+.system-info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.25rem;
+}
+
+.info-card {
+    background: #f8f9fa;
+    padding: 1.25rem;
+    border-radius: 8px;
+    border-left: 4px solid #800000;
+}
+
+.info-label {
+    font-size: 0.85rem;
+    color: #6c757d;
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.info-value {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #2c3e50;
+}
+
+/* ============================================
+   ABOUT CONTENT
+   ============================================ */
+.about-content {
+    color: #495057;
+    line-height: 1.7;
+}
+
+.about-content p {
+    margin-bottom: 1rem;
+}
+
+.about-content ul {
+    padding-left: 1.5rem;
+}
+
+.about-content li {
+    margin-bottom: 0.5rem;
+}
+
+/* ============================================
+   DANGER ZONE
+   ============================================ */
+.danger-zone {
+    border: 2px solid #dc3545;
+    border-radius: 8px;
+    padding: 1.5rem;
+    background: #fff5f5;
+}
+
+.danger-zone .section-header-settings h5 {
+    color: #dc3545;
+}
+
+.btn-outline-danger {
+    border-width: 2px;
+    font-weight: 500;
+}
+
+/* ============================================
+   BUTTONS
+   ============================================ */
+.btn-maroon {
+    background: #800000;
+    color: white;
+    border: none;
+    padding: 0.65rem 1.5rem;
+    border-radius: 8px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.btn-maroon:hover {
+    background: #600000;
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(128, 0, 0, 0.3);
+}
+
+/* ============================================
+   RESPONSIVE DESIGN
+   ============================================ */
+@media (max-width: 992px) {
+    .settings-tabs .nav-tabs {
+        padding: 0.75rem 1rem 0;
+        overflow-x: auto;
+        flex-wrap: nowrap;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .settings-tabs .nav-link {
+        white-space: nowrap;
+    }
+
+    .system-info-grid {
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .settings-header h2 {
+        font-size: 1.5rem;
+    }
+
+    .settings-tabs .tab-content {
+        padding: 1.5rem 1rem;
+    }
+
+    .preference-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+    }
+
+    .preference-control {
+        width: 100%;
+    }
+
+    .session-item {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .system-info-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 576px) {
+    .settings-tabs .nav-tabs {
+        flex-direction: column;
+    }
+
+    .settings-tabs .nav-link {
+        margin-right: 0;
+        margin-bottom: 0.25rem;
+        border-radius: 8px;
+    }
+
+    .btn-maroon {
+        width: 100%;
+    }
+}

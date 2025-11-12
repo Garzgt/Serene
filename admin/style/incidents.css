@@ -1,0 +1,641 @@
+/**
+ * Incident Management Styles
+ * SERENE System - Admin
+ */
+
+/* ============================================
+   INCIDENTS CONTAINER
+   ============================================ */
+.incidents-container {
+    padding: 0;
+}
+
+/* ============================================
+   INCIDENTS HEADER
+   ============================================ */
+.incidents-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.incidents-header h2 {
+    margin: 0;
+    font-size: 1.75rem;
+    font-weight: 600;
+    color: #2c3e50;
+    display: flex;
+    align-items: center;
+}
+
+.incidents-header p {
+    margin: 0.25rem 0 0 0;
+    color: #7f8c8d;
+}
+
+.btn-create-incident {
+    background: #800000;
+    color: white;
+    border: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 8px rgba(128, 0, 0, 0.2);
+}
+
+.btn-create-incident:hover {
+    background: #600000;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(128, 0, 0, 0.3);
+}
+
+/* ============================================
+   STATISTICS CARDS
+   ============================================ */
+.incidents-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.stat-card-incident {
+    background: white;
+    border-radius: 12px;
+    padding: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    border-left: 4px solid;
+    transition: transform 0.3s ease;
+}
+
+.stat-card-incident:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+}
+
+.stat-card-incident.stat-primary {
+    border-left-color: #800000;
+}
+
+.stat-card-incident.stat-warning {
+    border-left-color: #ffc107;
+}
+
+.stat-card-incident.stat-danger {
+    border-left-color: #dc3545;
+}
+
+.stat-icon-incident {
+    width: 60px;
+    height: 60px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.75rem;
+    flex-shrink: 0;
+}
+
+.stat-primary .stat-icon-incident {
+    background: rgba(128, 0, 0, 0.1);
+    color: #800000;
+}
+
+.stat-warning .stat-icon-incident {
+    background: rgba(255, 193, 7, 0.1);
+    color: #ffc107;
+}
+
+.stat-danger .stat-icon-incident {
+    background: rgba(220, 53, 69, 0.1);
+    color: #dc3545;
+}
+
+.stat-info-incident h3 {
+    margin: 0;
+    font-size: 2rem;
+    font-weight: 700;
+    color: #2c3e50;
+}
+
+.stat-info-incident p {
+    margin: 0.25rem 0 0 0;
+    color: #7f8c8d;
+    font-size: 0.95rem;
+}
+
+/* ============================================
+   FILTERS & SEARCH
+   ============================================ */
+.incidents-filters {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 12px;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.filter-group {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.search-box-incident {
+    position: relative;
+    flex: 1;
+    min-width: 250px;
+}
+
+.search-box-incident i {
+    position: absolute;
+    left: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #7f8c8d;
+}
+
+.search-box-incident input {
+    width: 100%;
+    padding: 0.75rem 1rem 0.75rem 2.75rem;
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+}
+
+.search-box-incident input:focus {
+    outline: none;
+    border-color: #800000;
+    box-shadow: 0 0 0 0.2rem rgba(128, 0, 0, 0.1);
+}
+
+.filter-select {
+    padding: 0.75rem 1rem;
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    background: white;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    min-width: 150px;
+}
+
+.filter-select:focus {
+    outline: none;
+    border-color: #800000;
+    box-shadow: 0 0 0 0.2rem rgba(128, 0, 0, 0.1);
+}
+
+.btn-reset-filter {
+    padding: 0.75rem 1.25rem;
+    background: #6c757d;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.btn-reset-filter:hover {
+    background: #5a6268;
+}
+
+/* ============================================
+   TABLE CONTAINER
+   ============================================ */
+.incidents-table-container {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+}
+
+.table-responsive {
+    overflow-x: auto;
+}
+
+.incidents-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0;
+}
+
+.incidents-table thead {
+    background: #f8f9fa;
+    border-bottom: 2px solid #dee2e6;
+}
+
+.incidents-table thead th {
+    padding: 1rem;
+    text-align: left;
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: #2c3e50;
+    white-space: nowrap;
+}
+
+.incidents-table tbody tr {
+    border-bottom: 1px solid #ecf0f1;
+    transition: background 0.3s ease;
+}
+
+.incidents-table tbody tr:hover {
+    background: #f8f9fa;
+}
+
+.incidents-table tbody td {
+    padding: 1rem;
+    font-size: 0.9rem;
+    color: #495057;
+    vertical-align: middle;
+}
+
+/* Student Column */
+.student-info-incident {
+    display: flex;
+    flex-direction: column;
+}
+
+.student-name-incident {
+    font-weight: 600;
+    color: #2c3e50;
+}
+
+.student-number-incident {
+    font-size: 0.85rem;
+    color: #7f8c8d;
+}
+
+/* Status Badge */
+.status-badge-incident {
+    display: inline-block;
+    padding: 0.35rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.status-badge-incident.status-draft {
+    background: #e9ecef;
+    color: #495057;
+}
+
+.status-badge-incident.status-submitted {
+    background: #cfe2ff;
+    color: #084298;
+}
+
+.status-badge-incident.status-under-review {
+    background: #fff3cd;
+    color: #997404;
+}
+
+.status-badge-incident.status-reviewed {
+    background: #d1e7dd;
+    color: #0a3622;
+}
+
+.status-badge-incident.status-closed {
+    background: #6c757d;
+    color: white;
+}
+
+/* Category Badge */
+.category-badge-incident {
+    display: inline-block;
+    padding: 0.35rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.category-badge-incident.category-minor {
+    background: #d1e7dd;
+    color: #0a3622;
+}
+
+.category-badge-incident.category-moderate {
+    background: #cfe2ff;
+    color: #084298;
+}
+
+.category-badge-incident.category-major {
+    background: #fff3cd;
+    color: #997404;
+}
+
+.category-badge-incident.category-critical {
+    background: #f8d7da;
+    color: #842029;
+}
+
+/* Action Buttons */
+.action-buttons-incident {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.btn-action-incident {
+    padding: 0.4rem 0.75rem;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+.btn-action-incident.btn-view {
+    background: #0dcaf0;
+    color: white;
+}
+
+.btn-action-incident.btn-view:hover {
+    background: #0bb5d6;
+}
+
+.btn-action-incident.btn-edit {
+    background: #ffc107;
+    color: #000;
+}
+
+.btn-action-incident.btn-edit:hover {
+    background: #e0a800;
+}
+
+.btn-action-incident.btn-delete {
+    background: #dc3545;
+    color: white;
+}
+
+.btn-action-incident.btn-delete:hover {
+    background: #bb2d3b;
+}
+
+/* Empty State */
+.empty-state-incident {
+    text-align: center;
+    padding: 3rem 1rem;
+    color: #95a5a6;
+}
+
+.empty-state-incident i {
+    font-size: 3.5rem;
+    margin-bottom: 1rem;
+    opacity: 0.5;
+}
+
+.empty-state-incident p {
+    margin: 0;
+    font-size: 1.1rem;
+}
+
+/* ============================================
+   PAGINATION
+   ============================================ */
+.pagination-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.25rem 1.5rem;
+    border-top: 1px solid #ecf0f1;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.pagination-info {
+    color: #7f8c8d;
+    font-size: 0.9rem;
+}
+
+.pagination-buttons {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.pagination-btn {
+    padding: 0.5rem 1rem;
+    border: 1px solid #dee2e6;
+    background: white;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+}
+
+.pagination-btn:hover:not(:disabled) {
+    background: #800000;
+    color: white;
+    border-color: #800000;
+}
+
+.pagination-btn.active {
+    background: #800000;
+    color: white;
+    border-color: #800000;
+}
+
+.pagination-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* ============================================
+   MODAL STYLES
+   ============================================ */
+.form-section {
+    margin-bottom: 2rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid #ecf0f1;
+}
+
+.form-section:last-child {
+    border-bottom: none;
+}
+
+.section-title {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #800000;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.btn-add-person {
+    background: #28a745;
+    color: white;
+    border: none;
+    padding: 0.4rem 0.75rem;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    transition: all 0.3s ease;
+}
+
+.btn-add-person:hover {
+    background: #218838;
+}
+
+.person-item {
+    background: #f8f9fa;
+    padding: 1rem;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+    position: relative;
+}
+
+.btn-remove-person {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    background: #dc3545;
+    color: white;
+    border: none;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+}
+
+.btn-remove-person:hover {
+    background: #bb2d3b;
+}
+
+.btn-maroon {
+    background: #800000;
+    color: white;
+    border: none;
+    padding: 0.5rem 1.25rem;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+}
+
+.btn-maroon:hover {
+    background: #600000;
+}
+
+/* View Incident Content */
+.incident-detail-section {
+    margin-bottom: 1.5rem;
+}
+
+.incident-detail-section h6 {
+    font-weight: 600;
+    color: #800000;
+    margin-bottom: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.detail-row {
+    display: flex;
+    margin-bottom: 0.5rem;
+}
+
+.detail-label {
+    font-weight: 600;
+    color: #495057;
+    width: 150px;
+    flex-shrink: 0;
+}
+
+.detail-value {
+    color: #6c757d;
+    flex: 1;
+}
+
+/* ============================================
+   RESPONSIVE DESIGN
+   ============================================ */
+@media (max-width: 992px) {
+    .incidents-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .filter-group {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .search-box-incident,
+    .filter-select {
+        width: 100%;
+        min-width: auto;
+    }
+
+    .incidents-stats {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .incidents-table {
+        font-size: 0.85rem;
+    }
+
+    .incidents-table thead th,
+    .incidents-table tbody td {
+        padding: 0.75rem 0.5rem;
+    }
+
+    .action-buttons-incident {
+        flex-direction: column;
+    }
+
+    .btn-action-incident {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 576px) {
+    .incidents-header h2 {
+        font-size: 1.5rem;
+    }
+
+    .btn-create-incident {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .pagination-container {
+        flex-direction: column;
+    }
+
+    .pagination-buttons {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+}
