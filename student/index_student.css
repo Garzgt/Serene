@@ -976,3 +976,28 @@ body {
         width: 100%;
     }
 }
+
+/* Profile Avatar Images */
+.profile-avatar-large {
+    overflow: hidden;
+    border: 3px solid var(--maroon-primary);
+}
+
+.profile-avatar-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+.profile-avatar,
+.dropdown-avatar {
+    overflow: hidden;
+}
+
+.profile-avatar-img-small {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}

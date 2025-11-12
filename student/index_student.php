@@ -14,19 +14,10 @@ if ($_SESSION['role'] !== 'student') {
 
 require_once '../config/db.php';
 
-// Get student info
+// Get student info WITH PROFILE PICTURE BLOB
 $user_id = $_SESSION['user_id'];
 $stmt = $conn->prepare("
-    SELECT u.first_name, u.last_name, u.email, u.profile_picture,
-           s.student_id, s.student_number, s.course, s.year_level, s.section
-    FROM tbl_users u
-    INNER JOIN tbl_students s ON u.user_id = s.user_id
-    WHERE u.user_id = ?
-");
-// Get student info
-$user_id = $_SESSION['user_id'];
-$stmt = $conn->prepare("
-    SELECT u.first_name, u.last_name, u.email, u.profile_picture,
+    SELECT u.first_name, u.last_name, u.email, u.profile_picture, u.profile_picture_blob,
            s.student_id, s.student_number, s.course, s.year_level, s.section
     FROM tbl_users u
     INNER JOIN tbl_students s ON u.user_id = s.user_id
@@ -35,18 +26,36 @@ $stmt = $conn->prepare("
 $stmt->execute([$user_id]);
 $student = $stmt->fetch();
 
+// Check if student exists
+if (!$student) {
+    session_destroy();
+    header('Location: ../index.php');
+    exit;
+}
+
+// Extract student data
 $student_name = $student['first_name'] . ' ' . $student['last_name'];
 $student_email = $student['email'];
 $student_number = $student['student_number'];
-$student_id = $student['student_id'];  // ← ADD THIS LINE
+$student_id = $student['student_id'];
 $course = $student['course'];
 $year_section = $student['year_level'] . '-' . $student['section'];
-$profile_picture = $student['profile_picture'] ?? 'default-avatar.png';
 
-// ✅ ADD THIS - Store student_id in session for use in loaded pages
+// ✅ PROCESS PROFILE PICTURE (BLOB PRIORITY)
+$profilePicture = 'default-avatar.png';
+if (!empty($student['profile_picture_blob'])) {
+    // Use BLOB data (newly uploaded pictures)
+    $profilePicture = 'data:image/jpeg;base64,' . base64_encode($student['profile_picture_blob']);
+} elseif (!empty($student['profile_picture']) && $student['profile_picture'] !== 'default-avatar.png') {
+    // Use file path (legacy pictures)
+    $profilePicture = 'uploads/profiles/' . $student['profile_picture'];
+}
+
+// Store in session for use in loaded pages
 $_SESSION['student_id'] = $student_id;
 $_SESSION['first_name'] = $student['first_name'];
 $_SESSION['last_name'] = $student['last_name'];
+$_SESSION['profile_picture'] = $profilePicture;
 
 // Get statistics for student dashboard
 try {
@@ -162,8 +171,12 @@ try {
                     <div class="dropdown-menu" id="profileDropdownMenu">
                         <div class="dropdown-header">
                             <div class="dropdown-avatar">
-                                <i class="fas fa-user-graduate"></i>
-                            </div>
+    <?php if ($profilePicture !== 'default-avatar.png'): ?>
+        <img src="<?= $profilePicture ?>" alt="Profile" class="profile-avatar-img-small">
+    <?php else: ?>
+        <i class="fas fa-user-graduate"></i>
+    <?php endif; ?>
+</div>
                             <div class="dropdown-info">
                                 <strong><?= htmlspecialchars($student_name) ?></strong>
                                 <small><?= htmlspecialchars($student_number) ?></small>
@@ -192,8 +205,12 @@ try {
         <!-- Student Profile Card -->
         <div class="student-profile-card">
             <div class="profile-avatar-large">
-                <i class="fas fa-user-graduate"></i>
-            </div>
+    <?php if ($profilePicture !== 'default-avatar.png'): ?>
+        <img src="<?= $profilePicture ?>" alt="Profile" class="profile-avatar-img">
+    <?php else: ?>
+        <i class="fas fa-user-graduate"></i>
+    <?php endif; ?>
+</div>
             <h6><?= htmlspecialchars($student_name) ?></h6>
             <p class="student-number"><?= htmlspecialchars($student_number) ?></p>
             <p class="course-info"><?= htmlspecialchars($course) ?> <?= htmlspecialchars($year_section) ?></p>
