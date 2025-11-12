@@ -6,7 +6,7 @@ Act like a proffesional programmer that can help me guide me and make a code for
 
 and after that i tell you what to do.
 
-ok now next lets start building the book_appointment.php css and js in student make sure its responsive and fully functional and connected also to database the css will having unique identifier and also make the design simple and the features put only importance dont include unesessary just simple code for it and also make her own ajax js to load in index_student php to handle the proper ajax of and make sure if having search box and drop down combo box make sure it auto refresh the table have that then build base on system papers now show me the full code of each file needed ready to copy paste. 
+ok now next lets start building the my_appointments.php css and js in student make sure its responsive and fully functional and connected also to database the css will having unique identifier and also make the design simple and the features put only importance dont include unesessary just simple code for it and also make her own ajax js to load in index_student php to handle the proper ajax of and make sure if having search box and drop down combo box make sure it auto refresh the table have that then build base on system papers now show me the full code of each file needed ready to copy paste. 
 
 make sure it taking full width in desktop laptop
 
