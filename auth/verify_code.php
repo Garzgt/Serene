@@ -131,7 +131,9 @@ try {
         ':emergency_contact_relationship' => !empty($data['emergency_contact_relationship']) ? $data['emergency_contact_relationship'] : null
     ]);
     
-    // Create welcome notification
+    $student_id = $conn->lastInsertId();
+    
+    // Create welcome notification for student
     $sql3 = "INSERT INTO tbl_notifications (user_id, title, message, type, related_to) 
              VALUES (:user_id, 'Welcome to SERENE!', 
                      'Your account has been successfully created. Please complete the confidentiality agreement to access all features.',
@@ -139,6 +141,108 @@ try {
     
     $stmt3 = $conn->prepare($sql3);
     $stmt3->execute([':user_id' => $user_id]);
+    
+    // ============================================
+    // NOTIFY ALL ADMINS ABOUT NEW REGISTRATION
+    // ============================================
+    
+    // Get all active admin users
+    $sqlAdmins = "SELECT user_id FROM tbl_users WHERE role = 'admin' AND status = 'active'";
+    $stmtAdmins = $conn->prepare($sqlAdmins);
+    $stmtAdmins->execute();
+    $admins = $stmtAdmins->fetchAll(PDO::FETCH_COLUMN);
+    
+    // Prepare student full name for notification
+    $student_fullname = $data['first_name'] . ' ' . $data['last_name'];
+    $student_info = "{$data['course']} {$data['year_level']}-{$data['section']}";
+    
+    // Create notification for each admin
+    foreach ($admins as $admin_id) {
+        $sqlAdminNotif = "INSERT INTO tbl_notifications (
+                            user_id, 
+                            title, 
+                            message, 
+                            type, 
+                            related_to, 
+                            related_id, 
+                            priority,
+                            action_url,
+                            created_at
+                        ) VALUES (
+                            :admin_id,
+                            :title,
+                            :message,
+                            :type,
+                            :related_to,
+                            :related_id,
+                            :priority,
+                            :action_url,
+                            NOW()
+                        )";
+        
+        $stmtAdminNotif = $conn->prepare($sqlAdminNotif);
+        $stmtAdminNotif->execute([
+            ':admin_id' => $admin_id,
+            ':title' => 'New Student Registration',
+            ':message' => "New student {$student_fullname} ({$data['student_number']}) from {$student_info} has successfully registered in the system.",
+            ':type' => 'success',
+            ':related_to' => 'account',
+            ':related_id' => $user_id,
+            ':priority' => 'normal',
+            ':action_url' => '#user-monitoring'
+        ]);
+    }
+    
+    // ============================================
+    // NOTIFY ALL COUNSELORS ABOUT NEW STUDENT (Optional)
+    // ============================================
+    
+    // Get all active counselors
+    $sqlCounselors = "SELECT user_id FROM tbl_users WHERE role = 'counselor' AND status = 'active'";
+    $stmtCounselors = $conn->prepare($sqlCounselors);
+    $stmtCounselors->execute();
+    $counselors = $stmtCounselors->fetchAll(PDO::FETCH_COLUMN);
+    
+    // Create notification for each counselor
+    foreach ($counselors as $counselor_id) {
+        $sqlCounselorNotif = "INSERT INTO tbl_notifications (
+                                user_id, 
+                                title, 
+                                message, 
+                                type, 
+                                related_to, 
+                                related_id, 
+                                priority,
+                                action_url,
+                                created_at
+                            ) VALUES (
+                                :counselor_id,
+                                :title,
+                                :message,
+                                :type,
+                                :related_to,
+                                :related_id,
+                                :priority,
+                                :action_url,
+                                NOW()
+                            )";
+        
+        $stmtCounselorNotif = $conn->prepare($sqlCounselorNotif);
+        $stmtCounselorNotif->execute([
+            ':counselor_id' => $counselor_id,
+            ':title' => 'New Student Registered',
+            ':message' => "Student {$student_fullname} ({$data['student_number']}) from {$student_info} has joined SERENE.",
+            ':type' => 'info',
+            ':related_to' => 'account',
+            ':related_id' => $user_id,
+            ':priority' => 'low',
+            ':action_url' => null
+        ]);
+    }
+    
+    // ============================================
+    // END OF NOTIFICATIONS
+    // ============================================
     
     // Audit log
     $sql4 = "INSERT INTO tbl_audit_logs (user_id, action, action_type, ip_address, user_agent) 
@@ -155,6 +259,8 @@ try {
     $conn->commit();
     
     error_log("Registration successful for user_id: " . $user_id);
+    error_log("Admin notifications sent to " . count($admins) . " admin(s)");
+    error_log("Counselor notifications sent to " . count($counselors) . " counselor(s)");
     
     // Clear session data
     unset($_SESSION['verification_code']);
