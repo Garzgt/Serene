@@ -1,0 +1,733 @@
+/* ===================================
+   MENTAL HEALTH CHECKER STYLES
+   All classes prefixed with mhc- to avoid conflicts
+   =================================== */
+
+.mhc-container {
+    padding: 0;
+}
+
+/* Intro Card - Full Width */
+.mhc-intro-card {
+    background: white;
+    border-radius: 15px;
+    padding: 30px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    margin-bottom: 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    border: 1px solid #dee2e6;
+    transition: all 0.3s ease;
+}
+
+.mhc-intro-card:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    border-color: #a52a2a;
+}
+
+.mhc-intro-content {
+    flex: 1;
+    min-width: 300px;
+}
+
+.mhc-intro-content h4 {
+    color: #2c3e50;
+    font-size: 24px;
+    font-weight: 600;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.mhc-intro-content h4 i {
+    color: #800000;
+}
+
+.mhc-intro-content p {
+    color: #6c757d;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.mhc-last-assessment {
+    background: #f8f9fa;
+    padding: 12px 18px;
+    border-radius: 25px;
+    font-size: 13px;
+    color: #95a5a6;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid #dee2e6;
+}
+
+.mhc-last-assessment i {
+    color: #800000;
+    font-size: 14px;
+}
+
+.mhc-intro-actions {
+    display: flex;
+    gap: 12px;
+    flex-shrink: 0;
+}
+
+/* Custom Button Styles for MHC */
+.mhc-btn {
+    padding: 12px 24px;
+    border-radius: 25px;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    min-width: 140px;
+    border: none;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mhc-btn-primary {
+    background: linear-gradient(135deg, #800000 0%, #5C0000 100%);
+    color: white;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+}
+
+.mhc-btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.mhc-btn-secondary {
+    background: white;
+    border: 2px solid #dee2e6;
+    color: #6c757d;
+}
+
+.mhc-btn-secondary:hover {
+    background: #f8f9fa;
+    border-color: #800000;
+    color: #800000;
+    transform: translateY(-2px);
+}
+
+.mhc-btn-outline-primary {
+    border: 2px solid #0d6efd;
+    color: #0d6efd;
+    background: white;
+}
+
+.mhc-btn-outline-primary:hover {
+    background: #0d6efd;
+    color: white;
+}
+
+.mhc-btn-sm {
+    padding: 8px 16px;
+    font-size: 13px;
+    min-width: auto;
+}
+
+/* Selection Card */
+.mhc-selection-card {
+    background: white;
+    border-radius: 15px;
+    padding: 30px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    margin-bottom: 25px;
+}
+
+.mhc-selection-card h5 {
+    color: #2c3e50;
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.mhc-text-muted {
+    color: #95a5a6;
+}
+
+.mhc-assessment-option {
+    background: #f8f9fa;
+    border-radius: 12px;
+    padding: 25px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+    height: 100%;
+}
+
+.mhc-assessment-option:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    border-color: #800000;
+    background: white;
+}
+
+.mhc-option-icon {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+    color: white;
+    margin: 0 auto 15px;
+}
+
+.mhc-icon-primary {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.mhc-icon-info {
+    background: linear-gradient(135deg, #17a2b8 0%, #138496 100%);
+}
+
+.mhc-assessment-option h6 {
+    color: #2c3e50;
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.mhc-assessment-option p {
+    color: #6c757d;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.mhc-option-duration {
+    font-size: 12px;
+    color: #95a5a6;
+}
+
+/* Assessment Form */
+.mhc-assessment-form {
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+}
+
+.mhc-form-header {
+    background: #f8f9fa;
+    padding: 25px 30px;
+    border-bottom: 1px solid #dee2e6;
+}
+
+.mhc-form-header h5 {
+    color: #2c3e50;
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.mhc-form-header p {
+    color: #6c757d;
+    font-size: 14px;
+    margin: 0;
+}
+
+.mhc-questions {
+    padding: 30px;
+    max-height: 600px;
+    overflow-y: auto;
+}
+
+.mhc-questions::-webkit-scrollbar {
+    width: 8px;
+}
+
+.mhc-questions::-webkit-scrollbar-thumb {
+    background: #dee2e6;
+    border-radius: 10px;
+}
+
+.mhc-question {
+    padding: 20px 25px;
+    margin-bottom: 20px;
+    background: #f8f9fa;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+}
+
+.mhc-question:hover {
+    background: #f0f0f0;
+    transform: translateX(5px);
+}
+
+.mhc-question > label {
+    color: #2c3e50;
+    font-size: 15px;
+    font-weight: 500;
+    margin-bottom: 15px;
+    display: block;
+    line-height: 1.5;
+}
+
+.mhc-radio-group {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+.mhc-radio-option {
+    background: white;
+    padding: 12px 15px;
+    border-radius: 8px;
+    border: 2px solid #dee2e6;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: 400;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    margin: 0;
+    min-height: 50px;
+}
+
+.mhc-radio-option:hover {
+    border-color: #800000;
+    background: rgba(128, 0, 0, 0.1);
+}
+
+.mhc-radio-option input[type="radio"] {
+    margin-right: 8px;
+}
+
+.mhc-radio-option:has(input[type="radio"]:checked) {
+    background: #800000;
+    color: white;
+    border-color: #800000;
+    font-weight: 500;
+}
+
+.mhc-form-actions {
+    padding: 20px 30px;
+    background: #f8f9fa;
+    border-top: 1px solid #dee2e6;
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+/* Results Card */
+.mhc-results-card {
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+}
+
+.mhc-results-header {
+    background: linear-gradient(135deg, #800000 0%, #5C0000 100%);
+    color: white;
+    padding: 25px 30px;
+}
+
+.mhc-results-header h5 {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 600;
+}
+
+.mhc-results-content {
+    padding: 40px;
+}
+
+.mhc-score-display {
+    display: flex;
+    align-items: center;
+    gap: 60px;
+    margin-bottom: 40px;
+    padding-bottom: 30px;
+    border-bottom: 1px solid #dee2e6;
+}
+
+.mhc-score-circle {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #800000 0%, #5C0000 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+    flex-shrink: 0;
+}
+
+.mhc-score-number {
+    font-size: 56px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.mhc-score-label {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-top: 5px;
+}
+
+.mhc-score-details {
+    flex: 1;
+}
+
+.mhc-score-details h6 {
+    color: #2c3e50;
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+.mhc-severity-badge {
+    margin-bottom: 20px;
+}
+
+.mhc-severity-badge span {
+    display: inline-block;
+    padding: 10px 25px;
+    border-radius: 25px;
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.mhc-severity-minimal {
+    background: #d4edda;
+    color: #155724;
+}
+
+.mhc-severity-mild {
+    background: #cce5ff;
+    color: #004085;
+}
+
+.mhc-severity-moderate {
+    background: #fff3cd;
+    color: #856404;
+}
+
+.mhc-severity-moderately-severe {
+    background: #f8d7da;
+    color: #721c24;
+}
+
+.mhc-severity-severe {
+    background: #721c24;
+    color: white;
+}
+
+.mhc-score-interpretation {
+    color: #6c757d;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+.mhc-action-options {
+    padding-top: 30px;
+}
+
+.mhc-action-options h6 {
+    color: #2c3e50;
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+/* History Card */
+.mhc-history-card {
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.mhc-history-header {
+    padding: 25px 30px;
+    border-bottom: 1px solid #dee2e6;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.mhc-history-header h5 {
+    margin: 0;
+    color: #2c3e50;
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.mhc-history-content {
+    padding: 30px;
+    max-height: 600px;
+    overflow-y: auto;
+}
+
+.mhc-history-item {
+    padding: 20px;
+    border-left: 4px solid #800000;
+    background: #f8f9fa;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    transition: all 0.3s ease;
+}
+
+.mhc-history-item:hover {
+    transform: translateX(5px);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.mhc-history-item-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: start;
+    margin-bottom: 12px;
+}
+
+.mhc-history-item-title {
+    font-weight: 600;
+    color: #2c3e50;
+    font-size: 16px;
+}
+
+.mhc-history-item-date {
+    font-size: 13px;
+    color: #95a5a6;
+}
+
+.mhc-history-item-details {
+    display: flex;
+    gap: 25px;
+    font-size: 14px;
+    align-items: center;
+}
+
+.mhc-history-item-details .badge {
+    background: linear-gradient(135deg, #17a2b8 0%, #138496 100%);
+    color: white;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+}
+
+/* Loading Spinner */
+.mhc-spinner-maroon {
+    color: #800000 !important;
+}
+
+/* Responsive - Tablet */
+@media (max-width: 991px) {
+    .mhc-intro-card {
+        padding: 25px;
+    }
+    
+    .mhc-intro-content h4 {
+        font-size: 22px;
+    }
+    
+    .mhc-intro-content {
+        min-width: 100%;
+    }
+    
+    .mhc-intro-actions {
+        width: 100%;
+        justify-content: stretch;
+    }
+    
+    .mhc-intro-actions .mhc-btn {
+        flex: 1;
+    }
+    
+    .mhc-radio-group {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .mhc-score-display {
+        gap: 40px;
+    }
+}
+
+/* Responsive - Mobile */
+@media (max-width: 768px) {
+    .mhc-intro-card {
+        padding: 20px;
+        gap: 15px;
+    }
+    
+    .mhc-intro-content h4 {
+        font-size: 20px;
+    }
+    
+    .mhc-intro-content p {
+        font-size: 13px;
+        margin-bottom: 15px;
+    }
+    
+    .mhc-intro-actions {
+        flex-direction: column;
+        width: 100%;
+    }
+    
+    .mhc-intro-actions .mhc-btn {
+        width: 100%;
+        padding: 10px 20px;
+    }
+    
+    .mhc-last-assessment {
+        font-size: 12px;
+        padding: 10px 15px;
+        display: flex;
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .mhc-radio-group {
+        grid-template-columns: 1fr;
+    }
+    
+    .mhc-score-display {
+        flex-direction: column;
+        text-align: center;
+        gap: 30px;
+    }
+    
+    .mhc-questions {
+        padding: 20px;
+    }
+    
+    .mhc-form-actions {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .mhc-form-actions .mhc-btn {
+        width: 100%;
+    }
+    
+    .mhc-results-content {
+        padding: 25px;
+    }
+    
+    .mhc-history-item-details {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+}
+
+/* Responsive - Small Mobile */
+@media (max-width: 576px) {
+    .mhc-intro-card {
+        border-radius: 10px;
+        padding: 18px 15px;
+        margin-bottom: 15px;
+    }
+    
+    .mhc-intro-content h4 {
+        font-size: 18px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 5px;
+    }
+    
+    .mhc-intro-content h4 i {
+        font-size: 20px;
+    }
+    
+    .mhc-intro-content p {
+        font-size: 12px;
+        line-height: 1.5;
+    }
+    
+    .mhc-intro-actions .mhc-btn {
+        font-size: 13px;
+        padding: 9px 16px;
+        min-width: unset;
+    }
+    
+    .mhc-selection-card,
+    .mhc-assessment-form,
+    .mhc-results-card,
+    .mhc-history-card {
+        border-radius: 10px;
+        margin-bottom: 15px;
+    }
+    
+    .mhc-selection-card {
+        padding: 20px;
+    }
+    
+    .mhc-form-header,
+    .mhc-results-header,
+    .mhc-history-header {
+        padding: 15px 20px;
+    }
+    
+    .mhc-questions {
+        padding: 15px;
+    }
+    
+    .mhc-question {
+        padding: 15px;
+        margin-bottom: 15px;
+    }
+    
+    .mhc-score-circle {
+        width: 140px;
+        height: 140px;
+    }
+    
+    .mhc-score-number {
+        font-size: 42px;
+    }
+    
+    .mhc-history-content {
+        padding: 15px;
+    }
+}
+
+/* Animation */
+@keyframes mhcSlideInFromTop {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.mhc-intro-card {
+    animation: mhcSlideInFromTop 0.5s ease;
+}
+
+@keyframes mhcFadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.mhc-selection-card,
+.mhc-assessment-form,
+.mhc-results-card,
+.mhc-history-card {
+    animation: mhcFadeInUp 0.5s ease;
+}

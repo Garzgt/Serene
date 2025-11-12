@@ -358,3 +358,318 @@ Assign Counselors	Distribute cases to counselors	Balance workload
 System Settings	Configure system parameters	Manage thresholds, settings
 Send Announcements	Broadcast notifications	Inform all users
 
+================================================================================
+                    SERENE NOTIFICATION SYSTEM
+              Complete Notification Documentation by Role
+================================================================================
+
+--------------------------------------------------------------------------------
+                        STUDENT NOTIFICATIONS
+--------------------------------------------------------------------------------
+
+1. MENTAL HEALTH ASSESSMENT SUBMITTED
+   Trigger: Student completes and submits PHQ-9 or GAD-7 assessment
+   Message: "Assessment received. Your mental health screening has been 
+            successfully submitted."
+   Type: Success | Priority: Normal
+
+2. COUNSELOR ASSIGNED TO ASSESSMENT
+   Trigger: Admin assigns counselor to review their assessment
+   Message: "Counselor [Name] has been assigned to review your assessment. 
+            Specialization: [Field]. You may visit at [Location] if needed."
+   Type: Info | Priority: High
+
+3. CONCERN SUBMITTED SUCCESSFULLY
+   Trigger: Student submits a personal/academic/social concern
+   Message: "Your concern has been submitted successfully. The guidance 
+            office will review and assign a counselor soon."
+   Type: Success | Priority: Normal
+
+4. COUNSELOR ASSIGNED TO CONCERN
+   Trigger: Admin assigns counselor to their concern
+   Message: "Counselor [Name] has been assigned to address your [Type] 
+            concern. They will reach out to you via [Preferred Method]."
+   Type: Success | Priority: High
+
+5. CONCERN STATUS UPDATED
+   Trigger: Counselor changes concern status (Pending → In Progress → Resolved)
+   Message: "Your concern status has been updated to [Status]. [Additional notes]"
+   Type: Info | Priority: Normal
+
+6. APPOINTMENT APPROVED
+   Trigger: Counselor approves appointment request
+   Message: "Your appointment on [Date] at [Time] has been approved by 
+            Counselor [Name]."
+   Type: Success | Priority: High
+
+7. APPOINTMENT REJECTED
+   Trigger: Counselor rejects appointment request
+   Message: "Your appointment request has been declined. Reason: [Details]. 
+            Please submit a new request."
+   Type: Warning | Priority: High
+
+8. APPOINTMENT REMINDER
+   Trigger: 24 hours before scheduled appointment
+   Message: "Reminder: You have an appointment tomorrow at [Time] with 
+            Counselor [Name] at [Location]."
+   Type: Warning | Priority: High
+
+9. INCIDENT REPORT FILED
+   Trigger: Incident report is created involving the student
+   Message: "An incident report has been filed regarding an event on [Date]. 
+            Counselor [Name] has been assigned. You may be contacted for 
+            follow-up."
+   Type: Info/Warning | Priority: High
+
+10. WELCOME NOTIFICATION
+    Trigger: Student completes registration
+    Message: "Welcome to SERENE! Your account has been created. Please 
+             complete the confidentiality agreement to access all features."
+    Type: Success | Priority: Normal
+
+11. ACCOUNT VERIFICATION
+    Trigger: Email verification successful
+    Message: "Email verified successfully. Your account is now fully activated."
+    Type: Success | Priority: Normal
+
+12. SYSTEM ANNOUNCEMENT
+    Trigger: Admin broadcasts announcement
+    Message: [Custom announcement message]
+    Type: Primary | Priority: Normal
+
+--------------------------------------------------------------------------------
+                       COUNSELOR NOTIFICATIONS
+--------------------------------------------------------------------------------
+
+1. CRITICAL MENTAL HEALTH ASSIGNMENT (SEVERE)
+   Trigger: Admin assigns counselor to assessment with score >= 15
+   Message: "URGENT: New mental health case assigned. Student [Name] ([ID]) 
+            scored [Score] on [Assessment] (Severe/Moderately Severe). 
+            IMMEDIATE ATTENTION REQUIRED."
+   Type: Danger | Priority: Urgent
+
+2. MENTAL HEALTH CASE ASSIGNED
+   Trigger: Admin assigns counselor to any mental health assessment
+   Message: "You have been assigned to review a [Assessment Type] for 
+            Student [Name] ([ID]) from [Course] [Year]-[Section]. 
+            Severity: [Level] (Score: [Score])."
+   Type: Warning/Info | Priority: High/Normal
+
+3. STUDENT CONCERN ASSIGNED
+   Trigger: Admin assigns counselor to student concern
+   Message: "New student concern assigned. Student [Name] ([ID]) submitted 
+            a [Type] concern. Urgency: [Level]. Preferred Response: [Method]."
+   Type: Info/Warning | Priority: Normal/High/Urgent
+
+4. CRITICAL CONCERN ALERT
+   Trigger: Student submits concern with Critical urgency
+   Message: "URGENT: Critical [Type] concern from Student [Name] ([ID]). 
+            Please prioritize this concern."
+   Type: Danger | Priority: Urgent
+
+5. NEW APPOINTMENT REQUEST
+   Trigger: Student books appointment with counselor
+   Message: "New appointment request from Student [Name] ([ID]) for [Date] 
+            at [Time]. Reason: [Details]."
+   Type: Primary | Priority: High
+
+6. INCIDENT REPORT ASSIGNED
+   Trigger: Admin assigns counselor to incident
+   Message: "You have been assigned to handle an incident involving 
+            Student [Name] ([ID]). Type: [Type], Category: [Category], 
+            Date: [Date]."
+   Type: Warning/Danger | Priority: High/Urgent
+
+7. CRITICAL INCIDENT ALERT (TEAM)
+   Trigger: Another counselor is assigned to critical incident
+   Message: "FYI: Critical [Type] incident involving Student [Name]. 
+            Counselor [Name] is handling. Please be available for support."
+   Type: Warning | Priority: High
+
+8. NEW STUDENT REGISTERED
+   Trigger: New student completes registration
+   Message: "Student [Name] ([ID]) from [Course] [Year]-[Section] has 
+            joined SERENE."
+   Type: Info | Priority: Low
+
+9. CASE SESSION REMINDER
+   Trigger: Upcoming counseling session scheduled
+   Message: "Reminder: Counseling session with Student [Name] scheduled 
+            for [Date] at [Time]."
+   Type: Warning | Priority: Normal
+
+10. STUDENT RESPONSE RECEIVED
+    Trigger: Student replies to counselor notes
+    Message: "Student [Name] has responded to your notes on their concern."
+    Type: Info | Priority: Normal
+
+11. CRITICAL CONCERN ALERT (TEAM)
+    Trigger: Another counselor is assigned to critical concern
+    Message: "FYI: Counselor [Name] is handling a CRITICAL [Type] concern 
+             from Student [Name]. Please be available for support if needed."
+    Type: Warning | Priority: Normal
+
+12. SYSTEM ANNOUNCEMENT
+    Trigger: Admin broadcasts announcement
+    Message: [Custom announcement message]
+    Type: Primary | Priority: Normal
+
+--------------------------------------------------------------------------------
+                      ADMINISTRATOR NOTIFICATIONS
+--------------------------------------------------------------------------------
+
+1. CRITICAL MENTAL HEALTH ASSESSMENT
+   Trigger: Student scores >= 15 on PHQ-9 or GAD-7
+   Message: "CRITICAL: Student [Name] ([ID]) scored [Score] on [Assessment] 
+            (Severe/Moderately Severe). IMMEDIATE ATTENTION REQUIRED."
+   Type: Danger | Priority: Urgent
+
+2. NEW MENTAL HEALTH ASSESSMENT
+   Trigger: Any student submits mental health assessment
+   Message: "New mental health assessment submitted. Student [Name] ([ID]) 
+            completed [Assessment Type]. Score: [Score], Severity: [Level]."
+   Type: Info | Priority: Normal
+
+3. CRITICAL URGENCY CONCERN
+   Trigger: Student submits concern with High/Critical urgency
+   Message: "URGENT: Student [Name] ([ID]) submitted a [Type] concern with 
+            [Critical/High] urgency."
+   Type: Danger/Warning | Priority: Urgent
+
+4. NEW STUDENT CONCERN
+   Trigger: Any student submits a concern
+   Message: "New student concern submitted. Student [Name] ([ID]) from 
+            [Course] [Year]-[Section] submitted a [Type] concern. 
+            Urgency: [Level]."
+   Type: Info | Priority: Normal
+
+5. CRITICAL INCIDENT REPORT
+   Trigger: Incident created with Critical category
+   Message: "CRITICAL INCIDENT: [Type] incident involving Student [Name] ([ID]). 
+            Assigned to Counselor [Name]. IMMEDIATE ATTENTION REQUIRED."
+   Type: Danger | Priority: Urgent
+
+6. NEW INCIDENT REPORT
+   Trigger: Any incident report is created
+   Message: "New incident report created. Student [Name] ([ID]), Type: [Type], 
+            Category: [Category]. Assigned to Counselor [Name]."
+   Type: Warning | Priority: High
+
+7. NEW ACTIVE CASE CREATED
+   Trigger: Counselor creates a new active case
+   Message: "New case created. Case #[Number]: [Title] ([Type]) - 
+            Student [Name] ([ID]). Severity: [Level]."
+   Type: Info | Priority: Normal
+
+8. NEW STUDENT REGISTRATION
+   Trigger: Student completes email verification
+   Message: "New student registration. [Name] ([Student Number]) from 
+            [Course] [Year]-[Section] has successfully registered."
+   Type: Success | Priority: Normal
+
+9. NEW COUNSELOR REGISTRATION
+   Trigger: New counselor account created
+   Message: "New counselor registered. [Name] ([Employee Number]) - 
+            Specialization: [Field]."
+   Type: Success | Priority: Normal
+
+10. COUNSELOR ASSIGNED NOTIFICATION (FYI)
+    Trigger: Another admin assigns counselor to case/concern/assessment
+    Message: "[Admin Name] assigned Counselor [Name] to handle Student [Name]'s 
+             [Type] [concern/assessment/incident]. [Details]."
+    Type: Info | Priority: Normal
+
+11. USER STATUS CHANGED
+    Trigger: User account is suspended/activated
+    Message: "User [Name] ([Role]) status changed to [Status]."
+    Type: Warning | Priority: Normal
+
+12. SECURITY ALERT
+    Trigger: Multiple failed login attempts or suspicious activity
+    Message: "Security alert: Multiple failed login attempts detected for 
+             user [Email]. IP: [Address]."
+    Type: Danger | Priority: Urgent
+
+13. SYSTEM ERROR
+    Trigger: Critical system error occurs
+    Message: "System error detected: [Error details]. Immediate action required."
+    Type: Danger | Priority: Urgent
+
+14. DATABASE BACKUP COMPLETED
+    Trigger: Automatic system backup completes
+    Message: "System backup completed successfully. Database backed up at [Time]."
+    Type: Success | Priority: Low
+
+15. SYSTEM ANNOUNCEMENT
+    Trigger: Admin creates announcement
+    Message: [Custom announcement message]
+    Type: Primary | Priority: Normal
+
+================================================================================
+                    NOTIFICATION PRIORITY SUMMARY
+================================================================================
+
+URGENT PRIORITY (Red Alert):
+- Critical mental health assessments (Score >= 15)
+- Critical urgency student concerns
+- Critical incident reports
+- Security alerts
+- System errors
+
+HIGH PRIORITY (Orange Alert):
+- Mental health case assignments
+- High urgency concerns
+- Major incident reports
+- Appointment approvals/rejections
+- Incident assignments
+
+NORMAL PRIORITY (Blue):
+- Concern submissions
+- Status updates
+- Case creations
+- User registrations
+- General updates
+
+LOW PRIORITY (Gray):
+- Informational messages
+- System backups
+- Non-urgent announcements
+
+================================================================================
+                    NOTIFICATION FEATURES
+================================================================================
+
+1. BADGE COUNTER - Displays unread notification count on bell icon
+2. MARK AS READ/UNREAD - Manual marking of individual notifications
+3. MARK ALL AS READ - Bulk action to clear all unread notifications
+4. DELETE NOTIFICATION - Remove individual notifications
+5. DELETE ALL READ - Bulk deletion of read notifications
+6. FILTER BY TYPE - Filter by category (assessment, concern, incident, etc.)
+7. FILTER BY PRIORITY - Filter by urgency (urgent, high, normal, low)
+8. FILTER BY STATUS - Filter by read/unread status
+9. SEARCH - Search notification messages
+10. AUTO-REFRESH - Updates every 30 seconds automatically
+11. ACTION LINKS - Click to navigate to related page/record
+12. TIMESTAMP - Displays relative time (e.g., "5 minutes ago")
+13. COLOR CODING - Visual indicators by type and priority
+14. SOUND ALERTS - Optional sound for urgent notifications (future)
+15. EMAIL NOTIFICATIONS - Optional email for critical alerts (future)
+
+================================================================================
+                    NOTIFICATION COUNT SUMMARY
+================================================================================
+
+STUDENT NOTIFICATIONS:     12 types
+COUNSELOR NOTIFICATIONS:   12 types
+ADMINISTRATOR NOTIFICATIONS: 15 types
+
+TOTAL NOTIFICATION TYPES:  39 unique notification scenarios
+
+CRITICAL NOTIFICATIONS:    6 types (requiring immediate action)
+HIGH PRIORITY:             8 types (requiring prompt attention)
+NORMAL PRIORITY:          22 types (routine updates)
+LOW PRIORITY:              3 types (informational only)
+
+================================================================================
+                         END OF DOCUMENTATION
+================================================================================

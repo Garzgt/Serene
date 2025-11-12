@@ -1,0 +1,556 @@
+/* ===================================
+   STUDENT DASHBOARD PAGE STYLES
+   Matching SERENE Design System
+   =================================== */
+
+/* Welcome Section */
+.student-dashboard-welcome {
+    background: var(--maroon-gradient);
+    color: white;
+    padding: 25px 30px;
+    border-radius: 15px;
+    margin-bottom: 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    box-shadow: var(--shadow-md);
+    position: relative;
+    overflow: hidden;
+}
+
+.student-dashboard-welcome::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -10%;
+    width: 300px;
+    height: 300px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 50%;
+}
+
+.student-dashboard-welcome-content h4 {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.student-dashboard-welcome-content p {
+    margin: 0;
+    font-size: 14px;
+    opacity: 0.95;
+    font-weight: 400;
+}
+
+.student-dashboard-welcome-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.student-dashboard-welcome-actions .btn {
+    border-radius: 25px;
+    padding: 10px 20px;
+    font-weight: 500;
+    font-size: 13px;
+    transition: all 0.3s ease;
+    box-shadow: var(--shadow-sm);
+}
+
+.student-dashboard-welcome-actions .btn-maroon {
+    background: white;
+    color: var(--maroon-primary);
+    border: none;
+}
+
+.student-dashboard-welcome-actions .btn-maroon:hover {
+    background: var(--bg-cream);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.student-dashboard-welcome-actions .btn-outline-maroon {
+    background: transparent;
+    color: white;
+    border: 2px solid rgba(255, 255, 255, 0.8);
+}
+
+.student-dashboard-welcome-actions .btn-outline-maroon:hover {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: white;
+    transform: translateY(-2px);
+}
+
+/* Statistics Cards - UPDATED WITH WHITE TEXT */
+.student-dashboard-stat-card {
+    background: white;
+    border-radius: 15px;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    transition: all 0.3s ease;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--border-color);
+    height: 100%;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Add colored background with white text */
+.student-dashboard-stat-card.bg-primary {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border: none;
+}
+
+.student-dashboard-stat-card.bg-success {
+    background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+    border: none;
+}
+
+.student-dashboard-stat-card.bg-info {
+    background: linear-gradient(135deg, #17a2b8 0%, #138496 100%);
+    border: none;
+}
+
+.student-dashboard-stat-card.bg-warning {
+    background: linear-gradient(135deg, #ffc107 0%, #ff9800 100%);
+    border: none;
+}
+
+/* White text for colored cards */
+.student-dashboard-stat-card.bg-primary .student-dashboard-stat-info h6,
+.student-dashboard-stat-card.bg-success .student-dashboard-stat-info h6,
+.student-dashboard-stat-card.bg-info .student-dashboard-stat-info h6,
+.student-dashboard-stat-card.bg-warning .student-dashboard-stat-info h6 {
+    color: rgba(255, 255, 255, 0.9);
+    font-weight: 600;
+}
+
+.student-dashboard-stat-card.bg-primary .student-dashboard-stat-info h3,
+.student-dashboard-stat-card.bg-success .student-dashboard-stat-info h3,
+.student-dashboard-stat-card.bg-info .student-dashboard-stat-info h3,
+.student-dashboard-stat-card.bg-warning .student-dashboard-stat-info h3 {
+    color: white;
+    font-weight: 700;
+}
+
+.student-dashboard-stat-card.bg-primary .student-dashboard-stat-info p,
+.student-dashboard-stat-card.bg-success .student-dashboard-stat-info p,
+.student-dashboard-stat-card.bg-info .student-dashboard-stat-info p,
+.student-dashboard-stat-card.bg-warning .student-dashboard-stat-info p {
+    color: rgba(255, 255, 255, 0.85);
+    font-weight: 500;
+}
+
+/* Icon styling */
+.student-dashboard-stat-icon {
+    width: 55px;
+    height: 55px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    flex-shrink: 0;
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+    color: white;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* Hover effect */
+.student-dashboard-stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-lg);
+}
+
+/* Decorative circle overlay */
+.student-dashboard-stat-card::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -20%;
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+/* Alert Box */
+.student-dashboard-alert {
+    border-radius: 12px;
+    border: none;
+    margin-bottom: 30px;
+    padding: 20px;
+    box-shadow: var(--shadow-sm);
+}
+
+.student-dashboard-alert.alert-info {
+    background: linear-gradient(45deg, #e3f2fd 0%, #bbdefb 100%);
+    color: #0d47a1;
+}
+
+.student-dashboard-alert.alert-warning {
+    background: linear-gradient(45deg, #fff3e0 0%, #ffe0b2 100%);
+    color: #e65100;
+}
+
+.student-dashboard-alert.alert-danger {
+    background: linear-gradient(45deg, #ffebee 0%, #ffcdd2 100%);
+    color: #b71c1c;
+}
+
+.student-dashboard-alert .btn {
+    border-radius: 20px;
+    padding: 6px 16px;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.student-dashboard-alert .btn-outline-maroon {
+    color: var(--maroon-primary);
+    border: 1px solid var(--maroon-primary);
+    background: white;
+}
+
+.student-dashboard-alert .btn-outline-maroon:hover {
+    background: var(--maroon-gradient);
+    color: white;
+    border-color: transparent;
+}
+
+/* Dashboard Cards */
+.student-dashboard-card {
+    background: white;
+    border-radius: 15px;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--border-color);
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.student-dashboard-card:hover {
+    box-shadow: var(--shadow-md);
+}
+
+.student-dashboard-card-header {
+    padding: 20px 25px;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--bg-light);
+}
+
+.student-dashboard-card-header h5 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+}
+
+.student-dashboard-card-header h5 i {
+    color: var(--maroon-primary);
+}
+
+.student-dashboard-card-header .btn-link {
+    color: var(--maroon-primary);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 13px;
+    padding: 5px 12px;
+    border-radius: 20px;
+    transition: all 0.3s ease;
+}
+
+.student-dashboard-card-header .btn-link:hover {
+    background: var(--maroon-soft);
+    text-decoration: none;
+}
+
+.student-dashboard-card-body {
+    padding: 0;
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.student-dashboard-card-body::-webkit-scrollbar {
+    width: 5px;
+}
+
+.student-dashboard-card-body::-webkit-scrollbar-thumb {
+    background: var(--border-color);
+    border-radius: 10px;
+}
+
+/* Recent Items List */
+.student-dashboard-recent-item {
+    padding: 18px 25px;
+    border-bottom: 1px solid var(--border-color);
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.student-dashboard-recent-item:last-child {
+    border-bottom: none;
+}
+
+.student-dashboard-recent-item:hover {
+    background: var(--bg-light);
+    padding-left: 30px;
+}
+
+.student-dashboard-recent-item:hover::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    background: var(--maroon-gradient);
+}
+
+.student-dashboard-recent-item-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: start;
+    margin-bottom: 8px;
+}
+
+.student-dashboard-recent-item-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin: 0;
+}
+
+.student-dashboard-recent-item p {
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin-bottom: 10px;
+    line-height: 1.5;
+}
+
+.student-dashboard-recent-item-meta {
+    display: flex;
+    gap: 15px;
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+.student-dashboard-recent-item-meta i {
+    margin-right: 4px;
+    color: var(--maroon-primary);
+}
+
+/* Empty State */
+.student-dashboard-empty-state {
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--text-muted);
+}
+
+.student-dashboard-empty-state i {
+    font-size: 48px;
+    margin-bottom: 15px;
+    opacity: 0.3;
+    color: var(--maroon-primary);
+}
+
+.student-dashboard-empty-state p {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+/* Loading State for Tables */
+.text-center.py-3 {
+    padding: 40px 20px !important;
+}
+
+.spinner-border-sm.text-maroon {
+    width: 30px;
+    height: 30px;
+    border-width: 3px;
+}
+
+/* Badge Styles */
+.badge {
+    font-weight: 500;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.badge.bg-warning {
+    background: linear-gradient(135deg, #ffc107 0%, #ff9800 100%) !important;
+    color: white;
+}
+
+.badge.bg-success {
+    background: linear-gradient(135deg, #28a745 0%, #20c997 100%) !important;
+}
+
+.badge.bg-info {
+    background: linear-gradient(135deg, #17a2b8 0%, #138496 100%) !important;
+}
+
+.badge.bg-danger {
+    background: linear-gradient(135deg, #dc3545 0%, #c82333 100%) !important;
+}
+
+.badge.bg-secondary {
+    background: linear-gradient(135deg, #6c757d 0%, #545b62 100%) !important;
+}
+
+/* Responsive Design */
+@media (max-width: 992px) {
+    .student-dashboard-welcome {
+        padding: 20px;
+    }
+    
+    .student-dashboard-welcome-content h4 {
+        font-size: 20px;
+    }
+}
+
+@media (max-width: 768px) {
+    .student-dashboard-welcome {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 20px;
+    }
+
+    .student-dashboard-welcome-content h4 {
+        font-size: 18px;
+    }
+
+    .student-dashboard-welcome-actions {
+        width: 100%;
+    }
+
+    .student-dashboard-welcome-actions .btn {
+        flex: 1;
+        text-align: center;
+        font-size: 12px;
+        padding: 8px 12px;
+    }
+
+    .student-dashboard-stat-card {
+        padding: 15px;
+    }
+
+    .student-dashboard-stat-icon {
+        width: 45px;
+        height: 45px;
+        font-size: 20px;
+    }
+
+    .student-dashboard-stat-info h3 {
+        font-size: 22px;
+    }
+
+    .student-dashboard-card-header {
+        padding: 15px 20px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .student-dashboard-recent-item {
+        padding: 15px 20px;
+    }
+
+    .student-dashboard-recent-item-header {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .student-dashboard-recent-item-meta {
+        flex-wrap: wrap;
+    }
+}
+
+@media (max-width: 576px) {
+    .student-dashboard-welcome {
+        border-radius: 10px;
+        margin-bottom: 20px;
+    }
+
+    .student-dashboard-stat-card {
+        border-radius: 10px;
+        margin-bottom: 15px;
+    }
+
+    .student-dashboard-card {
+        border-radius: 10px;
+    }
+
+    .col-sm-6 {
+        padding-left: 10px !important;
+        padding-right: 10px !important;
+    }
+}
+
+/* Animation for cards on load */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.student-dashboard-stat-card,
+.student-dashboard-card {
+    animation: fadeInUp 0.5s ease;
+}
+
+/* Quick Action Button Animation */
+.quick-action-btn {
+    position: relative;
+    overflow: hidden;
+}
+
+.quick-action-btn::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    transform: translate(-50%, -50%);
+    transition: width 0.5s, height 0.5s;
+}
+
+.quick-action-btn:hover::before {
+    width: 300px;
+    height: 300px;
+}
+
+/* Print Styles */
+@media print {
+    .student-dashboard-welcome-actions,
+    .student-dashboard-card-header .btn-link {
+        display: none !important;
+    }
+    
+    .student-dashboard-card {
+        box-shadow: none !important;
+        border: 1px solid #ddd !important;
+        page-break-inside: avoid;
+    }
+}

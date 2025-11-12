@@ -18,7 +18,16 @@ require_once '../config/db.php';
 $user_id = $_SESSION['user_id'];
 $stmt = $conn->prepare("
     SELECT u.first_name, u.last_name, u.email, u.profile_picture,
-           s.student_number, s.course, s.year_level, s.section
+           s.student_id, s.student_number, s.course, s.year_level, s.section
+    FROM tbl_users u
+    INNER JOIN tbl_students s ON u.user_id = s.user_id
+    WHERE u.user_id = ?
+");
+// Get student info
+$user_id = $_SESSION['user_id'];
+$stmt = $conn->prepare("
+    SELECT u.first_name, u.last_name, u.email, u.profile_picture,
+           s.student_id, s.student_number, s.course, s.year_level, s.section
     FROM tbl_users u
     INNER JOIN tbl_students s ON u.user_id = s.user_id
     WHERE u.user_id = ?
@@ -29,16 +38,18 @@ $student = $stmt->fetch();
 $student_name = $student['first_name'] . ' ' . $student['last_name'];
 $student_email = $student['email'];
 $student_number = $student['student_number'];
+$student_id = $student['student_id'];  // ← ADD THIS LINE
 $course = $student['course'];
 $year_section = $student['year_level'] . '-' . $student['section'];
+$profile_picture = $student['profile_picture'] ?? 'default-avatar.png';
+
+// ✅ ADD THIS - Store student_id in session for use in loaded pages
+$_SESSION['student_id'] = $student_id;
+$_SESSION['first_name'] = $student['first_name'];
+$_SESSION['last_name'] = $student['last_name'];
 
 // Get statistics for student dashboard
 try {
-    // Get student_id
-    $stmt = $conn->prepare("SELECT student_id FROM tbl_students WHERE user_id = ?");
-    $stmt->execute([$user_id]);
-    $student_id = $stmt->fetch()['student_id'];
-
     // Pending Concerns
     $stmt = $conn->prepare("SELECT COUNT(*) as total FROM tbl_student_concerns WHERE student_id = ? AND status = 'Pending'");
     $stmt->execute([$student_id]);
@@ -91,9 +102,6 @@ try {
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
-
-
-
     <!-- SweetAlert2 CSS -->
     <link href="https://cdn.jsdelivr.net/npm/sweetalert2@11.10.0/dist/sweetalert2.min.css" rel="stylesheet">
 
@@ -126,16 +134,16 @@ try {
                 <!-- Search Bar -->
                 <div class="search-bar">
                     <i class="fas fa-search"></i>
-                    <input type="text" placeholder="Search...">
+                    <input type="text" placeholder="Search..." id="searchInput">
                 </div>
 
                 <!-- Notifications -->
                 <div class="nav-item">
                     <button class="icon-button" id="notificationBtn" title="Notifications">
                         <i class="fas fa-bell"></i>
-                        <span class="notification-badge" style="<?= $unread_notifications > 0 ? '' : 'display:none;' ?>">
-                            <?= $unread_notifications ?>
-                        </span>
+                        <?php if ($unread_notifications > 0): ?>
+                            <span class="notification-badge"><?= $unread_notifications ?></span>
+                        <?php endif; ?>
                     </button>
                 </div>
 

@@ -11,7 +11,7 @@ $(document).ready(function() {
     loadPage('dashboard');
 
     // ============================================
-    // SIDEBAR TOGGLE (Mobile Only)
+    // SIDEBAR TOGGLE (Mobile & Desktop) - FIXED
     // ============================================
     $('#menuToggle').on('click', function(e) {
         e.preventDefault();
@@ -41,28 +41,28 @@ $(document).ready(function() {
         }
     });
 
-   // Profile dropdown menu links
-$('.menu-link-profile').on('click', function(e) {
-    e.preventDefault();
-    $('#profileDropdownMenu').removeClass('show');
-    
-    // Remove active from all menu items
-    $('.menu-item').removeClass('active');
-    
-    // Load profile page directly
-    loadPage('profile');
-});
+    // Profile dropdown menu links
+    $('.menu-link-profile').on('click', function(e) {
+        e.preventDefault();
+        $('#profileDropdownMenu').removeClass('show');
+        
+        // Remove active from all menu items
+        $('.menu-item').removeClass('active');
+        
+        // Load profile page directly
+        loadPage('profile');
+    });
 
-$('.menu-link-settings').on('click', function(e) {
-    e.preventDefault();
-    $('#profileDropdownMenu').removeClass('show');
-    
-    // Remove active from all menu items
-    $('.menu-item').removeClass('active');
-    
-    // Load settings page directly
-    loadPage('settings');
-});
+    $('.menu-link-settings').on('click', function(e) {
+        e.preventDefault();
+        $('#profileDropdownMenu').removeClass('show');
+        
+        // Remove active from all menu items
+        $('.menu-item').removeClass('active');
+        
+        // Load settings page directly
+        loadPage('settings');
+    });
 
     // ============================================
     // MENU NAVIGATION WITH AJAX
@@ -74,7 +74,7 @@ $('.menu-link-settings').on('click', function(e) {
         const page = $(this).data('page');
         
         // Don't load if it's logout or empty
-        if (!page || $(this).find('a').attr('href') === '../auth/logout.php') {
+        if (!page || $(this).find('a').hasClass('logout-link')) {
             return;
         }
 
@@ -149,19 +149,19 @@ $('.menu-link-settings').on('click', function(e) {
             error: function(xhr, status, error) {
                 console.error('Error loading page:', error);
                 
-                // Show friendly error message
+                // Show error message
                 $('#pageContent').html(`
                     <div class="alert alert-danger m-4" role="alert">
                         <i class="fas fa-exclamation-triangle me-2"></i>
-                        <strong>Oops! Something went wrong.</strong> 
-                        <p class="mb-0">We couldn't load the page "<strong>${pageName}</strong>".</p>
-                        <small class="text-muted">Error: ${error}</small>
+                        <strong>Error loading page!</strong> 
+                        <p class="mb-0">The page "<strong>${pageName}</strong>" could not be loaded.</p>
+                        <small class="text-muted">Error: ${error} | Status: ${status}</small>
                         <hr>
-                        <p class="mb-0"><strong>What to do:</strong></p>
+                        <p class="mb-0"><strong>Possible reasons:</strong></p>
                         <ul class="mb-0">
-                            <li>Try refreshing the page</li>
-                            <li>Check your internet connection</li>
-                            <li>Contact the Guidance Office if the problem persists</li>
+                            <li>The file <code>pages/${pageFile}</code> does not exist</li>
+                            <li>Check file permissions</li>
+                            <li>Check console for more details</li>
                         </ul>
                     </div>
                 `);
@@ -200,6 +200,9 @@ $('.menu-link-settings').on('click', function(e) {
     // INITIALIZE PAGE-SPECIFIC SCRIPTS
     // ============================================
     function initializePageScripts(pageName) {
+        // This function will be called after a page is loaded
+        // You can initialize DataTables, charts, etc. here
+        
         console.log('✅ Page loaded:', pageName);
         
         // Initialize tooltips
@@ -236,10 +239,10 @@ $('.menu-link-settings').on('click', function(e) {
         $('.menu-item[data-page="notifications"]').trigger('click');
     });
 
-       // ============================================
-    // SEARCH FUNCTIONALITY - FULLY WORKING
     // ============================================
-    $('.search-bar input').on('keypress', function(e) {
+    // SEARCH FUNCTIONALITY - FULL IMPLEMENTATION
+    // ============================================
+    $('#searchInput').on('keypress', function(e) {
         if (e.which === 13) { // Enter key
             e.preventDefault();
             const searchQuery = $(this).val().trim();
@@ -249,7 +252,11 @@ $('.menu-link-settings').on('click', function(e) {
                     icon: 'warning',
                     title: 'Empty Search',
                     text: 'Please enter something to search!',
-                    confirmButtonColor: '#800000'
+                    confirmButtonColor: '#800000',
+                    customClass: {
+                        confirmButton: 'btn btn-maroon'
+                    },
+                    buttonsStyling: false
                 });
                 return;
             }
@@ -259,12 +266,14 @@ $('.menu-link-settings').on('click', function(e) {
     });
 
     function performSearch(query) {
-        // Show loading
         showLoading();
         
         // Update page title
         $('#currentPageTitle').text('Search Results');
         $('#breadcrumb').text(`Home / Search / "${query}"`);
+        
+        // Remove active state from menu
+        $('.menu-item').removeClass('active');
         
         // AJAX search request
         $.ajax({
@@ -309,17 +318,17 @@ $('.menu-link-settings').on('click', function(e) {
             `;
         } else {
             // Concerns Results
-            if (results.concerns.length > 0) {
+            if (results.concerns && results.concerns.length > 0) {
                 html += `
                     <div class="result-section">
-                        <h5 class="section-title"><i class="fas fa-comment-dots me-2"></i>Concerns (${results.concerns.length})</h5>
+                        <h5 class="section-title"><i class="fas fa-comment-dots me-2"></i>My Concerns (${results.concerns.length})</h5>
                         <div class="result-list">
                 `;
                 
                 results.concerns.forEach(concern => {
                     const statusClass = concern.status === 'Pending' ? 'warning' : 
                                        concern.status === 'Resolved' ? 'success' : 'info';
-                    const urgencyClass = concern.urgency === 'High' ? 'danger' : 
+                    const urgencyClass = concern.urgency === 'High' || concern.urgency === 'Critical' ? 'danger' : 
                                         concern.urgency === 'Medium' ? 'warning' : 'secondary';
                     
                     html += `
@@ -329,10 +338,11 @@ $('.menu-link-settings').on('click', function(e) {
                             </div>
                             <div class="result-content">
                                 <h6>${concern.concern_title || concern.concern_type}</h6>
-                                <p>${concern.description.substring(0, 100)}${concern.description.length > 100 ? '...' : ''}</p>
+                                <p>${concern.description.substring(0, 150)}${concern.description.length > 150 ? '...' : ''}</p>
                                 <div class="result-meta">
                                     <span class="badge bg-${statusClass}">${concern.status}</span>
                                     <span class="badge bg-${urgencyClass}">${concern.urgency}</span>
+                                    ${concern.counselor_name ? `<span class="text-muted"><i class="fas fa-user-md me-1"></i>${concern.counselor_name}</span>` : ''}
                                     <span class="text-muted"><i class="far fa-calendar me-1"></i>${concern.date}</span>
                                 </div>
                             </div>
@@ -349,10 +359,10 @@ $('.menu-link-settings').on('click', function(e) {
             }
             
             // Appointments Results
-            if (results.appointments.length > 0) {
+            if (results.appointments && results.appointments.length > 0) {
                 html += `
                     <div class="result-section">
-                        <h5 class="section-title"><i class="fas fa-calendar-check me-2"></i>Appointments (${results.appointments.length})</h5>
+                        <h5 class="section-title"><i class="fas fa-calendar-check me-2"></i>My Appointments (${results.appointments.length})</h5>
                         <div class="result-list">
                 `;
                 
@@ -368,12 +378,12 @@ $('.menu-link-settings').on('click', function(e) {
                             </div>
                             <div class="result-content">
                                 <h6>${appt.appointment_type}</h6>
-                                <p>${appt.reason.substring(0, 100)}${appt.reason.length > 100 ? '...' : ''}</p>
+                                <p>${appt.reason.substring(0, 150)}${appt.reason.length > 150 ? '...' : ''}</p>
                                 <div class="result-meta">
                                     <span class="badge bg-${statusClass}">${appt.status}</span>
                                     <span class="text-muted"><i class="far fa-calendar me-1"></i>${appt.date}</span>
                                     <span class="text-muted"><i class="far fa-clock me-1"></i>${appt.appointment_time}</span>
-                                    ${appt.counselor_name ? `<span class="text-muted"><i class="fas fa-user me-1"></i>${appt.counselor_name}</span>` : ''}
+                                    ${appt.counselor_name ? `<span class="text-muted"><i class="fas fa-user-md me-1"></i>${appt.counselor_name}</span>` : ''}
                                 </div>
                             </div>
                             <div class="result-action">
@@ -389,7 +399,7 @@ $('.menu-link-settings').on('click', function(e) {
             }
             
             // Notifications Results
-            if (results.notifications.length > 0) {
+            if (results.notifications && results.notifications.length > 0) {
                 html += `
                     <div class="result-section">
                         <h5 class="section-title"><i class="fas fa-bell me-2"></i>Notifications (${results.notifications.length})</h5>
@@ -407,7 +417,7 @@ $('.menu-link-settings').on('click', function(e) {
                             </div>
                             <div class="result-content">
                                 <h6>${notif.title}</h6>
-                                <p>${notif.message.substring(0, 100)}${notif.message.length > 100 ? '...' : ''}</p>
+                                <p>${notif.message.substring(0, 150)}${notif.message.length > 150 ? '...' : ''}</p>
                                 <div class="result-meta">
                                     <span class="badge bg-${typeClass}">${notif.type}</span>
                                     <span class="text-muted"><i class="far fa-clock me-1"></i>${notif.date}</span>
@@ -509,10 +519,10 @@ $('.menu-link-settings').on('click', function(e) {
         }
     });
 
-      // ============================================
+    // ============================================
     // HELP CARD CLICK - SWEETALERT
     // ============================================
-    $('.help-card').on('click', function() {
+    $(document).on('click', '.help-card', function() {
         Swal.fire({
             title: '<i class="fas fa-question-circle me-2"></i>Need Help?',
             html: `
@@ -566,6 +576,7 @@ $('.menu-link-settings').on('click', function(e) {
                 popup: 'help-modal',
                 confirmButton: 'btn btn-maroon'
             },
+            buttonsStyling: false,
             showCloseButton: true
         });
     });
@@ -576,27 +587,27 @@ $('.menu-link-settings').on('click', function(e) {
     console.log('🎓 SERENE Student Portal Loaded Successfully');
     console.log('📊 Loading dashboard...');
 
-     // ============================================
+    // ============================================
     // LOGOUT CONFIRMATION WITH SWEETALERT
     // ============================================
     $(document).on('click', '.logout-link', function(e) {
         e.preventDefault();
         
         Swal.fire({
-            title: 'Logout Confirmation',
-            text: "Are you sure you want to logout from SERENE?",
-            icon: 'question',
+            title: 'Are you sure?',
+            text: "You will be logged out from the student portal.",
+            icon: 'warning',
             showCancelButton: true,
             confirmButtonColor: '#800000',
             cancelButtonColor: '#6c757d',
-            confirmButtonText: '<i class="fas fa-sign-out-alt me-2"></i>Yes, Logout',
-            cancelButtonText: '<i class="fas fa-times me-2"></i>Cancel',
+            confirmButtonText: 'Yes, logout',
+            cancelButtonText: 'Cancel',
             reverseButtons: true,
             backdrop: true,
             allowOutsideClick: false,
             customClass: {
-                confirmButton: 'btn btn-maroon px-4',
-                cancelButton: 'btn btn-secondary px-4'
+                confirmButton: 'btn btn-maroon',
+                cancelButton: 'btn btn-secondary'
             },
             buttonsStyling: false
         }).then((result) => {
@@ -604,22 +615,20 @@ $('.menu-link-settings').on('click', function(e) {
                 // Show loading state
                 Swal.fire({
                     title: 'Logging out...',
-                    html: '<div class="spinner-border text-maroon mb-3" role="status"></div><p>Please wait while we log you out safely.</p>',
-                    showConfirmButton: false,
+                    html: 'Please wait while we log you out.',
                     allowOutsideClick: false,
                     allowEscapeKey: false,
-                    customClass: {
-                        popup: 'swal-loading'
+                    didOpen: () => {
+                        Swal.showLoading();
                     }
                 });
                 
-                // Redirect to logout after 1 second
+                // Redirect to logout
                 setTimeout(function() {
                     window.location.href = '../auth/logout.php';
                 }, 1000);
             }
         });
     });
-
 
 });
