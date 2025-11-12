@@ -353,6 +353,3 @@ try {
     </div>
 
 </div>
-
-<!-- Mental Health Checker JavaScript -->
-<script src="script/mental_health_checker.js"></script>

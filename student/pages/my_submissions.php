@@ -186,5 +186,3 @@ try {
     </div>
 </div>
 
-<!-- My Submissions JavaScript -->
-<script src="script/my_submissions.js"></script>

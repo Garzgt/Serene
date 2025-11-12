@@ -196,27 +196,59 @@ $(document).ready(function() {
         document.title = `${title} - SERENE Student`;
     }
 
-    // ============================================
-    // INITIALIZE PAGE-SPECIFIC SCRIPTS
-    // ============================================
-    function initializePageScripts(pageName) {
-        // This function will be called after a page is loaded
-        // You can initialize DataTables, charts, etc. here
-        
-        console.log('✅ Page loaded:', pageName);
-        
-        // Initialize tooltips
-        const tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
-        tooltipTriggerList.map(function (tooltipTriggerEl) {
-            return new bootstrap.Tooltip(tooltipTriggerEl);
-        });
+ // ============================================
+// INITIALIZE PAGE-SPECIFIC SCRIPTS
+// ============================================
+function initializePageScripts(pageName) {
+    // This function will be called after a page is loaded
+    // You can initialize DataTables, charts, etc. here
+    
+    console.log('✅ Page loaded:', pageName);
+    
+    // Initialize tooltips
+    const tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+    tooltipTriggerList.map(function (tooltipTriggerEl) {
+        return new bootstrap.Tooltip(tooltipTriggerEl);
+    });
 
-        // Initialize popovers
-        const popoverTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="popover"]'));
-        popoverTriggerList.map(function (popoverTriggerEl) {
-            return new bootstrap.Popover(popoverTriggerEl);
-        });
+    // Initialize popovers
+    const popoverTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="popover"]'));
+    popoverTriggerList.map(function (popoverTriggerEl) {
+        return new bootstrap.Popover(popoverTriggerEl);
+    });
+    
+// ✅ LOAD PAGE-SPECIFIC JAVASCRIPT FILES
+const scriptMap = {
+    'dashboard': 'script/dashboard.js',
+    'mental-health-checker': 'script/mental_health_checker.js',
+    'submit-concern': 'script/submit_concern.js',
+    'my-submissions': 'script/my_submissions.js',
+    'book-appointment': 'script/book_appointment.js',
+    'my-appointments': 'script/my_appointments.js',
+    'notifications': 'script/notifications.js',
+    'settings': 'script/settings.js',  // ← MAKE SURE THIS IS HERE
+    'profile': 'script/profile.js'
+};
+    
+    const scriptFile = scriptMap[pageName];
+    
+    if (scriptFile) {
+        // Remove previously loaded page scripts
+        $('script[data-page-script]').remove();
+        
+        // Load new script
+        const script = document.createElement('script');
+        script.src = scriptFile;
+        script.setAttribute('data-page-script', pageName);
+        script.onload = function() {
+            console.log('✅ Script loaded:', scriptFile);
+        };
+        script.onerror = function() {
+            console.error('❌ Failed to load script:', scriptFile);
+        };
+        document.body.appendChild(script);
     }
+}
 
     // ============================================
     // LOADING OVERLAY FUNCTIONS

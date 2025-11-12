@@ -233,5 +233,3 @@ try {
 
 </div>
 
-<!-- Book Appointment JavaScript -->
-<script src="script/book_appointment.js"></script>

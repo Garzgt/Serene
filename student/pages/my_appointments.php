@@ -155,5 +155,3 @@ try {
     </div>
 </div>
 
-<!-- My Appointments JavaScript -->
-<script src="script/my_appointments.js"></script>

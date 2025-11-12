@@ -241,5 +241,3 @@ try {
 
 </div>
 
-<!-- Dashboard JavaScript -->
-<script src="script/dashboard.js"></script>
