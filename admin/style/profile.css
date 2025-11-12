@@ -1,0 +1,326 @@
+/**
+ * Admin Profile Page Styles
+ * Unique identifier: .admin-profile-page
+ */
+
+.admin-profile-page {
+    padding: 0;
+    background: #f8f9fa;
+}
+
+/* ================================
+   PROFILE HEADER
+================================ */
+.admin-profile-page .profile-header {
+    background: #fff;
+    padding: 1.5rem 0;
+    border-bottom: 1px solid #dee2e6;
+    margin-bottom: 2rem;
+}
+
+.admin-profile-page .page-title {
+    color: #800000;
+    font-weight: 600;
+    font-size: 1.5rem;
+    margin-bottom: 0.25rem;
+}
+
+/* ================================
+   PROFILE CARDS
+================================ */
+.admin-profile-page .profile-card {
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+    transition: transform 0.2s ease;
+}
+
+.admin-profile-page .profile-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.admin-profile-page .profile-card-header {
+    background: linear-gradient(135deg, #800000 0%, #a00000 100%);
+    color: #fff;
+    padding: 1rem 1.5rem;
+    border-bottom: 3px solid #600000;
+}
+
+.admin-profile-page .profile-card-header h5 {
+    margin: 0;
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.admin-profile-page .profile-card-body {
+    padding: 1.5rem;
+}
+
+/* ================================
+   PROFILE PICTURE
+================================ */
+.admin-profile-page .profile-picture-wrapper {
+    position: relative;
+    width: 150px;
+    height: 150px;
+    margin: 0 auto 1rem;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 4px solid #800000;
+    box-shadow: 0 4px 12px rgba(128, 0, 0, 0.3);
+}
+
+.admin-profile-page .profile-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.admin-profile-page .profile-picture-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.admin-profile-page .profile-picture-wrapper:hover .profile-picture-overlay {
+    opacity: 1;
+}
+
+.admin-profile-page .btn-change-picture {
+    color: #fff;
+    text-align: center;
+    cursor: pointer;
+    margin: 0;
+}
+
+.admin-profile-page .btn-change-picture i {
+    display: block;
+    font-size: 1.5rem;
+    margin-bottom: 0.25rem;
+}
+
+.admin-profile-page .btn-change-picture span {
+    display: block;
+    font-size: 0.85rem;
+}
+
+/* ================================
+   PROFILE INFO
+================================ */
+.admin-profile-page .profile-info h5 {
+    color: #333;
+    font-weight: 600;
+    font-size: 1.25rem;
+}
+
+.admin-profile-page .badge {
+    padding: 0.4rem 0.8rem;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    margin: 0 0.25rem;
+}
+
+.admin-profile-page .badge-success {
+    background: #28a745;
+    color: #fff;
+}
+
+.admin-profile-page .badge-info {
+    background: #17a2b8;
+    color: #fff;
+}
+
+/* ================================
+   PROFILE STATS
+================================ */
+.admin-profile-page .profile-stats {
+    border-top: 1px solid #e9ecef;
+    padding-top: 1rem;
+}
+
+.admin-profile-page .stat-item {
+    display: flex;
+    align-items: center;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid #f1f3f5;
+}
+
+.admin-profile-page .stat-item:last-child {
+    border-bottom: none;
+}
+
+.admin-profile-page .stat-item i {
+    font-size: 1.5rem;
+    margin-right: 1rem;
+    width: 30px;
+    text-align: center;
+}
+
+.admin-profile-page .stat-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.admin-profile-page .stat-label {
+    font-size: 0.75rem;
+    color: #6c757d;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.admin-profile-page .stat-value {
+    font-size: 0.9rem;
+    color: #333;
+    font-weight: 500;
+}
+
+/* ================================
+   FORMS
+================================ */
+.admin-profile-page .form-label {
+    color: #495057;
+    font-weight: 500;
+    font-size: 0.9rem;
+    margin-bottom: 0.5rem;
+}
+
+.admin-profile-page .form-control {
+    border: 1px solid #ced4da;
+    border-radius: 6px;
+    padding: 0.6rem 0.75rem;
+    font-size: 0.95rem;
+    transition: all 0.2s ease;
+}
+
+.admin-profile-page .form-control:focus {
+    border-color: #800000;
+    box-shadow: 0 0 0 0.2rem rgba(128, 0, 0, 0.15);
+}
+
+.admin-profile-page .input-group .toggle-password {
+    border: 1px solid #ced4da;
+    border-left: none;
+}
+
+.admin-profile-page .input-group .form-control:focus + .toggle-password {
+    border-color: #800000;
+}
+
+/* ================================
+   PASSWORD STRENGTH
+================================ */
+.admin-profile-page .password-strength {
+    margin-top: 0.5rem;
+}
+
+.admin-profile-page .strength-bar {
+    height: 6px;
+    background: #e9ecef;
+    border-radius: 3px;
+    overflow: hidden;
+    margin-bottom: 0.5rem;
+}
+
+.admin-profile-page .strength-bar-fill {
+    height: 100%;
+    transition: all 0.3s ease;
+    border-radius: 3px;
+}
+
+.admin-profile-page .strength-text {
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+/* Strength levels */
+.admin-profile-page .strength-weak { 
+    background: #dc3545; 
+    width: 33%; 
+}
+
+.admin-profile-page .strength-medium { 
+    background: #ffc107; 
+    width: 66%; 
+}
+
+.admin-profile-page .strength-strong { 
+    background: #28a745; 
+    width: 100%; 
+}
+
+/* ================================
+   BUTTONS
+================================ */
+.admin-profile-page .btn {
+    padding: 0.6rem 1.5rem;
+    border-radius: 6px;
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: all 0.2s ease;
+}
+
+.admin-profile-page .btn-primary {
+    background: #800000;
+    border-color: #800000;
+    color: #fff;
+}
+
+.admin-profile-page .btn-primary:hover {
+    background: #a00000;
+    border-color: #a00000;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(128, 0, 0, 0.3);
+}
+
+.admin-profile-page .btn-warning {
+    background: #ffc107;
+    border-color: #ffc107;
+    color: #000;
+}
+
+.admin-profile-page .btn-warning:hover {
+    background: #e0a800;
+    border-color: #d39e00;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(255, 193, 7, 0.3);
+}
+
+/* ================================
+   RESPONSIVE
+================================ */
+@media (max-width: 991px) {
+    .admin-profile-page .profile-header {
+        text-align: center;
+    }
+    
+    .admin-profile-page .page-title {
+        font-size: 1.25rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .admin-profile-page .profile-card-body {
+        padding: 1rem;
+    }
+    
+    .admin-profile-page .profile-picture-wrapper {
+        width: 120px;
+        height: 120px;
+    }
+    
+    .admin-profile-page .btn {
+        width: 100%;
+    }
+}

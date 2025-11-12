@@ -13,11 +13,12 @@ CREATE TABLE tbl_users (
     middle_name VARCHAR(50) DEFAULT NULL,
     contact_number VARCHAR(15) DEFAULT NULL,
     profile_picture VARCHAR(255) DEFAULT NULL,
+    profile_picture_blob LONGBLOB DEFAULT NULL,
     status ENUM('active', 'inactive', 'suspended') DEFAULT 'active',
     reset_token VARCHAR(64) DEFAULT NULL,
     reset_token_expiry DATETIME DEFAULT NULL,
     remember_token VARCHAR(64) DEFAULT NULL,              
-    remember_token_expiry DATETIME DEFAULT NULL,         
+    remember_token_expiry DATETIME DEFAULT NULL,
     email_verified BOOLEAN DEFAULT FALSE,
     email_verification_token VARCHAR(64) DEFAULT NULL,
     last_login DATETIME DEFAULT NULL,
@@ -26,7 +27,7 @@ CREATE TABLE tbl_users (
     INDEX idx_email (email),
     INDEX idx_role (role),
     INDEX idx_status (status),
-    INDEX idx_remember_token (remember_token)           
+    INDEX idx_remember_token (remember_token)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- ============================================
