@@ -160,7 +160,11 @@ try {
                 <div class="nav-item dropdown">
                     <button class="profile-button" id="profileDropdown">
                         <div class="profile-avatar">
-                            <i class="fas fa-user-graduate"></i>
+                            <?php if ($profilePicture !== 'default-avatar.png'): ?>
+        <img src="<?= $profilePicture ?>" alt="Profile" class="profile-avatar-img">
+    <?php else: ?>
+        <i class="fas fa-user-graduate"></i>
+    <?php endif; ?>
                         </div>
                         <div class="profile-info">
                             <span class="profile-name"><?= htmlspecialchars($student['first_name']) ?></span>

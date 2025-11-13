@@ -1,0 +1,486 @@
+/* ============================================
+   COUNSELOR PROFILE STYLES
+   Unique Identifier: .counselor-profile-container
+   ============================================ */
+
+.counselor-profile-container {
+    width: 100%;
+    max-width: 100%;
+    padding: 0;
+}
+
+/* Profile Header Card */
+.counselor-profile-container .profile-header-card {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    margin-bottom: 30px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.counselor-profile-container .profile-cover {
+    height: 200px;
+    background: linear-gradient(135deg, #800000 0%, #5C0000 100%);
+    position: relative;
+}
+
+.counselor-profile-container .profile-cover::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120"><path d="M0,0 Q300,60 600,30 T1200,60 L1200,120 L0,120 Z" fill="rgba(255,255,255,0.1)"/></svg>') no-repeat bottom;
+    background-size: cover;
+}
+
+.counselor-profile-container .profile-header-content {
+    padding: 0 40px 30px;
+    display: flex;
+    align-items: flex-end;
+    gap: 30px;
+    margin-top: -80px;
+    position: relative;
+}
+
+/* Profile Picture */
+.counselor-profile-container .profile-picture-section {
+    flex-shrink: 0;
+}
+
+.counselor-profile-container .profile-picture-wrapper {
+    position: relative;
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 6px solid white;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.counselor-profile-container .profile-picture {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    background: linear-gradient(135deg, #800000, #5C0000);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 48px;
+}
+
+.counselor-profile-container .profile-picture-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(0, 0, 0, 0.6);
+    padding: 10px;
+    opacity: 0;
+    transition: all 0.3s ease;
+}
+
+.counselor-profile-container .profile-picture-wrapper:hover .profile-picture-overlay {
+    opacity: 1;
+}
+
+.counselor-profile-container .change-picture-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    cursor: pointer;
+    margin: 0;
+    font-size: 18px;
+}
+
+/* Profile Header Info */
+.counselor-profile-container .profile-header-info {
+    flex: 1;
+    padding-top: 60px;
+}
+
+.counselor-profile-container .profile-header-info h3 {
+    font-size: 28px;
+    font-weight: 700;
+    color: #2c3e50;
+    margin: 0 0 5px 0;
+}
+
+.counselor-profile-container .profile-role {
+    font-size: 15px;
+    color: #800000;
+    font-weight: 500;
+    margin: 0 0 5px 0;
+}
+
+.counselor-profile-container .profile-employee-number {
+    font-size: 14px;
+    color: #6c757d;
+    margin: 0;
+}
+
+/* Profile Header Actions */
+.counselor-profile-container .profile-header-actions {
+    padding-top: 60px;
+}
+
+.counselor-profile-container .btn-edit-profile {
+    background: linear-gradient(135deg, #800000, #5C0000);
+    color: white;
+    border: none;
+    padding: 10px 24px;
+    border-radius: 8px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.counselor-profile-container .btn-edit-profile:hover {
+    background: linear-gradient(135deg, #5C0000, #800000);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(128, 0, 0, 0.3);
+}
+
+/* Profile Content Grid */
+.counselor-profile-container .profile-content-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+}
+
+/* Profile Card */
+.counselor-profile-container .profile-card {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+    border: 1px solid #e0e0e0;
+    overflow: hidden;
+}
+
+.counselor-profile-container .profile-card-header {
+    background: #f8f9fa;
+    padding: 20px 25px;
+    border-bottom: 2px solid #e0e0e0;
+}
+
+.counselor-profile-container .profile-card-header h5 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+    color: #2c3e50;
+    display: flex;
+    align-items: center;
+}
+
+.counselor-profile-container .profile-card-body {
+    padding: 25px;
+}
+
+/* Profile Info Rows */
+.counselor-profile-container .profile-info-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    padding: 15px 0;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.counselor-profile-container .profile-info-row:last-child {
+    border-bottom: none;
+}
+
+.counselor-profile-container .info-icon {
+    width: 40px;
+    height: 40px;
+    background: rgba(128, 0, 0, 0.1);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #800000;
+    font-size: 18px;
+    flex-shrink: 0;
+}
+
+.counselor-profile-container .info-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.counselor-profile-container .info-label {
+    font-size: 12px;
+    color: #6c757d;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 4px;
+}
+
+.counselor-profile-container .info-value {
+    font-size: 15px;
+    color: #2c3e50;
+    font-weight: 600;
+}
+
+/* Statistics Grid */
+.counselor-profile-container .stat-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.counselor-profile-container .stat-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 20px;
+    background: #f8f9fa;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+}
+
+.counselor-profile-container .stat-item:hover {
+    background: #e9ecef;
+    transform: translateY(-3px);
+}
+
+.counselor-profile-container .stat-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    color: white;
+    flex-shrink: 0;
+}
+
+.counselor-profile-container .stat-icon.bg-primary {
+    background: linear-gradient(135deg, #800000, #5C0000);
+}
+
+.counselor-profile-container .stat-icon.bg-success {
+    background: linear-gradient(135deg, #28a745, #20c997);
+}
+
+.counselor-profile-container .stat-icon.bg-info {
+    background: linear-gradient(135deg, #17a2b8, #138496);
+}
+
+.counselor-profile-container .stat-icon.bg-warning {
+    background: linear-gradient(135deg, #ffc107, #e0a800);
+}
+
+.counselor-profile-container .stat-details h4 {
+    font-size: 28px;
+    font-weight: 700;
+    color: #2c3e50;
+    margin: 0;
+}
+
+.counselor-profile-container .stat-details p {
+    font-size: 13px;
+    color: #6c757d;
+    margin: 0;
+    font-weight: 500;
+}
+
+/* Activity Timeline */
+.counselor-profile-container .activity-timeline {
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.counselor-profile-container .activity-timeline::-webkit-scrollbar {
+    width: 6px;
+}
+
+.counselor-profile-container .activity-timeline::-webkit-scrollbar-thumb {
+    background: #dee2e6;
+    border-radius: 10px;
+}
+
+.counselor-profile-container .activity-timeline::-webkit-scrollbar-track {
+    background: #f8f9fa;
+}
+
+.counselor-profile-container .activity-item {
+    display: flex;
+    gap: 15px;
+    padding: 15px 0;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.counselor-profile-container .activity-item:last-child {
+    border-bottom: none;
+}
+
+.counselor-profile-container .activity-icon {
+    width: 40px;
+    height: 40px;
+    background: rgba(128, 0, 0, 0.1);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #800000;
+    font-size: 16px;
+    flex-shrink: 0;
+}
+
+.counselor-profile-container .activity-content {
+    flex: 1;
+}
+
+.counselor-profile-container .activity-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: #2c3e50;
+    margin-bottom: 3px;
+}
+
+.counselor-profile-container .activity-time {
+    font-size: 12px;
+    color: #6c757d;
+}
+
+.counselor-profile-container .activity-empty {
+    text-align: center;
+    padding: 40px 20px;
+    color: #6c757d;
+}
+
+/* Modal */
+.counselor-profile-container .bg-maroon {
+    background: linear-gradient(135deg, #800000, #5C0000) !important;
+}
+
+.counselor-profile-container .form-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #2c3e50;
+    margin-bottom: 6px;
+}
+
+.counselor-profile-container .form-control {
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+    padding: 10px 15px;
+    font-size: 14px;
+    transition: all 0.3s ease;
+}
+
+.counselor-profile-container .form-control:focus {
+    border-color: #800000;
+    box-shadow: 0 0 0 3px rgba(128, 0, 0, 0.1);
+}
+
+.counselor-profile-container .btn-maroon {
+    background: linear-gradient(135deg, #800000, #5C0000);
+    color: white;
+    border: none;
+    padding: 10px 24px;
+    border-radius: 8px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.counselor-profile-container .btn-maroon:hover {
+    background: linear-gradient(135deg, #5C0000, #800000);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(128, 0, 0, 0.3);
+}
+
+/* Responsive */
+@media (max-width: 1199px) {
+    .counselor-profile-container .profile-content-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .counselor-profile-container .profile-header-content {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        padding: 0 20px 20px;
+        margin-top: -60px;
+    }
+
+    .counselor-profile-container .profile-picture-wrapper {
+        width: 120px;
+        height: 120px;
+    }
+
+    .counselor-profile-container .profile-header-info {
+        padding-top: 20px;
+    }
+
+    .counselor-profile-container .profile-header-info h3 {
+        font-size: 24px;
+    }
+
+    .counselor-profile-container .profile-header-actions {
+        padding-top: 0;
+        width: 100%;
+    }
+
+    .counselor-profile-container .btn-edit-profile {
+        width: 100%;
+    }
+
+    .counselor-profile-container .stat-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .counselor-profile-container .profile-card-body {
+        padding: 20px;
+    }
+}
+
+@media (max-width: 576px) {
+    .counselor-profile-container .profile-cover {
+        height: 150px;
+    }
+
+    .counselor-profile-container .profile-picture-wrapper {
+        width: 100px;
+        height: 100px;
+    }
+
+    .counselor-profile-container .profile-header-info h3 {
+        font-size: 20px;
+    }
+
+    .counselor-profile-container .profile-card-header {
+        padding: 15px 20px;
+    }
+
+    .counselor-profile-container .profile-card-header h5 {
+        font-size: 16px;
+    }
+
+    .counselor-profile-container .stat-item {
+        padding: 15px;
+    }
+
+    .counselor-profile-container .stat-icon {
+        width: 50px;
+        height: 50px;
+        font-size: 20px;
+    }
+
+    .counselor-profile-container .stat-details h4 {
+        font-size: 24px;
+    }
+
+    .counselor-profile-container .info-icon {
+        width: 35px;
+        height: 35px;
+        font-size: 16px;
+    }
+}
