@@ -1,0 +1,324 @@
+/* ============================================
+   COUNSELOR SETTINGS STYLES
+   Unique Identifier: .counselor-settings-container
+   ============================================ */
+
+.counselor-settings-container {
+    width: 100%;
+    max-width: 100%;
+    padding: 0;
+}
+
+/* Page Header */
+.counselor-settings-container .settings-page-header {
+    background: linear-gradient(135deg, #800000 0%, #5C0000 100%);
+    color: white;
+    padding: 30px;
+    border-radius: 15px;
+    margin-bottom: 30px;
+    box-shadow: 0 4px 15px rgba(128, 0, 0, 0.2);
+}
+
+.counselor-settings-container .settings-page-header .header-content h3 {
+    margin: 0 0 5px 0;
+    font-size: 26px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    color: white !important;
+}
+
+.counselor-settings-container .settings-page-header .header-content h3 i {
+    color: white !important;
+}
+
+.counselor-settings-container .settings-page-header .header-content p {
+    margin: 0;
+    font-size: 14px;
+    color: white !important;
+}
+
+/* Settings Grid */
+.counselor-settings-container .settings-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+/* Settings Card */
+.counselor-settings-container .settings-card {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+    border: 1px solid #e0e0e0;
+    overflow: hidden;
+}
+
+.counselor-settings-container .settings-card-header {
+    background: #f8f9fa;
+    padding: 20px 25px;
+    border-bottom: 2px solid #e0e0e0;
+}
+
+.counselor-settings-container .settings-card-header h5 {
+    margin: 0 0 5px 0;
+    font-size: 18px;
+    font-weight: 600;
+    color: #2c3e50;
+    display: flex;
+    align-items: center;
+}
+
+.counselor-settings-container .settings-card-header p {
+    margin: 0;
+    font-size: 13px;
+}
+
+.counselor-settings-container .settings-card-body {
+    padding: 25px;
+}
+
+/* Form Elements */
+.counselor-settings-container .form-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #2c3e50;
+    margin-bottom: 6px;
+}
+
+.counselor-settings-container .form-control,
+.counselor-settings-container .form-select {
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+    padding: 10px 15px;
+    font-size: 14px;
+    transition: all 0.3s ease;
+}
+
+.counselor-settings-container .form-control:focus,
+.counselor-settings-container .form-select:focus {
+    border-color: #800000;
+    box-shadow: 0 0 0 3px rgba(128, 0, 0, 0.1);
+}
+
+.counselor-settings-container .form-control[readonly] {
+    background-color: #e9ecef;
+    cursor: not-allowed;
+}
+
+/* Password Toggle */
+.counselor-settings-container .toggle-password {
+    cursor: pointer;
+}
+
+.counselor-settings-container .toggle-password:hover {
+    background-color: #e9ecef;
+}
+
+/* Password Strength Bar */
+.counselor-settings-container .password-strength {
+    height: 4px;
+    background: #e9ecef;
+    border-radius: 2px;
+    overflow: hidden;
+}
+
+.counselor-settings-container .strength-bar {
+    height: 100%;
+    width: 0%;
+    transition: all 0.3s ease;
+    border-radius: 2px;
+}
+
+.counselor-settings-container .strength-bar.weak {
+    width: 33%;
+    background: #dc3545;
+}
+
+.counselor-settings-container .strength-bar.medium {
+    width: 66%;
+    background: #ffc107;
+}
+
+.counselor-settings-container .strength-bar.strong {
+    width: 100%;
+    background: #28a745;
+}
+
+/* Password Match Indicator */
+.counselor-settings-container #passwordMatch {
+    font-size: 12px;
+}
+
+.counselor-settings-container #passwordMatch.match {
+    color: #28a745;
+}
+
+.counselor-settings-container #passwordMatch.no-match {
+    color: #dc3545;
+}
+
+/* Buttons */
+.counselor-settings-container .btn-maroon {
+    background: linear-gradient(135deg, #800000, #5C0000);
+    color: white;
+    border: none;
+    padding: 10px 24px;
+    border-radius: 8px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.counselor-settings-container .btn-maroon:hover {
+    background: linear-gradient(135deg, #5C0000, #800000);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(128, 0, 0, 0.3);
+}
+
+/* Preference Section */
+.counselor-settings-container .preference-section {
+    padding: 20px 0;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.counselor-settings-container .preference-section:last-child {
+    border-bottom: none;
+}
+
+.counselor-settings-container .preference-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: #800000;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #f8f9fa;
+}
+
+/* Form Switches */
+.counselor-settings-container .form-check {
+    padding-left: 2.5rem;
+}
+
+.counselor-settings-container .form-check-input {
+    width: 3rem;
+    height: 1.5rem;
+    cursor: pointer;
+}
+
+.counselor-settings-container .form-check-input:checked {
+    background-color: #800000;
+    border-color: #800000;
+}
+
+.counselor-settings-container .form-check-input:focus {
+    border-color: #800000;
+    box-shadow: 0 0 0 0.25rem rgba(128, 0, 0, 0.25);
+}
+
+.counselor-settings-container .form-check-label {
+    cursor: pointer;
+    font-size: 14px;
+    color: #2c3e50;
+    font-weight: 500;
+}
+
+.counselor-settings-container .form-check-label small {
+    font-weight: 400;
+    font-size: 12px;
+}
+
+/* Info Rows */
+.counselor-settings-container .info-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.counselor-settings-container .info-row:last-child {
+    border-bottom: none;
+}
+
+.counselor-settings-container .info-label {
+    font-weight: 600;
+    color: #2c3e50;
+    font-size: 13px;
+}
+
+.counselor-settings-container .info-row span:not(.info-label) {
+    color: #6c757d;
+    font-size: 13px;
+}
+
+.counselor-settings-container .badge {
+    font-size: 11px;
+    padding: 5px 10px;
+    font-weight: 600;
+}
+
+/* Alert Messages */
+.counselor-settings-container .alert {
+    border-radius: 8px;
+    border: none;
+    padding: 12px 15px;
+    font-size: 14px;
+}
+
+/* Responsive */
+@media (max-width: 1199px) {
+    .counselor-settings-container .settings-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .counselor-settings-container .settings-page-header {
+        padding: 20px;
+    }
+
+    .counselor-settings-container .settings-page-header .header-content h3 {
+        font-size: 22px;
+    }
+
+    .counselor-settings-container .settings-card-body {
+        padding: 20px;
+    }
+
+    .counselor-settings-container .settings-card-header {
+        padding: 15px 20px;
+    }
+
+    .counselor-settings-container .form-check-input {
+        width: 2.5rem;
+        height: 1.25rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .counselor-settings-container .settings-page-header .header-content h3 {
+        font-size: 20px;
+    }
+
+    .counselor-settings-container .settings-card-header h5 {
+        font-size: 16px;
+    }
+
+    .counselor-settings-container .settings-card-body {
+        padding: 15px;
+    }
+
+    .counselor-settings-container .form-label {
+        font-size: 12px;
+    }
+
+    .counselor-settings-container .info-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 5px;
+    }
+
+    .counselor-settings-container .btn-maroon {
+        width: 100%;
+    }
+}
