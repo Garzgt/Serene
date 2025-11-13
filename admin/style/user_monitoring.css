@@ -58,11 +58,11 @@
 }
 
 /* ============================================
-   UM STATISTICS CARDS
+   UM STATISTICS CARDS - FIXED 4x2 GRID
    ============================================ */
 .um-stats {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    grid-template-columns: repeat(4, 1fr); /* 4 cards per row */
     gap: 1.5rem;
     margin-bottom: 2rem;
 }
@@ -76,7 +76,7 @@
     gap: 1.25rem;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
     border-left: 4px solid;
-    transition: transform 0.3s ease;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .stat-card-um:hover {
@@ -643,13 +643,46 @@
 /* ============================================
    RESPONSIVE DESIGN
    ============================================ */
-@media (max-width: 1200px) {
+
+/* Large Desktop (1400px+) - Keep 4 columns */
+@media (min-width: 1400px) {
     .um-stats {
-        grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+        grid-template-columns: repeat(4, 1fr);
     }
 }
 
-@media (max-width: 992px) {
+/* Desktop (1200px - 1399px) - Keep 4 columns */
+@media (min-width: 1200px) and (max-width: 1399px) {
+    .um-stats {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+/* Large Tablet/Small Desktop (992px - 1199px) - 4 columns */
+@media (min-width: 992px) and (max-width: 1199px) {
+    .um-stats {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1rem;
+    }
+    
+    .stat-card-um {
+        padding: 1.25rem;
+        gap: 1rem;
+    }
+    
+    .stat-icon-um {
+        width: 45px;
+        height: 45px;
+        font-size: 1.25rem;
+    }
+    
+    .stat-info-um h3 {
+        font-size: 1.5rem;
+    }
+}
+
+/* Tablet (768px - 991px) - 2 columns */
+@media (max-width: 991px) {
     .um-header {
         flex-direction: column;
         align-items: flex-start;
@@ -674,10 +707,12 @@
 
     .um-stats {
         grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
     }
 }
 
-@media (max-width: 768px) {
+/* Small Tablet (576px - 767px) - 2 columns */
+@media (max-width: 767px) {
     .um-header h2 {
         font-size: 1.5rem;
     }
@@ -723,9 +758,14 @@
         width: 100%;
         margin-bottom: 0.25rem;
     }
+
+    .um-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
 }
 
-@media (max-width: 576px) {
+/* Mobile (Below 576px) - 1 column */
+@media (max-width: 575px) {
     .um-stats {
         grid-template-columns: 1fr;
     }
