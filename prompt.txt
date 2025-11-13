@@ -6,7 +6,7 @@ Act like a proffesional programmer that can help me guide me and make a code for
 
 and after that i tell you what to do. just sshhh first
 
-ok now next lets start building the active_cases.php css and js in counselor make sure its responsive and fully functional and connected also to database the css will having unique identifier and also make the design simple same theme with my css in index_counselor.css and the features put only importance dont include unesessary just simple code for it and also make her own ajax js to load in index_counselor php to handle the proper ajax of and make sure if having search box make sure it auto refresh table if you put search box and drop down combo box make sure it auto refresh the table have that then build base on system papers now show me the full code of each file needed ready to copy paste. 
+ok now next lets start building the notifications.php css and js in counselor make sure its responsive and fully functional and connected also to database the css will having unique identifier and also make the design simple same theme with my css in index_counselor.css and the features put only importance dont include unesessary just simple code for it and also make her own ajax js to load in index_counselor php to handle the proper ajax of and make sure if having search box make sure it auto refresh table if you put search box and drop down combo box make sure it auto refresh the table have that then build base on system papers now show me the full code of each file needed ready to copy paste. 
 
 make sure it taking full width in desktop laptop .
 
