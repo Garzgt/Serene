@@ -1,5 +1,6 @@
 /**
  * SERENE Counselor Portal - Complete JavaScript
+ * WITH DYNAMIC CSS & JS LOADING
  * Perfect & Production Ready
  */
 
@@ -86,6 +87,55 @@ $(document).ready(function() {
     });
 
     // ============================================
+    // DYNAMIC RESOURCE LOADER
+    // ============================================
+    function loadPageResources(pageName) {
+        // Remove previously loaded page-specific resources
+        $('link[data-page-style]').remove();
+        $('script[data-page-script]').remove();
+
+        // Map page names to file names
+        const fileMap = {
+            'dashboard': 'dashboard',
+            'mental-health-reports': 'mental_health_reports',
+            'student-concerns': 'student_concerns',
+            'appointments': 'appointments',
+            'incident-reports': 'incident_reports',
+            'active-cases': 'active_cases',
+            'notifications': 'notifications',
+            'settings': 'settings',
+            'profile': 'profile'
+        };
+
+        const fileName = fileMap[pageName];
+
+        if (!fileName) {
+            console.warn('⚠️ No resources mapped for page:', pageName);
+            return;
+        }
+
+        // Load CSS
+        const cssPath = `style/${fileName}.css`;
+        const cssLink = $('<link>', {
+            rel: 'stylesheet',
+            href: cssPath,
+            'data-page-style': pageName
+        });
+        $('head').append(cssLink);
+        console.log('✅ Loaded CSS:', cssPath);
+
+        // Load JS
+        const jsPath = `script/${fileName}.js`;
+        $.getScript(jsPath)
+            .done(function() {
+                console.log('✅ Loaded JS:', jsPath);
+            })
+            .fail(function(jqxhr, settings, exception) {
+                console.warn('⚠️ JS file not found or error:', jsPath, exception);
+            });
+    }
+
+    // ============================================
     // AJAX PAGE LOADING FUNCTION
     // ============================================
     function loadPage(pageName) {
@@ -115,6 +165,9 @@ $(document).ready(function() {
 
         // Update page title and breadcrumb
         updatePageTitle(pageName);
+
+        // Load page-specific CSS and JS
+        loadPageResources(pageName);
 
         // AJAX request to load page
         $.ajax({
@@ -221,7 +274,7 @@ $(document).ready(function() {
         $('.nav-item[data-page="notifications"]').trigger('click');
     });
 
-       // ============================================
+    // ============================================
     // SEARCH FUNCTIONALITY - FULL IMPLEMENTATION
     // ============================================
     $('.search-container input').on('keypress', function(e) {
@@ -253,6 +306,10 @@ $(document).ready(function() {
         // Update page title
         $('#currentPageTitle').text('Search Results');
         $('#breadcrumb').text(`Home / Search / "${query}"`);
+        
+        // Remove page-specific resources for search
+        $('link[data-page-style]').remove();
+        $('script[data-page-script]').remove();
         
         // AJAX search request
         $.ajax({
@@ -636,6 +693,7 @@ $(document).ready(function() {
     console.log('🩺 SERENE Counselor Portal Loaded Successfully');
     console.log('📊 Auto-loading dashboard...');
     console.log('✅ All event listeners initialized');
+    console.log('🎨 Dynamic CSS/JS loading enabled');
     
     // Show a welcome toast (optional)
     setTimeout(function() {

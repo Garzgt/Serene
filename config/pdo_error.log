@@ -1,1 +1,6 @@
 2025-11-12 10:21:41 SQLSTATE[HY000] [1049] Unknown database 'serene_db'
+2025-11-13 02:37:30 SQLSTATE[HY000] [2002] No connection could be made because the target machine actively refused it
+2025-11-13 02:37:34 SQLSTATE[HY000] [2002] No connection could be made because the target machine actively refused it
+2025-11-13 02:37:38 SQLSTATE[HY000] [2002] No connection could be made because the target machine actively refused it
+2025-11-13 02:37:42 SQLSTATE[HY000] [2002] No connection could be made because the target machine actively refused it
+2025-11-13 02:37:46 SQLSTATE[HY000] [2002] No connection could be made because the target machine actively refused it
