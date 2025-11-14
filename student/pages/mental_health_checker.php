@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Mental Health Checker Page
  * SERENE System - PamSU
@@ -24,12 +25,12 @@ try {
     $stmt = $conn->prepare("SELECT student_id FROM tbl_students WHERE user_id = ?");
     $stmt->execute([$user_id]);
     $student_data = $stmt->fetch();
-    
+
     if (!$student_data) {
         echo '<div class="alert alert-danger m-4">Student record not found</div>';
         exit;
     }
-    
+
     $student_id = $student_data['student_id'];
 
     // Get last assessment date
@@ -40,7 +41,6 @@ try {
     ");
     $stmt->execute([$student_id]);
     $last_assessment = $stmt->fetch()['last_assessment'];
-
 } catch (PDOException $e) {
     echo '<div class="alert alert-danger m-4">Database error</div>';
     exit;
@@ -52,17 +52,17 @@ try {
 
 <!-- Mental Health Checker Content -->
 <div class="mhc-container">
-    
+
     <!-- Introduction Card -->
     <div class="mhc-intro-card">
         <div class="mhc-intro-content">
             <h4><i class="fas fa-brain"></i>Mental Health Self-Assessment</h4>
             <p>This assessment helps you understand your mental well-being using standardized questionnaires (PHQ-9 for depression and GAD-7 for anxiety). Remember, this is a screening tool, not a diagnosis.</p>
             <?php if ($last_assessment): ?>
-            <div class="mhc-last-assessment">
-                <i class="fas fa-info-circle"></i>
-                Last assessment: <?= date('F j, Y', strtotime($last_assessment)) ?>
-            </div>
+                <div class="mhc-last-assessment">
+                    <i class="fas fa-info-circle"></i>
+                    Last assessment: <?= date('F j, Y', strtotime($last_assessment)) ?>
+                </div>
             <?php endif; ?>
         </div>
         <div class="mhc-intro-actions">
@@ -79,7 +79,7 @@ try {
     <div class="mhc-selection-card" id="assessmentSelection" style="display: none;">
         <h5>Select Assessment Type</h5>
         <p class="mhc-text-muted">Choose which assessment you'd like to take</p>
-        
+
         <div class="row g-3 mt-2">
             <div class="col-md-6">
                 <div class="mhc-assessment-option" data-type="PHQ-9">
@@ -327,8 +327,8 @@ try {
                         </button>
                     </div>
                     <div class="col-md-6">
-                        <button class="mhc-btn mhc-btn-primary w-100" id="sendCounselorBtn">
-                            <i class="fas fa-paper-plane me-2"></i>Send to Counselor
+                        <button class="mhc-btn mhc-btn-primary w-100" id="submitConcernBtn">
+                            <i class="fas fa-comment-medical me-2"></i>Wanna Submit a Concern?
                         </button>
                     </div>
                 </div>
