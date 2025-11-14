@@ -73,11 +73,13 @@ $(document).ready(function() {
         printIncident(incidentId);
     });
 
-    // Print from modal
-    $('#printIncidentBtn').on('click', function() {
-        window.print();
-    });
-
+// Print from modal
+$('#printIncidentBtn').on('click', function() {
+    const currentIncidentId = $('#viewIncidentModal').data('incident-id');
+    if (currentIncidentId) {
+        printIncident(currentIncidentId);
+    }
+});
     // ============================================
     // LOAD INCIDENTS FUNCTION
     // ============================================
@@ -300,6 +302,9 @@ $(document).ready(function() {
     // ============================================
     function viewIncidentDetails(incidentId) {
         $('#viewIncidentModal').modal('show');
+
+         $('#viewIncidentModal').data('incident-id', incidentId);
+         
         $('#incidentDetailsContent').html(`
             <div class="text-center py-4">
                 <div class="spinner-border text-maroon" role="status"></div>
@@ -459,15 +464,26 @@ $(document).ready(function() {
         });
     }
 
-    // ============================================
-    // PRINT INCIDENT
-    // ============================================
-    function printIncident(incidentId) {
-        viewIncidentDetails(incidentId);
-        setTimeout(() => {
-            window.print();
-        }, 1000);
+  // ============================================
+// PRINT INCIDENT (FULL PAGE)
+// ============================================
+function printIncident(incidentId) {
+    // Open print page in new window
+    const printWindow = window.open(
+        `ajax/incident_reports/print_incident.php?incident_id=${incidentId}`,
+        '_blank',
+        'width=900,height=800'
+    );
+    
+    if (!printWindow) {
+        Swal.fire({
+            icon: 'warning',
+            title: 'Popup Blocked',
+            text: 'Please allow popups for this site to print incident reports',
+            confirmButtonColor: '#800000'
+        });
     }
+}
 
     // ============================================
     // HELPER FUNCTIONS

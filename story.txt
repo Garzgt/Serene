@@ -1,0 +1,835 @@
+🌙 SERENE SYSTEM - THE STORY
+📖 How the Mental Health Monitoring System Works
+🎭 MEET OUR CHARACTERS
+👨‍🎓 Juan - A 2nd year IT student struggling with anxiety
+👩‍⚕️ Ms. Garcia - A guidance counselor specializing in mental health
+👨‍💼 Mr. Reyes - The system administrator managing everything
+
+📅 CHAPTER 1: JUAN'S FIRST VISIT
+Scene: Juan Discovers SERENE
+Juan hears about SERENE from his classmates. He's been feeling anxious lately but doesn't want to walk into the guidance office where everyone can see him. He decides to try the online system.
+
+What Juan Does:
+
+Opens his laptop and goes to the SERENE website
+Sees a clean login page with the PamSU logo in maroon colors
+Clicks "Register as Student" (he doesn't have an account yet)
+Fills out a registration form with his information:
+Student number
+Email address
+Password
+Course, year, and section
+Clicks "Create Account"
+What the System Does:
+
+Checks if his email and student number are unique
+Creates his account
+Sends a verification code to his email (like a 6-digit PIN)
+Shows a message: "Check your email for the verification code"
+Juan's Next Step:
+
+Opens his email, finds code: 749283
+Enters the code on the verification page
+System confirms: "Email verified! You can now login."
+Scene: The Confidentiality Agreement
+Juan logs in for the first time with his new account.
+
+What Juan Sees:
+
+Instead of going straight to the dashboard, he sees a special page
+A document explaining that everything he shares is confidential
+Only authorized counselors can see his information
+His data is protected and private
+A checkbox saying "I understand and agree"
+A blue button: "Proceed to Dashboard"
+What Juan Does:
+
+Reads the agreement (or skims through it)
+Checks the box
+Clicks "Proceed"
+What the System Does:
+
+Records that Juan agreed to confidentiality with a timestamp
+Marks his account as "ready to use"
+Takes him to his student dashboard
+📊 CHAPTER 2: JUAN EXPLORES HIS DASHBOARD
+Scene: Juan's Student Portal
+Juan now sees his personal dashboard for the first time.
+
+What Juan Sees:
+
+A welcoming screen with:
+
+Top: Navigation bar with his name and a notification bell (empty for now)
+
+Left Sidebar with menu options:
+
+Dashboard (where he is now)
+Mental Health Checker
+Submit Concern
+My Submissions
+Book Appointment
+My Appointments
+Notifications
+Profile
+Logout
+Main Area:
+
+A greeting: "Welcome, Juan!"
+Three big colorful buttons:
+🧠 Mental Health Checker (maroon)
+💬 Submit Concern (maroon)
+📅 Book Appointment (maroon)
+Two sections below:
+Recent Activity (empty - he's new)
+Upcoming Appointments (none yet)
+What Juan Thinks:
+"Hmm, maybe I should check how bad my anxiety really is. Let me try that Mental Health Checker."
+
+🧠 CHAPTER 3: TAKING THE MENTAL HEALTH TEST
+Scene: Juan's Self-Assessment
+Juan clicks "Mental Health Checker" from the sidebar.
+
+What Juan Sees:
+
+A clean page with two options:
+
+PHQ-9 - Depression Screening (9 questions)
+GAD-7 - Anxiety Screening (7 questions)
+What Juan Does:
+
+Selects GAD-7 (because he's more concerned about anxiety)
+
+The page shows 7 questions, each asking:
+
+"Over the last 2 weeks, how often have you been bothered by..."
+
+Each question has 4 answer choices:
+
+Not at all (0 points)
+Several days (1 point)
+More than half the days (2 points)
+Nearly every day (3 points)
+Juan's Answers:
+
+Feeling nervous, anxious? → More than half the days (2)
+Can't stop worrying? → Several days (1)
+Worrying too much? → More than half the days (2)
+Trouble relaxing? → Several days (1)
+Restless? → More than half the days (2)
+Irritable? → Several days (1)
+Feeling afraid? → More than half the days (2)
+Juan clicks: "Show My Score"
+
+What the System Does:
+
+Adds up all his answers: 2+1+2+1+2+1+2 = 11 points
+Compares to scoring guide:
+0-4: Minimal anxiety
+5-9: Mild anxiety
+10-14: Moderate anxiety ← Juan is here
+15-19: Moderately severe
+20-21: Severe
+What Juan Sees:
+
+A result box pops up:
+
+text
+
+📊 Your GAD-7 Results
+
+Total Score: 11 out of 21
+Severity Level: MODERATE
+
+⚠️ Your score indicates moderate anxiety symptoms.
+We recommend speaking with a counselor for support.
+
+What would you like to do?
+○ Just view results privately (keep to myself)
+● Send results to counselor for review ✓
+
+[Submit Assessment]
+Juan's Decision:
+
+He's nervous but knows he needs help
+Selects "Send results to counselor"
+Clicks "Submit Assessment"
+What the System Does:
+
+Saves his assessment with all answers and the score
+Marks it as "sent to counselor"
+Shows Juan: "✅ Assessment submitted successfully! A counselor will review it soon."
+Automatically creates notifications (Juan doesn't see this part)
+🔔 CHAPTER 4: NOTIFICATIONS START FLYING
+Behind the Scenes - What Happens Next:
+Notification 1 - To Juan:
+
+Bell icon shows: 🔔 (1)
+Message: "Assessment received. Your mental health screening has been successfully submitted."
+Notification 2 - To Mr. Reyes (Admin):
+
+Bell icon shows: 🔔 (1)
+Message: "New mental health assessment. Student Juan (2022-00156) completed GAD-7. Score: 11, Severity: Moderate."
+Notification 3 - To All Counselors (including Ms. Garcia):
+
+Bell icon shows: 🔔 (1)
+Message: "New mental health assessment submitted. Student Juan from BSIT 2-B scored 11 on GAD-7 (Moderate)."
+👨‍💼 CHAPTER 5: ADMIN TAKES ACTION
+Scene: Mr. Reyes Reviews New Cases
+Mr. Reyes is in his office. He logs into SERENE as an administrator.
+
+What Mr. Reyes Sees:
+
+His Admin Dashboard with:
+
+Top statistics boxes showing:
+Total Students: 120
+Total Counselors: 5
+Pending Concerns: 8
+Active Cases: 15
+A notification bell: 🔔 (1)
+What Mr. Reyes Does:
+
+Clicks the bell icon
+Sees the notification about Juan's assessment
+Clicks on it → taken to "Mental Health Concerns" page
+On Mental Health Concerns Page:
+
+He sees a table:
+
+Student	Test	Score	Severity	Status	Counselor	Actions
+Juan	GAD-7	11	Moderate	Pending	Not assigned	[View] [Assign]
+What Mr. Reyes Does:
+
+Clicks [View] to see Juan's full assessment
+Reviews the 7 questions and answers
+Thinks: "This is moderate anxiety. Ms. Garcia specializes in mental health. She should handle this."
+Clicks [Assign Counselor]
+Assignment Window Opens:
+
+Shows a dropdown list of counselors:
+Ms. Garcia - Mental Health Specialist ✓
+Mr. Santos - Academic Counselor
+Ms. Torres - Career Counselor
+Mr. Cruz - Family Issues Specialist
+Ms. Aquino - General Counselor
+What Mr. Reyes Does:
+
+Selects "Ms. Garcia"
+Clicks "Assign"
+What the System Does:
+
+Links Juan's assessment to Ms. Garcia
+Changes status from "Pending" to "Forwarded"
+Creates new notifications
+🔔 MORE NOTIFICATIONS
+Notification to Juan:
+
+🔔 (1) new notification
+"Counselor assigned! Ms. Garcia (Mental Health Specialist) will review your assessment. Office: Guidance Room 201."
+Notification to Ms. Garcia:
+
+🔔 (1) new notification
+"New case assigned! Student Juan (2022-00156) from BSIT 2-B. GAD-7 score: 11 (Moderate). Please review."
+👩‍⚕️ CHAPTER 6: THE COUNSELOR REVIEWS
+Scene: Ms. Garcia Starts Her Day
+Ms. Garcia arrives at the office and logs into SERENE.
+
+What Ms. Garcia Sees:
+
+Her Counselor Dashboard shows:
+
+Summary cards:
+New Mental Health Cases: 1
+Pending Appointments: 3
+Active Cases: 8
+Bell icon: 🔔 (1)
+A section: "Flagged Cases (Severe)" - currently empty
+A section: "Recent Concerns" - shows recent submissions
+What Ms. Garcia Does:
+
+Clicks the notification bell
+Sees: "New case assigned! Student Juan..."
+Clicks on it → taken to "Mental Health Reports" page
+On Mental Health Reports Page:
+
+Table showing:
+
+Student	Test	Score	Severity	Date	Status	Actions
+Juan	GAD-7	11	Moderate	Today	Pending Review	[View Details]
+What Ms. Garcia Does:
+
+Clicks [View Details]
+Detail Window Shows:
+
+Student info: Juan, 2022-00156, BSIT 2-B
+Contact: juan@pamsu.edu.ph, 0912-345-6789
+Assessment type: GAD-7
+Date taken: Today, 10:30 AM
+All 7 questions with Juan's specific answers
+Total score: 11
+Interpretation: Moderate anxiety
+What Ms. Garcia Does:
+
+Reviews his answers carefully
+
+Notices he scored high on "feeling nervous" and "restlessness"
+
+Adds her professional remarks in a text box:
+
+"Student shows moderate anxiety symptoms, particularly around nervousness and restlessness. Recommend face-to-face counseling session within 1 week. Will assess for academic stressors and teach coping techniques."
+
+Changes status dropdown from "Pending" to "Reviewed"
+
+Clicks "Update"
+
+What the System Does:
+
+Saves Ms. Garcia's remarks
+Updates the status
+Records the review timestamp
+Ms. Garcia Thinks:
+"I should wait to see if Juan reaches out for an appointment or submits a concern. But I'll keep monitoring his case."
+
+💬 CHAPTER 7: JUAN SUBMITS A CONCERN
+Scene: Juan Decides to Ask for Help
+Two days later, Juan is still feeling anxious. He remembers SERENE and logs back in.
+
+What Juan Does:
+
+Sees he has 1 notification: "Counselor assigned!"
+Reads that Ms. Garcia reviewed his assessment
+Thinks: "Maybe I should tell them what's really bothering me."
+Clicks "Submit Concern" from sidebar
+The Concern Form Shows:
+
+Concern Type: (dropdown)
+
+Academic
+Personal
+Social
+Family
+Financial
+Mental Health ← Juan selects this
+Career
+Relationship
+Others
+Title (optional): Juan types: "Constant worry about failing my classes"
+
+Description: (big text box)
+
+Juan types:
+"I can't stop thinking about my grades. Even when I study, I feel like it's not enough. I can't sleep at night because I keep worrying about exams. I'm afraid I'll fail and disappoint my parents. The anxiety is getting worse every day."
+
+Urgency Level:
+
+Low
+Medium ← Juan selects
+High
+Critical
+Preferred Response:
+
+Chat
+Call
+Face-to-face ← Juan selects
+Email
+What Juan Does:
+
+Reviews his concern
+Takes a deep breath
+Clicks "Submit Concern"
+What the System Does:
+
+Saves Juan's concern
+Sets status to "Pending"
+Shows Juan: "✅ Your concern has been submitted! The guidance office will review it soon."
+Creates notifications
+🔔 NOTIFICATION CASCADE
+To Juan:
+
+"Concern submitted successfully. A counselor will be assigned to help you."
+To Mr. Reyes (Admin):
+
+"New student concern! Juan (2022-00156) submitted a Mental Health concern. Urgency: Medium."
+To All Counselors:
+
+"New concern submitted. Juan from BSIT 2-B needs help with Mental Health (Medium urgency)."
+👨‍💼 CHAPTER 8: ADMIN ASSIGNS THE CONCERN
+Scene: Mr. Reyes Manages Concerns
+Mr. Reyes sees the new notification and goes to "Student Concerns" page.
+
+What He Sees:
+
+Table of all concerns:
+
+Student	Type	Urgency	Status	Date	Counselor	Actions
+Juan	Mental Health	Medium	Pending	Today	None	[View] [Assign]
+Maria	Academic	Low	In Progress	Yesterday	Ms. Torres	[View]
+Pedro	Personal	High	Pending	Yesterday	None	[View] [Assign]
+What Mr. Reyes Does:
+
+Clicks [View] on Juan's concern
+Reads the full description
+Notices Juan already has a GAD-7 assessment with Ms. Garcia
+Thinks: "Ms. Garcia already reviewed his mental health test. She should continue with this concern for consistency."
+Clicks [Assign Counselor]
+Assignment Window:
+
+Shows dropdown of counselors
+System highlights: "💡 Suggested: Ms. Garcia (already handling this student's mental health assessment)"
+What Mr. Reyes Does:
+
+Selects Ms. Garcia
+Clicks "Assign"
+What the System Does:
+
+Links the concern to Ms. Garcia
+Changes status to "In Progress"
+Creates notifications
+🔔 MORE NOTIFICATIONS
+To Juan:
+
+"Counselor assigned! Ms. Garcia will address your Mental Health concern. Preferred response: Face-to-face."
+To Ms. Garcia:
+
+"New concern assigned! Student Juan submitted: 'Constant worry about failing my classes' (Medium urgency, Face-to-face preferred)."
+👩‍⚕️ CHAPTER 9: COUNSELOR REVIEWS THE CONCERN
+Scene: Ms. Garcia Connects the Dots
+Ms. Garcia logs in and sees the new notification.
+
+What She Does:
+
+Goes to "Student Concerns" page
+Sees Juan's concern in her assigned list
+Clicks [View Details]
+What She Sees:
+
+Student: Juan, BSIT 2-B
+Type: Mental Health
+Title: "Constant worry about failing my classes"
+Full description about academic anxiety and sleep problems
+Urgency: Medium
+Preferred: Face-to-face
+Previous History: Shows his GAD-7 assessment (Score: 11, Moderate)
+What Ms. Garcia Thinks:
+"This makes sense. His anxiety is focused on academics. He needs counseling, not just an assessment. I should reach out and schedule a proper session."
+
+What She Does:
+
+Adds counselor notes:
+
+"Student showing consistent anxiety pattern related to academic performance. Previous GAD-7 indicates moderate anxiety. Recommend face-to-face counseling to address worry patterns and develop coping strategies. Will wait for student to book appointment or I may reach out directly."
+
+Keeps status as "In Progress"
+
+Clicks "Update"
+
+📅 CHAPTER 10: JUAN BOOKS AN APPOINTMENT
+Scene: Juan Takes the Next Step
+Juan logs in the next day and sees he got assigned to Ms. Garcia.
+
+What Juan Thinks:
+"Okay, they really want to help me. I should actually go talk to someone. Let me book an appointment."
+
+What Juan Does:
+
+Clicks "Book Appointment" from sidebar
+Appointment Booking Form:
+
+Preferred Date: (calendar picker)
+
+Juan selects: February 22, 2024 (3 days from now)
+Preferred Time: (dropdown)
+
+Options: 9:00 AM, 10:00 AM, 11:00 AM, 1:00 PM, 2:00 PM, 3:00 PM, 4:00 PM
+Juan selects: 2:00 PM
+Appointment Type:
+
+Initial Consultation
+Follow-up ← Juan selects (because of the assessment)
+Crisis Intervention
+Academic Advising
+Career Counseling
+Others
+Meeting Mode:
+
+Face-to-face ← Juan selects
+Online
+Phone Call
+Reason: (text box)
+
+Juan types:
+"Follow-up on my GAD-7 results and the concern I submitted. Need help managing my anxiety about school."
+
+What Juan Does:
+
+Reviews everything
+Clicks "Submit Appointment Request"
+What the System Does:
+
+Creates appointment with status "Pending"
+Shows Juan: "Appointment request sent! Please wait for counselor approval."
+Creates notifications
+🔔 NOTIFICATIONS
+To Juan:
+
+"Appointment request submitted. Ms. Garcia will review and approve/reject soon."
+To Ms. Garcia:
+
+"New appointment request! Juan wants to meet on Feb 22 at 2:00 PM (Face-to-face). Reason: Follow-up on GAD-7 and anxiety concern."
+👩‍⚕️ CHAPTER 11: COUNSELOR MANAGES APPOINTMENTS
+Scene: Ms. Garcia Approves the Meeting
+Ms. Garcia checks her schedule and logs into SERENE.
+
+What She Does:
+
+Goes to "Appointments" page
+Sees two sections:
+Pending Requests (1)
+Approved Appointments (3)
+In Pending Requests Table:
+
+Student	Date	Time	Type	Mode	Reason	Actions
+Juan	Feb 22	2:00 PM	Follow-up	Face-to-face	GAD-7 follow-up	[Approve] [Reject]
+What Ms. Garcia Does:
+
+Checks her calendar for Feb 22 at 2 PM → She's free
+Clicks [Approve]
+Approval Window Shows:
+
+Confirms appointment details
+
+Text box for Counselor Remarks (optional):
+
+Ms. Garcia types:
+"Appointment approved. Please come to Guidance Office, Room 201. Bring your student ID. We'll discuss your anxiety and create a plan together."
+
+Clicks "Confirm Approval"
+
+What the System Does:
+
+Changes appointment status to "Approved"
+Moves it from "Pending" to "Approved" section
+Creates notifications
+🔔 NOTIFICATIONS
+To Juan:
+
+"✅ Appointment Approved! Your meeting with Ms. Garcia on Feb 22 at 2:00 PM is confirmed. Location: Guidance Office Room 201. Bring your student ID."
+⏰ CHAPTER 12: THE REMINDER SYSTEM
+Scene: One Day Before Appointment
+February 21, 2024 - 2:00 PM
+
+The system automatically checks appointments happening in the next 24 hours.
+
+What the System Does (Automatically):
+
+Finds Juan's appointment: Tomorrow at 2:00 PM
+Creates a reminder notification
+What Juan Sees:
+
+Bell icon: 🔔 (1)
+Notification: "⏰ Reminder: You have an appointment TOMORROW (Feb 22) at 2:00 PM with Ms. Garcia at Guidance Office Room 201."
+Juan's Reaction:
+
+Sees the reminder
+Sets an alarm on his phone
+Prepares mentally for the session
+🩺 CHAPTER 13: THE COUNSELING SESSION
+Scene: Meeting Day - February 22, 2024
+Juan arrives at the Guidance Office at 1:55 PM.
+
+What Happens:
+
+Ms. Garcia welcomes him warmly
+They sit in a private counseling room
+They talk for about 60 minutes about:
+His anxiety patterns
+Academic stressors
+Sleep problems
+Family expectations
+Coping mechanisms
+Ms. Garcia's Assessment:
+
+Juan has academic-related anxiety
+Needs regular counseling sessions
+Would benefit from relaxation techniques
+Should learn time management
+After the Session:
+
+Ms. Garcia returns to her computer and logs into SERENE.
+
+What She Does:
+
+Goes to "Active Cases" page
+Clicks [+ Create New Case]
+Case Creation Form:
+
+Student: Juan (auto-suggests based on recent interactions)
+
+Case Number: System generates: CASE-2024-015
+
+Case Title: "Academic-Related Anxiety and Sleep Disturbance"
+
+Case Type: Mental Health
+
+Severity: Medium
+
+Description:
+
+"Student experiencing moderate anxiety (GAD-7: 11) focused on academic performance. Reports sleep difficulties, constant worry about grades, fear of disappointing parents. First session conducted successfully on Feb 22, 2024. Student cooperative and motivated for treatment."
+
+Intervention Plan:
+
+"1. Weekly counseling sessions for 6 weeks
+2. Teach progressive muscle relaxation
+3. Cognitive restructuring for negative thoughts
+4. Time management and study skills training
+5. Monitor sleep patterns
+6. Coordinate with parents if needed"
+
+Goals:
+
+"1. Reduce GAD-7 score to below 10 within 4 weeks
+2. Improve sleep quality (6-8 hours per night)
+3. Develop healthy coping mechanisms
+4. Maintain academic performance while reducing anxiety
+5. Build self-confidence"
+
+Status: Active
+
+Next Session Date: February 29, 2024
+
+What Ms. Garcia Does:
+
+Fills everything out
+Clicks "Create Case"
+What the System Does:
+
+Creates the active case
+Case number: CASE-2024-015
+Links it to Juan's student record
+Creates notifications
+📝 CHAPTER 14: LOGGING THE SESSION
+What Ms. Garcia Does Next:
+
+In the active case page, clicks [Add Session]
+Session Log Form:
+
+Session Number: 1 (auto-filled)
+
+Session Date: February 22, 2024
+
+Session Time: 2:00 PM
+
+Duration: 60 minutes
+
+Session Type: Individual
+
+Attendance: Present
+
+Student Mood: Anxious but cooperative
+
+Progress Rating: 3/10 (initial baseline)
+
+Session Notes:
+
+"Initial consultation. Student discussed academic stressors and sleep issues. Introduced concept of cognitive distortions. Taught basic breathing exercise. Student engaged and willing to participate in treatment. Homework: Practice breathing exercise daily, keep a worry journal."
+
+Homework Assigned: "Practice 4-7-8 breathing technique twice daily. Journal worries before bed."
+
+Next Session Plan: "Review worry journal, introduce cognitive restructuring"
+
+What Ms. Garcia Does:
+
+Saves the session log
+Updates case status to "Active"
+Increments session count to 1
+🔔 FINAL NOTIFICATIONS
+To Juan:
+
+"Session completed! Your next appointment is scheduled for Feb 29, 2024. Practice your breathing exercises and keep your worry journal."
+To Mr. Reyes (Admin):
+
+"New active case created. Case #CASE-2024-015: Academic-Related Anxiety - Student Juan (BSIT 2-B). Counselor: Ms. Garcia. Severity: Medium."
+📊 CHAPTER 15: THE ADMIN MONITORS EVERYTHING
+Scene: Mr. Reyes Checks System Health
+Mr. Reyes logs in to see the big picture.
+
+His Admin Dashboard Shows:
+
+System Statistics:
+
+Total Users: 125
+Active Students: 120
+Active Counselors: 5
+Administrators: 2
+Mental Health Metrics:
+
+Total Assessments This Month: 47
+Pending Reviews: 2
+Moderate Cases: 12 (including Juan)
+Severe Cases: 0 (good!)
+Student Concerns:
+
+Pending: 4
+In Progress: 9 (including Juan's)
+Resolved: 28
+Total: 41
+Active Cases:
+
+Active: 16 (including Juan's new case)
+On-hold: 1
+Follow-up Required: 5
+Closed This Month: 12
+Appointments:
+
+Pending: 8
+Approved: 15
+Completed: 34
+Recent Activity Feed:
+
+"Ms. Garcia created active case for Juan - 10 minutes ago"
+"Juan's appointment marked complete - 15 minutes ago"
+"New mental health assessment submitted - 2 hours ago"
+"Concern resolved for Maria Santos - Yesterday"
+What Mr. Reyes Thinks:
+"Good! The system is helping students get the support they need. Ms. Garcia is doing great work with her cases. No critical emergencies today. Everything running smoothly."
+
+🔄 CHAPTER 16: THE ONGOING CYCLE
+Week 2 - February 29:
+Juan's Journey Continues:
+
+Juan attends his second session
+Ms. Garcia reviews his worry journal
+They practice cognitive restructuring
+Ms. Garcia logs Session #2 in the system
+Next appointment auto-scheduled: March 7
+Week 3 - March 7:
+Third session
+Juan reports sleeping better
+Anxiety reducing slightly
+Ms. Garcia updates case progress notes
+Week 4 - March 14:
+Fourth session
+Juan retakes GAD-7: Score drops to 8 (was 11)
+Severity: Now "Mild" (was "Moderate")
+Juan feels more in control
+Week 6 - March 28:
+Sixth session
+Final GAD-7: Score: 6 (Minimal anxiety!)
+Juan sleeping 7 hours a night
+Academic performance stable
+Learned healthy coping skills
+What Ms. Garcia Does:
+
+Updates case status to "Closed"
+
+Adds closure notes:
+
+"Student successfully completed 6-week intervention. GAD-7 score reduced from 11 to 6. Sleep quality improved. Student demonstrates effective use of coping strategies. Goals achieved. Case closed with option for future follow-up if needed."
+
+Marks case as "Resolved"
+
+What the System Does:
+
+Archives the case
+Keeps all records for future reference
+Notifies Juan of successful case closure
+🎯 THE THREE ROLES IN ACTION
+👨‍🎓 STUDENT (Juan)
+Juan can:
+
+Register & Login - Create his own account privately
+Take Mental Health Tests - Check his anxiety/depression levels anytime
+Submit Concerns - Share what's bothering him without walking into an office
+Book Appointments - Choose when he wants to meet
+Track His Progress - See status of his concerns and appointments
+View Notifications - Stay informed about updates
+Manage Profile - Update his information
+Juan's Experience:
+
+Safe, private, no judgment
+Can do everything online
+Gets help when he needs it
+Maintains control over his journey
+👩‍⚕️ COUNSELOR (Ms. Garcia)
+Ms. Garcia can:
+
+Review Mental Health Assessments - See who needs help
+Manage Student Concerns - Read detailed submissions
+Approve/Reject Appointments - Control her schedule
+Create Active Cases - Start formal treatment plans
+Log Counseling Sessions - Document progress
+Track Multiple Students - Monitor all her cases
+Generate Reports - Create incident reports, PDFs
+Update Progress - Keep everyone informed
+Ms. Garcia's Experience:
+
+Centralized student information
+Can prioritize urgent cases
+Track progress over time
+Professional documentation
+Efficient workflow
+👨‍💼 ADMIN (Mr. Reyes)
+Mr. Reyes can:
+
+Monitor Everything - See all system activity
+Assign Counselors - Match students with right specialist
+Manage Users - Create/edit accounts for students, counselors, other admins
+View Statistics - Understand system usage and trends
+Handle Critical Cases - See severe mental health alerts immediately
+Generate Reports - Export data for institutional analysis
+System Settings - Configure how SERENE works
+Audit Trails - See who did what and when
+Mr. Reyes' Experience:
+
+Big-picture oversight
+Ensure fair counselor workload
+Identify trends (e.g., "anxiety cases increasing")
+Make data-driven decisions
+Quality control
+💡 THE BEAUTY OF SERENE
+Why This System Works:
+Privacy - Students can seek help without stigma
+Accessibility - Available 24/7, not just office hours
+Tracking - Nothing falls through the cracks
+Coordination - Admin, counselors, students all connected
+Evidence-Based - Uses real screening tools (PHQ-9, GAD-7)
+Accountability - Everything documented
+Proactive - Identifies problems early
+Efficient - Saves time for everyone
+Scalable - Can handle many students
+Compassionate - Technology serving human needs
+🌟 THE END RESULT
+For Juan:
+
+Got help for his anxiety
+Didn't have to feel embarrassed
+Made real progress
+Learned lifelong coping skills
+For Ms. Garcia:
+
+Effectively helped a student
+Managed her caseload efficiently
+Documented everything properly
+Can prove her impact with data
+For Mr. Reyes:
+
+System running smoothly
+Students getting support
+Can report to university admin: "We helped 47 students this month"
+Can identify if more counselors needed
+For PamSU:
+
+Healthier, happier students
+Better academic outcomes
+Modern, professional mental health support
+Data to improve services
+🎬 THE STORY CONTINUES...
+Every day, more students like Juan discover SERENE.
+Every day, counselors like Ms. Garcia help students heal.
+Every day, admins like Mr. Reyes keep the system running.
+
+And together, they create a safer, healthier campus where mental health matters. 🌙
+
+That's how SERENE works! A complete ecosystem of care, technology, and compassion. ✨

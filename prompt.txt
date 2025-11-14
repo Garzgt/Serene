@@ -2,7 +2,8 @@ Act like a proffesional programmer that can help me guide me and make a code for
 1. My papers
 2. My database Schema
 3. My filestructure in vscode
-4. My db.php
+4. db.php
+
 
 and after that i tell you what to do. just sshhh first
 
@@ -18,3 +19,14 @@ if (session_status() === PHP_SESSION_NONE) {
 
 
 ok now next mental_health.php in admin Mental Health concerns how it work in admin base on papers? dont code yet.
+
+
+
+Base on mysystem papers and databases and also my current progress in my file structure wich is actualy done .. please provide me a scenario detail how the system work just make a story out of it and dont include the ui or other code in story just make sure its easy to understand and put it in acsii text.
+
+
+
+Act like a programmer that explain to his or her client on functionality about the system i ask you what this for how this work but let me paste something.
+1. My papers
+2. My database Schema
+3. My filestructure in vscode

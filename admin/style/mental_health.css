@@ -732,3 +732,252 @@
         justify-content: center;
     }
 }
+
+
+/* ============================================
+   PRINT STYLES
+   ============================================ */
+@media print {
+    /* Hide everything except modal content */
+    body * {
+        visibility: hidden;
+    }
+
+    /* Show only the modal content */
+    #viewAssessmentModal,
+    #viewAssessmentModal * {
+        visibility: visible;
+    }
+
+    /* Position modal content at top-left */
+    #viewAssessmentModal {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        margin: 0;
+        padding: 0;
+    }
+
+    /* Remove modal dialog styling */
+    .modal-dialog {
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    .modal-content {
+        border: none !important;
+        box-shadow: none !important;
+        border-radius: 0 !important;
+    }
+
+    /* Hide modal header buttons and footer */
+    .modal-header .btn-close,
+    .modal-footer {
+        display: none !important;
+    }
+
+    /* Adjust modal header for print */
+    .modal-header {
+        background: #800000 !important;
+        color: white !important;
+        padding: 1.5rem !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+
+    .modal-title {
+        color: white !important;
+        font-size: 1.5rem !important;
+    }
+
+    /* Modal body spacing */
+    .modal-body {
+        padding: 2rem !important;
+    }
+
+    /* Assessment sections */
+    .assessment-detail-section-mh {
+        page-break-inside: avoid;
+        margin-bottom: 1.5rem !important;
+    }
+
+    .assessment-detail-section-mh h6 {
+        color: #800000 !important;
+        font-size: 1.1rem !important;
+        margin-bottom: 0.75rem !important;
+        border-bottom: 2px solid #800000;
+        padding-bottom: 0.5rem;
+    }
+
+    /* Detail rows */
+    .detail-row-mh {
+        margin-bottom: 0.5rem !important;
+        font-size: 0.95rem !important;
+    }
+
+    .detail-label-mh {
+        font-weight: 700 !important;
+        color: #2c3e50 !important;
+    }
+
+    .detail-value-mh {
+        color: #495057 !important;
+    }
+
+    /* Severity badges - force colors */
+    .severity-badge-mh {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+        padding: 0.4rem 0.8rem !important;
+        border-radius: 4px !important;
+        font-weight: 600 !important;
+    }
+
+    .severity-badge-mh.severity-minimal {
+        background: #d1e7dd !important;
+        color: #0a3622 !important;
+        border: 1px solid #0a3622;
+    }
+
+    .severity-badge-mh.severity-mild {
+        background: #cfe2ff !important;
+        color: #084298 !important;
+        border: 1px solid #084298;
+    }
+
+    .severity-badge-mh.severity-moderate {
+        background: #fff3cd !important;
+        color: #997404 !important;
+        border: 1px solid #997404;
+    }
+
+    .severity-badge-mh.severity-moderately-severe {
+        background: #ffd6a5 !important;
+        color: #7a4f01 !important;
+        border: 1px solid #7a4f01;
+    }
+
+    .severity-badge-mh.severity-severe {
+        background: #f8d7da !important;
+        color: #842029 !important;
+        border: 1px solid #842029;
+    }
+
+    /* Status badges */
+    .status-badge-mh {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+        padding: 0.4rem 0.8rem !important;
+        border-radius: 4px !important;
+        font-weight: 600 !important;
+    }
+
+    .status-badge-mh.status-pending {
+        background: #fff3cd !important;
+        color: #997404 !important;
+        border: 1px solid #997404;
+    }
+
+    .status-badge-mh.status-reviewed {
+        background: #d1e7dd !important;
+        color: #0a3622 !important;
+        border: 1px solid #0a3622;
+    }
+
+    .status-badge-mh.status-forwarded {
+        background: #cfe2ff !important;
+        color: #084298 !important;
+        border: 1px solid #084298;
+    }
+
+    /* Score summary */
+    .score-summary-mh {
+        background: #800000 !important;
+        color: white !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+        padding: 1.5rem !important;
+        border-radius: 8px !important;
+        text-align: center !important;
+        border: 2px solid #800000;
+    }
+
+    .score-summary-mh h3 {
+        color: white !important;
+        font-size: 2.5rem !important;
+    }
+
+    .score-summary-mh p {
+        color: white !important;
+        font-size: 1.2rem !important;
+    }
+
+    /* Question items */
+    .question-item-mh {
+        background: #f8f9fa !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+        padding: 1rem !important;
+        border-radius: 6px !important;
+        margin-bottom: 0.75rem !important;
+        border: 1px solid #dee2e6;
+        page-break-inside: avoid;
+    }
+
+    .question-text-mh {
+        font-weight: 600 !important;
+        color: #2c3e50 !important;
+        margin-bottom: 0.5rem !important;
+    }
+
+    .response-option-mh.selected {
+        color: #800000 !important;
+        font-weight: 700 !important;
+    }
+
+    .response-score-mh {
+        background: #800000 !important;
+        color: white !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+        padding: 0.3rem 0.8rem !important;
+        border-radius: 20px !important;
+        font-weight: 700 !important;
+        border: 1px solid #800000;
+    }
+
+    /* Remove shadows and transitions */
+    * {
+        box-shadow: none !important;
+        transition: none !important;
+    }
+
+    /* Page setup */
+    @page {
+        size: A4 portrait;
+        margin: 1.5cm;
+    }
+
+    /* Add page header */
+    .modal-header::before {
+        content: "PamSU - Sto. Tomas Campus | SERENE System";
+        display: block;
+        font-size: 0.9rem;
+        opacity: 0.9;
+        margin-bottom: 0.5rem;
+    }
+
+    /* Add page footer with page number */
+    .modal-body::after {
+        content: "Page " counter(page);
+        display: block;
+        text-align: center;
+        margin-top: 2rem;
+        padding-top: 1rem;
+        border-top: 1px solid #dee2e6;
+        color: #6c757d;
+        font-size: 0.9rem;
+    }
+}

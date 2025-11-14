@@ -234,28 +234,30 @@ $(document).ready(function() {
     // ============================================
     // VIEW ASSESSMENT DETAILS
     // ============================================
-    window.viewAssessment = function(assessmentId) {
-        $.ajax({
-            url: 'ajax/mental_health/get_assessment.php',
-            method: 'GET',
-            data: { assessment_id: assessmentId },
-            dataType: 'json',
-            beforeSend: function() {
-                $('#viewAssessmentContent').html('<div class="text-center py-4"><div class="spinner-border text-maroon"></div></div>');
-                $('#viewAssessmentModal').modal('show');
-            },
-            success: function(response) {
-                if (response.success) {
-                    displayAssessmentDetails(response.data);
-                } else {
-                    $('#viewAssessmentContent').html('<div class="alert alert-danger">Failed to load assessment details</div>');
-                }
-            },
-            error: function() {
-                $('#viewAssessmentContent').html('<div class="alert alert-danger">Error loading assessment details</div>');
+window.viewAssessment = function(assessmentId) {
+    $.ajax({
+        url: 'ajax/mental_health/get_assessment.php',
+        method: 'GET',
+        data: { assessment_id: assessmentId },
+        dataType: 'json',
+        beforeSend: function() {
+            $('#viewAssessmentContent').html('<div class="text-center py-4"><div class="spinner-border text-maroon"></div></div>');
+            $('#viewAssessmentModal').modal('show');
+            // ADD THIS LINE:
+            $('#viewAssessmentModal').data('assessment-id', assessmentId);
+        },
+        success: function(response) {
+            if (response.success) {
+                displayAssessmentDetails(response.data);
+            } else {
+                $('#viewAssessmentContent').html('<div class="alert alert-danger">Failed to load assessment details</div>');
             }
-        });
-    };
+        },
+        error: function() {
+            $('#viewAssessmentContent').html('<div class="alert alert-danger">Error loading assessment details</div>');
+        }
+    });
+};
 
     // ============================================
     // DISPLAY ASSESSMENT DETAILS
@@ -549,13 +551,38 @@ $(document).ready(function() {
         });
     });
 
-    // ============================================
-    // PRINT ASSESSMENT
-    // ============================================
-    $('#btnPrintAssessment').on('click', function() {
-        window.print();
-    });
+// ============================================
+// PRINT ASSESSMENT (FULL PAGE)
+// ============================================
+$('#btnPrintAssessment').on('click', function() {
+    const assessmentId = $('#viewAssessmentModal').data('assessment-id');
+    
+    if (!assessmentId) {
+        Swal.fire({
+            icon: 'error',
+            title: 'Error',
+            text: 'Assessment ID not found',
+            confirmButtonColor: '#800000'
+        });
+        return;
+    }
 
+    // Open print page in new window
+    const printWindow = window.open(
+        `ajax/mental_health/print_assessment.php?assessment_id=${assessmentId}`,
+        '_blank',
+        'width=900,height=800'
+    );
+    
+    if (!printWindow) {
+        Swal.fire({
+            icon: 'warning',
+            title: 'Popup Blocked',
+            text: 'Please allow popups for this site to print assessments',
+            confirmButtonColor: '#800000'
+        });
+    }
+});
     // ============================================
     // SHOW ERROR
     // ============================================
