@@ -10,11 +10,10 @@ $(document).ready(function() {
     const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
     $('#currentDate').text(today.toLocaleDateString('en-US', options));
 
-    // Load all dashboard data
-    loadDashboardStats();
-    loadFlaggedAssessments();
-    loadRecentConcerns();
-    loadUpcomingAppointments();
+  // Load all dashboard data
+loadDashboardStats();
+loadRecentConcerns();
+loadUpcomingAppointments();
 
     // Refresh buttons
     $('.btn-refresh').on('click', function() {
@@ -23,16 +22,13 @@ $(document).ready(function() {
         $(this).find('i').addClass('fa-spin');
         
         switch(refreshType) {
-            case 'flagged':
-                loadFlaggedAssessments();
-                break;
-            case 'concerns':
-                loadRecentConcerns();
-                break;
-            case 'appointments':
-                loadUpcomingAppointments();
-                break;
-        }
+    case 'concerns':
+        loadRecentConcerns();
+        break;
+    case 'appointments':
+        loadUpcomingAppointments();
+        break;
+}
 
         setTimeout(() => {
             $(this).find('i').removeClass('fa-spin');
@@ -40,12 +36,11 @@ $(document).ready(function() {
     });
 
     // Auto-refresh every 60 seconds
-    setInterval(function() {
-        loadDashboardStats();
-        loadFlaggedAssessments();
-        loadRecentConcerns();
-        loadUpcomingAppointments();
-    }, 60000);
+setInterval(function() {
+    loadDashboardStats();
+    loadRecentConcerns();
+    loadUpcomingAppointments();
+}, 60000);
 
     // ============================================
     // LOAD DASHBOARD STATISTICS
@@ -68,27 +63,17 @@ $(document).ready(function() {
         });
     }
 
-    function renderStatsCards(stats) {
-        const html = `
-            <div class="stat-card">
-                <div class="stat-icon bg-danger">
-                    <i class="fas fa-exclamation-triangle"></i>
-                </div>
-                <div class="stat-details">
-                    <h3>${stats.critical_cases}</h3>
-                    <p>Critical Mental Health Cases</p>
-                </div>
+function renderStatsCards(stats) {
+    const html = `
+        <div class="stat-card">
+            <div class="stat-icon bg-primary">
+                <i class="fas fa-comment-dots"></i>
             </div>
-
-            <div class="stat-card">
-                <div class="stat-icon bg-primary">
-                    <i class="fas fa-comment-dots"></i>
-                </div>
-                <div class="stat-details">
-                    <h3>${stats.new_concerns}</h3>
-                    <p>New Student Concerns</p>
-                </div>
+            <div class="stat-details">
+                <h3>${stats.new_concerns}</h3>
+                <p>New Student Concerns</p>
             </div>
+        </div>
 
             <div class="stat-card">
                 <div class="stat-icon bg-warning">
@@ -124,77 +109,7 @@ $(document).ready(function() {
         $('#statsCards').html(html);
     }
 
-    // ============================================
-    // LOAD FLAGGED MENTAL HEALTH ASSESSMENTS
-    // ============================================
-    function loadFlaggedAssessments() {
-        $.ajax({
-            url: 'ajax/dashboard/get_flagged_assessments.php',
-            method: 'GET',
-            dataType: 'json',
-            success: function(response) {
-                if (response.success) {
-                    renderFlaggedAssessments(response.data);
-                } else {
-                    showEmpty('#flaggedAssessmentsTable', 'No critical cases found', 'fas fa-check-circle');
-                }
-            },
-            error: function() {
-                showError('#flaggedAssessmentsTable', 'Failed to load data');
-            }
-        });
-    }
-
-    function renderFlaggedAssessments(data) {
-        if (data.length === 0) {
-            showEmpty('#flaggedAssessmentsTable', 'No critical cases at the moment', 'fas fa-check-circle');
-            return;
-        }
-
-        let html = `
-            <table class="dashboard-table">
-                <thead>
-                    <tr>
-                        <th>Student</th>
-                        <th>Assessment</th>
-                        <th>Score</th>
-                        <th>Severity</th>
-                        <th>Date</th>
-                    </tr>
-                </thead>
-                <tbody>
-        `;
-
-        data.forEach(item => {
-            const initials = item.first_name.charAt(0) + item.last_name.charAt(0);
-            const severityClass = item.severity_level === 'Severe' ? 'danger' : 'warning';
-            
-            html += `
-                <tr>
-                    <td>
-                        <div class="student-info">
-                            <div class="student-avatar">${initials}</div>
-                            <div class="student-details">
-                                <h6>${item.first_name} ${item.last_name}</h6>
-                                <p>${item.student_number}</p>
-                            </div>
-                        </div>
-                    </td>
-                    <td>${item.assessment_type}</td>
-                    <td><strong>${item.total_score}</strong></td>
-                    <td><span class="badge badge-${severityClass}">${item.severity_level}</span></td>
-                    <td>${formatDate(item.submitted_at)}</td>
-                </tr>
-            `;
-        });
-
-        html += `
-                </tbody>
-            </table>
-        `;
-
-        $('#flaggedAssessmentsTable').html(html);
-    }
+   
 
     // ============================================
     // LOAD RECENT STUDENT CONCERNS

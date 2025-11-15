@@ -41,21 +41,7 @@ $counselor_name = ($_SESSION['first_name'] ?? '') . ' ' . ($_SESSION['last_name'
     <!-- Main Dashboard Content -->
     <div class="dashboard-content-grid">
 
-        <!-- Flagged Mental Health Reports -->
-        <div class="dashboard-card">
-            <div class="dashboard-card-header">
-                <h5><i class="fas fa-brain text-danger me-2"></i>Critical Mental Health Cases</h5>
-                <button class="btn-refresh" data-refresh="flagged" title="Refresh">
-                    <i class="fas fa-sync-alt"></i>
-                </button>
-            </div>
-            <div class="dashboard-card-body" id="flaggedAssessmentsTable">
-                <div class="text-center py-4">
-                    <div class="spinner-border spinner-border-sm text-maroon" role="status"></div>
-                    <p class="small text-muted mt-2">Loading...</p>
-                </div>
-            </div>
-        </div>
+    
 
         <!-- Recent Student Concerns -->
         <div class="dashboard-card">
