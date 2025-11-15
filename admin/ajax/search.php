@@ -28,7 +28,6 @@ $results = [
     'students' => [],
     'counselors' => [],
     'users' => [],
-    'mental_health' => [],
     'concerns' => [],
     'appointments' => [],
     'incidents' => [],
@@ -131,36 +130,7 @@ try {
     $stmt->execute([$searchTerm, $searchTerm, $searchTerm, $searchTerm, $searchTerm]);
     $results['users'] = $stmt->fetchAll();
 
-    // ============================================
-    // 4. SEARCH MENTAL HEALTH REPORTS
-    // ============================================
-    $stmt = $conn->prepare("
-        SELECT 
-            mh.assessment_id,
-            mh.assessment_type,
-            mh.total_score,
-            mh.severity_level,
-            mh.status,
-            DATE_FORMAT(mh.submitted_at, '%M %d, %Y %h:%i %p') as date,
-            s.student_number,
-            CONCAT(u.first_name, ' ', u.last_name) as student_name,
-            CONCAT(c_user.first_name, ' ', c_user.last_name) as reviewed_by
-        FROM tbl_mental_health_assessments mh
-        INNER JOIN tbl_students s ON mh.student_id = s.student_id
-        INNER JOIN tbl_users u ON s.user_id = u.user_id
-        LEFT JOIN tbl_counselors c ON mh.reviewed_by_counselor = c.counselor_id
-        LEFT JOIN tbl_users c_user ON c.user_id = c_user.user_id
-        WHERE (
-            CONCAT(u.first_name, ' ', u.last_name) LIKE ? OR
-            s.student_number LIKE ? OR
-            mh.assessment_type LIKE ? OR
-            mh.severity_level LIKE ?
-        )
-        ORDER BY mh.submitted_at DESC
-        LIMIT 15
-    ");
-    $stmt->execute([$searchTerm, $searchTerm, $searchTerm, $searchTerm]);
-    $results['mental_health'] = $stmt->fetchAll();
+ 
 
     // ============================================
     // 5. SEARCH STUDENT CONCERNS
@@ -294,15 +264,14 @@ try {
     $stmt->execute([$searchTerm, $searchTerm, $searchTerm, $searchTerm, $searchTerm, $searchTerm]);
     $results['cases'] = $stmt->fetchAll();
 
-    // Calculate total results
-    $results['total'] = count($results['students']) + 
-                        count($results['counselors']) + 
-                        count($results['users']) + 
-                        count($results['mental_health']) + 
-                        count($results['concerns']) + 
-                        count($results['appointments']) + 
-                        count($results['incidents']) + 
-                        count($results['cases']);
+ // Calculate total results
+$results['total'] = count($results['students']) + 
+                    count($results['counselors']) + 
+                    count($results['users']) + 
+                    count($results['concerns']) + 
+                    count($results['appointments']) + 
+                    count($results['incidents']) + 
+                    count($results['cases']);
 
     echo json_encode([
         'success' => true,

@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Student Concerns Page - Admin
  * SERENE System - PamSU Sto. Tomas
@@ -33,7 +34,6 @@ try {
 
     $stmt = $conn->query("SELECT COUNT(*) as total FROM tbl_student_concerns WHERE urgency IN ('High', 'Critical')");
     $critical_concerns = $stmt->fetch()['total'];
-
 } catch (PDOException $e) {
     $total_concerns = 0;
     $pending_concerns = 0;
@@ -109,16 +109,16 @@ try {
 
     <!-- Critical Alert -->
     <?php if ($critical_concerns > 0): ?>
-    <div class="sc-alert">
-        <div class="alert-critical-sc">
-            <i class="fas fa-exclamation-triangle"></i>
-            <div>
-                <strong><?= $critical_concerns ?> High/Critical Concern(s) Require Attention!</strong>
-                <p>Students with high or critical urgency concerns need immediate response.</p>
+        <div class="sc-alert">
+            <div class="alert-critical-sc">
+                <i class="fas fa-exclamation-triangle"></i>
+                <div>
+                    <strong><?= $critical_concerns ?> High/Critical Concern(s) Require Attention!</strong>
+                    <p>Students with high or critical urgency concerns need immediate response.</p>
+                </div>
+                <button class="btn-view-critical-sc" id="btnViewCriticalSC">View Critical</button>
             </div>
-            <button class="btn-view-critical-sc" id="btnViewCriticalSC">View Critical</button>
         </div>
-    </div>
     <?php endif; ?>
 
     <!-- Filters & Search -->
@@ -239,7 +239,7 @@ try {
             <div class="modal-body">
                 <form id="assignCounselorFormSC">
                     <input type="hidden" id="assignConcernId" name="concern_id">
-                    
+
                     <div class="mb-3">
                         <label class="form-label">Student</label>
                         <input type="text" class="form-control" id="assignStudentNameSC" readonly>
@@ -258,8 +258,21 @@ try {
                     </div>
 
                     <div class="mb-3">
-                        <label class="form-label">Notes (Optional)</label>
-                        <textarea class="form-control" id="assignNotesSC" name="notes" rows="3" placeholder="Assignment notes..."></textarea>
+                        <label class="form-label">  
+                            <i class="fas fa-lock text-warning"></i> Notes for Counselor
+                            <span class="text-muted">(Internal - Only counselor will see this)</span>
+                        </label>
+                        <textarea class="form-control" id="assignNotesSC" name="counselor_notes" rows="3"
+                            placeholder="Private notes for counselor (e.g., background info, special instructions)..."></textarea>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">
+                            <i class="fas fa-user text-info"></i> Notes for Student
+                            <span class="text-muted">(Student will see this)</span>
+                        </label>
+                        <textarea class="form-control" id="assignStudentNotesSC" name="student_notes" rows="3"
+                            placeholder="Message for student (e.g., next steps, what to expect, preparation needed)..."></textarea>
                     </div>
 
                     <div class="form-check">
@@ -293,7 +306,7 @@ try {
             <div class="modal-body">
                 <form id="updateStatusFormSC">
                     <input type="hidden" id="statusConcernId" name="concern_id">
-                    
+
                     <div class="mb-3">
                         <label class="form-label">Current Status</label>
                         <input type="text" class="form-control" id="currentStatusSC" readonly>

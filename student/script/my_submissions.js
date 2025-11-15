@@ -282,16 +282,22 @@ function displayConcernDetails(concern) {
         </div>
 
         <div class="ms-detail-row">
-            <div class="ms-detail-label">Assigned Counselor</div>
-            <div class="ms-detail-value">${concern.counselor_name || '<span class="text-muted">Not yet assigned</span>'}</div>
-        </div>
+    <div class="ms-detail-label">Assigned Counselor</div>
+    <div class="ms-detail-value">
+        ${concern.counselor_name || '<span class="text-muted">Not yet assigned</span>'}
+        ${concern.specialization ? `<br><small class="text-muted"><i class="fas fa-star me-1"></i>${concern.specialization}</small>` : ''}
+        ${concern.office_location ? `<br><small class="text-muted"><i class="fas fa-map-marker-alt me-1"></i>${concern.office_location}</small>` : ''}
+    </div>
+</div>
 
-        ${concern.counselor_notes ? `
-        <div class="ms-detail-row">
-            <div class="ms-detail-label">Counselor Notes</div>
-            <div class="ms-detail-value ms-counselor-notes">${concern.counselor_notes}</div>
-        </div>
-        ` : ''}
+${concern.student_notes ? `
+<div class="alert alert-info ms-student-notes-box" style="margin-top: 15px; margin-bottom: 15px; border-left: 4px solid #0dcaf0;">
+    <h6 class="alert-heading mb-2">
+        <i class="fas fa-info-circle me-2"></i>Message from Guidance Office
+    </h6>
+    <p class="mb-0" style="font-size: 14px; line-height: 1.6;">${concern.student_notes}</p>
+</div>
+` : ''}
 
         <div class="row">
             <div class="col-md-6">

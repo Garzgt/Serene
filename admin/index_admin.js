@@ -112,16 +112,15 @@ $('.menu-link-settings').on('click', function(e) {
 
         // Map page names to file paths
         const pageMap = {
-            'dashboard': 'pages/dashboard.php',
-            'incidents': 'pages/incidents.php',
-            'mental-health': 'pages/mental_health.php',
-            'student-concerns': 'pages/student_concerns.php',
-            'active-cases': 'pages/active_cases.php',
-            'user-monitoring': 'pages/user_monitoring.php',
-            'notifications': 'pages/notifications.php',
-            'settings': 'pages/settings.php',
-            'profile': 'pages/profile.php'
-        };
+    'dashboard': 'pages/dashboard.php',
+    'incidents': 'pages/incidents.php',
+    'student-concerns': 'pages/student_concerns.php',
+    'active-cases': 'pages/active_cases.php',
+    'user-monitoring': 'pages/user_monitoring.php',
+    'notifications': 'pages/notifications.php',
+    'settings': 'pages/settings.php',
+    'profile': 'pages/profile.php'
+};
 
         const pageFile = pageMap[pageName];
 
@@ -179,16 +178,15 @@ $('.menu-link-settings').on('click', function(e) {
     // ============================================
     function updatePageTitle(pageName) {
         const titles = {
-            'dashboard': 'Dashboard',
-            'incidents': 'Incident Management',
-            'mental-health': 'Mental Health Concerns',
-            'student-concerns': 'Student Concerns',
-            'active-cases': 'Active Cases',
-            'user-monitoring': 'User Monitoring',
-            'notifications': 'Notifications',
-            'settings': 'Settings',
-            'profile': 'My Profile'
-        };
+    'dashboard': 'Dashboard',
+    'incidents': 'Incident Management',
+    'student-concerns': 'Student Concerns',
+    'active-cases': 'Active Cases',
+    'user-monitoring': 'User Monitoring',
+    'notifications': 'Notifications',
+    'settings': 'Settings',
+    'profile': 'My Profile'
+};
 
         const title = titles[pageName] || 'Dashboard';
         
@@ -415,40 +413,7 @@ $('.menu-link-settings').on('click', function(e) {
                 html += `</div></div>`;
             }
             
-            // MENTAL HEALTH REPORTS
-            if (results.mental_health.length > 0) {
-                html += `
-                    <div class="result-section">
-                        <h5 class="section-title"><i class="fas fa-brain me-2"></i>Mental Health Reports (${results.mental_health.length})</h5>
-                        <div class="result-list">
-                `;
-                
-                results.mental_health.forEach(mh => {
-                    const severityClass = mh.severity_level === 'Severe' || mh.severity_level === 'Moderately Severe' ? 'danger' : 
-                                         mh.severity_level === 'Moderate' ? 'warning' : 'info';
-                    const statusClass = mh.status === 'pending' ? 'warning' : 'success';
-                    
-                    html += `
-                        <div class="result-item">
-                            <div class="result-icon bg-${severityClass}">
-                                <i class="fas fa-brain"></i>
-                            </div>
-                            <div class="result-content">
-                                <h6>${mh.student_name} (${mh.student_number}) - ${mh.assessment_type}</h6>
-                                <p>Score: ${mh.total_score} | Severity: ${mh.severity_level}</p>
-                                <div class="result-meta">
-                                    <span class="badge bg-${severityClass}">${mh.severity_level}</span>
-                                    <span class="badge bg-${statusClass}">${mh.status}</span>
-                                    ${mh.reviewed_by ? `<span class="text-muted"><i class="fas fa-user-md me-1"></i>Reviewed by: ${mh.reviewed_by}</span>` : ''}
-                                    <span class="text-muted"><i class="far fa-calendar me-1"></i>${mh.date}</span>
-                                </div>
-                            </div>
-                        </div>
-                    `;
-                });
-                
-                html += `</div></div>`;
-            }
+           
             
             // STUDENT CONCERNS
             if (results.concerns.length > 0) {

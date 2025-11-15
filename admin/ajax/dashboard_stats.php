@@ -43,11 +43,7 @@ try {
     $stmt = $conn->query("SELECT COUNT(*) as total FROM tbl_active_cases WHERE status = 'Active'");
     $stats['total_active_cases'] = (int)$stmt->fetch()['total'];
 
-    // Critical MH Cases
-    $stmt = $conn->query("SELECT COUNT(*) as total FROM tbl_mental_health_assessments 
-                          WHERE severity_level IN ('Severe', 'Moderately Severe') 
-                          AND status = 'pending'");
-    $stats['critical_mh_cases'] = (int)$stmt->fetch()['total'];
+    
 
     echo json_encode([
         'success' => true,

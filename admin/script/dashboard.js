@@ -16,10 +16,7 @@ $(document).ready(function() {
         initConcernsStatusChart();
     }
 
-    // Mental Health Severity Chart (Bar)
-    if ($('#mhSeverityChart').length && typeof mhSeverityData !== 'undefined') {
-        initMHSeverityChart();
-    }
+    
 
     // ============================================
     // CONCERNS STATUS CHART
@@ -82,83 +79,8 @@ $(document).ready(function() {
         });
     }
 
-    // ============================================
-    // MENTAL HEALTH SEVERITY CHART
-    // ============================================
-    function initMHSeverityChart() {
-        const ctx = document.getElementById('mhSeverityChart').getContext('2d');
-        
-        const labels = mhSeverityData.map(item => item.severity_level);
-        const data = mhSeverityData.map(item => item.count);
-        
-        const backgroundColors = labels.map(severity => {
-            switch(severity) {
-                case 'Minimal': return '#28a745';
-                case 'Mild': return '#5bc0de';
-                case 'Moderate': return '#ffc107';
-                case 'Moderately Severe': return '#fd7e14';
-                case 'Severe': return '#dc3545';
-                default: return '#6c757d';
-            }
-        });
-
-        new Chart(ctx, {
-            type: 'bar',
-            data: {
-                labels: labels,
-                datasets: [{
-                    label: 'Number of Students',
-                    data: data,
-                    backgroundColor: backgroundColors,
-                    borderWidth: 0,
-                    borderRadius: 6
-                }]
-            },
-            options: {
-                responsive: true,
-                maintainAspectRatio: true,
-                plugins: {
-                    legend: {
-                        display: false
-                    },
-                    tooltip: {
-                        callbacks: {
-                            label: function(context) {
-                                return `Students: ${context.parsed.y}`;
-                            }
-                        }
-                    }
-                },
-                scales: {
-                    y: {
-                        beginAtZero: true,
-                        ticks: {
-                            stepSize: 1,
-                            precision: 0
-                        },
-                        grid: {
-                            display: true,
-                            color: 'rgba(0, 0, 0, 0.05)'
-                        }
-                    },
-                    x: {
-                        grid: {
-                            display: false
-                        }
-                    }
-                }
-            }
-        });
-    }
-
-    // ============================================
-    // VIEW CRITICAL CASES BUTTON
-    // ============================================
-    window.viewCriticalCases = function() {
-        // Trigger menu click to load mental health page
-        $('.menu-item[data-page="mental-health"]').trigger('click');
-    };
-
+   
+  
     // ============================================
     // AUTO-REFRESH DASHBOARD (Optional - Every 5 minutes)
     // ============================================

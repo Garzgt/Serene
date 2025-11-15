@@ -53,20 +53,13 @@ try {
     $stmt = $conn->query("SELECT COUNT(*) as total FROM tbl_active_cases WHERE status = 'Active'");
     $total_active_cases = $stmt->fetch()['total'];
 
-    // Critical Mental Health Cases (Severe/Moderately Severe)
-    $stmt = $conn->query("SELECT COUNT(*) as total FROM tbl_mental_health_assessments 
-                          WHERE severity_level IN ('Severe', 'Moderately Severe') 
-                          AND status = 'pending'");
-    $critical_mh_cases = $stmt->fetch()['total'];
+    
 
     // Pending Appointments
     $stmt = $conn->query("SELECT COUNT(*) as total FROM tbl_appointments WHERE status = 'Pending'");
     $pending_appointments = $stmt->fetch()['total'];
 
-    // Recent Mental Health Assessments (Last 7 days)
-    $stmt = $conn->query("SELECT COUNT(*) as total FROM tbl_mental_health_assessments 
-                          WHERE submitted_at >= DATE_SUB(NOW(), INTERVAL 7 DAY)");
-    $recent_assessments = $stmt->fetch()['total'];
+  
 
     // ============================================
     // RECENT ACTIVITIES (Last 5)
@@ -88,28 +81,7 @@ try {
     ");
     $recent_concerns = $stmt->fetchAll();
 
-    // ============================================
-    // CRITICAL MENTAL HEALTH CASES (Flagged)
-    // ============================================
-    $stmt = $conn->query("
-        SELECT 
-            mha.assessment_id,
-            CONCAT(u.first_name, ' ', u.last_name) as student_name,
-            s.student_number,
-            mha.assessment_type,
-            mha.total_score,
-            mha.severity_level,
-            mha.status,
-            mha.submitted_at
-        FROM tbl_mental_health_assessments mha
-        JOIN tbl_students s ON mha.student_id = s.student_id
-        JOIN tbl_users u ON s.user_id = u.user_id
-        WHERE mha.severity_level IN ('Severe', 'Moderately Severe')
-        AND mha.status = 'pending'
-        ORDER BY mha.submitted_at DESC
-        LIMIT 5
-    ");
-    $critical_mh = $stmt->fetchAll();
+
 
     // ============================================
     // CONCERNS BY STATUS (For Chart)
@@ -123,18 +95,7 @@ try {
     ");
     $concerns_by_status = $stmt->fetchAll();
 
-    // ============================================
-    // MENTAL HEALTH SEVERITY DISTRIBUTION
-    // ============================================
-    $stmt = $conn->query("
-        SELECT 
-            severity_level,
-            COUNT(*) as count
-        FROM tbl_mental_health_assessments
-        GROUP BY severity_level
-        ORDER BY FIELD(severity_level, 'Minimal', 'Mild', 'Moderate', 'Moderately Severe', 'Severe')
-    ");
-    $mh_severity = $stmt->fetchAll();
+
 
 } catch (PDOException $e) {
     echo '<div class="alert alert-danger">Error loading dashboard data: ' . $e->getMessage() . '</div>';
@@ -206,16 +167,7 @@ try {
 
     <!-- Alert Cards for Critical Items -->
     <div class="dashboard-alerts">
-        <?php if ($critical_mh_cases > 0): ?>
-        <div class="alert-card alert-danger-custom">
-            <i class="fas fa-exclamation-triangle"></i>
-            <div>
-                <strong><?= $critical_mh_cases ?> Critical Mental Health Case(s)</strong>
-                <p>Students with severe/moderately severe assessments need immediate attention.</p>
-            </div>
-            <button class="btn btn-sm btn-light" onclick="viewCriticalCases()">View</button>
-        </div>
-        <?php endif; ?>
+       
 
         <?php if ($pending_appointments > 0): ?>
         <div class="alert-card alert-warning-custom">
@@ -269,51 +221,7 @@ try {
             </div>
         </div>
 
-        <!-- Critical Mental Health Cases -->
-        <div class="dashboard-card">
-            <div class="card-header">
-                <h5><i class="fas fa-brain me-2"></i>Critical Mental Health Cases</h5>
-                <a href="#mental-health" class="quick-action-btn" data-page="mental-health">View All</a>
-            </div>
-            <div class="card-body">
-                <?php if (empty($critical_mh)): ?>
-                    <div class="empty-state">
-                        <i class="fas fa-check-circle"></i>
-                        <p>No critical cases at the moment</p>
-                    </div>
-                <?php else: ?>
-                    <div class="table-responsive">
-                        <table class="table table-hover">
-                            <thead>
-                                <tr>
-                                    <th>Student</th>
-                                    <th>Type</th>
-                                    <th>Score</th>
-                                    <th>Severity</th>
-                                    <th>Date</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <?php foreach ($critical_mh as $mh): 
-                                    $severity_class = $mh['severity_level'] === 'Severe' ? 'danger' : 'warning';
-                                ?>
-                                <tr>
-                                    <td>
-                                        <strong><?= htmlspecialchars($mh['student_name']) ?></strong><br>
-                                        <small class="text-muted"><?= htmlspecialchars($mh['student_number']) ?></small>
-                                    </td>
-                                    <td><?= $mh['assessment_type'] ?></td>
-                                    <td><strong><?= $mh['total_score'] ?></strong></td>
-                                    <td><span class="badge bg-<?= $severity_class ?>"><?= $mh['severity_level'] ?></span></td>
-                                    <td><?= date('M j, Y', strtotime($mh['submitted_at'])) ?></td>
-                                </tr>
-                                <?php endforeach; ?>
-                            </tbody>
-                        </table>
-                    </div>
-                <?php endif; ?>
-            </div>
-        </div>
+       
 
     </div>
 
@@ -330,50 +238,40 @@ try {
             </div>
         </div>
 
-        <!-- Mental Health Severity Chart -->
-        <div class="dashboard-card">
-            <div class="card-header">
-                <h5><i class="fas fa-chart-bar me-2"></i>Mental Health Severity</h5>
-            </div>
-            <div class="card-body">
-                <canvas id="mhSeverityChart"></canvas>
-            </div>
-        </div>
+       
 
     </div>
-
-    <!-- Quick Stats Footer -->
-    <div class="dashboard-footer">
-        <div class="footer-stat">
-            <i class="fas fa-brain text-primary"></i>
-            <div>
-                <strong><?= $recent_assessments ?></strong>
-                <span>Assessments (Last 7 days)</span>
-            </div>
-        </div>
-        <div class="footer-stat">
-            <i class="fas fa-calendar-check text-success"></i>
-            <div>
-                <strong><?= $pending_appointments ?></strong>
-                <span>Pending Appointments</span>
-            </div>
-        </div>
-        <div class="footer-stat">
-            <i class="fas fa-exclamation-circle text-danger"></i>
-            <div>
-                <strong><?= $critical_mh_cases ?></strong>
-                <span>Critical Cases</span>
-            </div>
+<!-- Quick Stats Footer -->
+<div class="dashboard-footer">
+    <div class="footer-stat">
+        <i class="fas fa-calendar-check text-success"></i>
+        <div>
+            <strong><?= $pending_appointments ?></strong>
+            <span>Pending Appointments</span>
         </div>
     </div>
+    <div class="footer-stat">
+        <i class="fas fa-comment-dots text-info"></i>
+        <div>
+            <strong><?= $pending_concerns ?></strong>
+            <span>Pending Concerns</span>
+        </div>
+    </div>
+    <div class="footer-stat">
+        <i class="fas fa-folder-open text-primary"></i>
+        <div>
+            <strong><?= $total_active_cases ?></strong>
+            <span>Active Cases</span>
+        </div>
+    </div>
+</div>
 
 </div>
 
 <!-- Pass data to JavaScript -->
 <script>
-    // Chart Data
-    const concernsStatusData = <?= json_encode($concerns_by_status) ?>;
-    const mhSeverityData = <?= json_encode($mh_severity) ?>;
+// Chart Data
+const concernsStatusData = <?= json_encode($concerns_by_status) ?>;
 </script>
 
 <!-- Load Dashboard JS -->

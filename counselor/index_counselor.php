@@ -50,8 +50,6 @@ try {
 }
 
 // Get statistics
-$pending_assessments = 0;
-$flagged_assessments = 0;
 $my_concerns = 0;
 $pending_appointments = 0;
 $today_appointments = 0;
@@ -59,15 +57,7 @@ $active_cases = 0;
 $unread_notifications = 0;
 
 try {
-    // Pending Mental Health Assessments
-    $stmt = $conn->query("SELECT COUNT(*) as total FROM tbl_mental_health_assessments WHERE status = 'pending'");
-    $result = $stmt->fetch();
-    $pending_assessments = $result ? (int)$result['total'] : 0;
-
-    // Flagged Assessments
-    $stmt = $conn->query("SELECT COUNT(*) as total FROM tbl_mental_health_assessments WHERE severity_level IN ('Moderately Severe', 'Severe') AND status = 'pending'");
-    $result = $stmt->fetch();
-    $flagged_assessments = $result ? (int)$result['total'] : 0;
+   
 
     // My Concerns
     $stmt = $conn->prepare("SELECT COUNT(*) as total FROM tbl_student_concerns WHERE assigned_counselor_id = ? AND status IN ('Pending', 'In Progress')");
@@ -242,15 +232,7 @@ try {
                     <span>Student Support</span>
                 </li>
                 
-                <li class="nav-item" data-page="mental-health-reports">
-                    <a href="#mental-health-reports">
-                        <i class="fas fa-brain"></i>
-                        <span>Mental Health Reports</span>
-                        <?php if($flagged_assessments > 0): ?>
-                            <span class="nav-badge badge-danger"><?= $flagged_assessments ?></span>
-                        <?php endif; ?>
-                    </a>
-                </li>
+                
                 
                 <li class="nav-item" data-page="student-concerns">
                     <a href="#student-concerns">

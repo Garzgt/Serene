@@ -130,7 +130,8 @@ CREATE TABLE tbl_student_concerns (
     preferred_response ENUM('Chat', 'Call', 'Face-to-face', 'Email') DEFAULT 'Face-to-face',
     status ENUM('Pending', 'In Progress', 'Resolved', 'Closed', 'Cancelled') DEFAULT 'Pending',
     priority TINYINT DEFAULT 0,
-    counselor_notes TEXT DEFAULT NULL,
+    counselor_notes TEXT DEFAULT NULL,             -- Private notes for counselor only
+    student_notes TEXT DEFAULT NULL,               -- ✅ NEW COLUMN - Notes visible to student
     resolution_notes TEXT DEFAULT NULL,
     resolved_at DATETIME DEFAULT NULL,
     submitted_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
@@ -141,6 +142,8 @@ CREATE TABLE tbl_student_concerns (
     INDEX idx_status (status)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+ALTER TABLE tbl_student_concerns 
+ADD COLUMN student_notes TEXT DEFAULT NULL AFTER counselor_notes;
 -- ============================================
 -- Table: tbl_appointments
 -- ============================================

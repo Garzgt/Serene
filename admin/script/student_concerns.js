@@ -318,19 +318,36 @@ $(document).ready(function() {
                 </div>
             </div>
 
-            ${concern.counselor_name ? `
-            <div class="concern-detail-section-sc">
-                <h6><i class="fas fa-user-md me-2"></i>Assigned Counselor</h6>
-                <div class="detail-row-sc">
-                    <span class="detail-label-sc">Counselor:</span>
-                    <span class="detail-value-sc">${concern.counselor_name}</span>
-                </div>
-                ${concern.counselor_notes ? `
-                <div class="detail-row-sc">
-                    <span class="detail-label-sc">Notes:</span>
-                    <span class="detail-value-sc">${concern.counselor_notes}</span>
-                </div>` : ''}
-            </div>` : ''}
+          ${concern.counselor_name ? `
+<div class="concern-detail-section-sc">
+    <h6><i class="fas fa-user-md me-2"></i>Assigned Counselor</h6>
+    <div class="detail-row-sc">
+        <span class="detail-label-sc">Counselor:</span>
+        <span class="detail-value-sc">${concern.counselor_name}</span>
+    </div>
+    ${concern.counselor_notes ? `
+    <div class="detail-row-sc">
+        <span class="detail-label-sc">
+            <i class="fas fa-lock text-warning"></i> Counselor Notes (Private):
+        </span>
+        <span class="detail-value-sc">
+            <div class="alert alert-warning mb-0">
+                <small>${concern.counselor_notes}</small>
+            </div>
+        </span>
+    </div>` : ''}
+    ${concern.student_notes ? `
+    <div class="detail-row-sc">
+        <span class="detail-label-sc">
+            <i class="fas fa-user text-info"></i> Student Notes (Visible):
+        </span>
+        <span class="detail-value-sc">
+            <div class="alert alert-info mb-0">
+                <small>${concern.student_notes}</small>
+            </div>
+        </span>
+    </div>` : ''}
+</div>` : ''}   
 
             ${concern.resolution_notes ? `
             <div class="concern-detail-section-sc">

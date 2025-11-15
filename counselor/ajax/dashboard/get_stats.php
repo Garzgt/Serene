@@ -16,14 +16,7 @@ require_once '../../../config/db.php';
 $counselor_id = $_SESSION['counselor_id'] ?? 0;
 
 try {
-    // Critical Mental Health Cases (Severe/Moderately Severe)
-    $stmt = $conn->query("
-        SELECT COUNT(*) as total 
-        FROM tbl_mental_health_assessments 
-        WHERE severity_level IN ('Severe', 'Moderately Severe') 
-        AND status = 'pending'
-    ");
-    $critical_cases = $stmt->fetch()['total'] ?? 0;
+   
 
     // New Student Concerns (assigned to me)
     $stmt = $conn->prepare("
@@ -67,16 +60,14 @@ try {
     $active_cases = $stmt->fetch()['total'] ?? 0;
 
     echo json_encode([
-        'success' => true,
-        'data' => [
-            'critical_cases' => (int)$critical_cases,
-            'new_concerns' => (int)$new_concerns,
-            'pending_appointments' => (int)$pending_appointments,
-            'today_appointments' => (int)$today_appointments,
-            'active_cases' => (int)$active_cases
-        ]
-    ]);
-
+    'success' => true,
+    'data' => [
+        'new_concerns' => (int)$new_concerns,
+        'pending_appointments' => (int)$pending_appointments,
+        'today_appointments' => (int)$today_appointments,
+        'active_cases' => (int)$active_cases
+    ]
+]);
 } catch (PDOException $e) {
     echo json_encode([
         'success' => false,

@@ -25,8 +25,10 @@ try {
 
     // Get concern details
     $sql = "SELECT 
-                sc.*,
-                CONCAT(u.first_name, ' ', u.last_name) as student_name,
+            sc.*,
+            sc.student_notes,
+            sc.counselor_notes,
+            CONCAT(u.first_name, ' ', u.last_name) as student_name,
                 s.student_number,
                 s.course,
                 s.year_level,

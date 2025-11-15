@@ -95,17 +95,16 @@ $(document).ready(function() {
         $('script[data-page-script]').remove();
 
         // Map page names to file names
-        const fileMap = {
-            'dashboard': 'dashboard',
-            'mental-health-reports': 'mental_health_reports',
-            'student-concerns': 'student_concerns',
-            'appointments': 'appointments',
-            'incident-reports': 'incident_reports',
-            'active-cases': 'active_cases',
-            'notifications': 'notifications',
-            'settings': 'settings',
-            'profile': 'profile'
-        };
+const fileMap = {
+    'dashboard': 'dashboard',
+    'student-concerns': 'student_concerns',
+    'appointments': 'appointments',
+    'incident-reports': 'incident_reports',
+    'active-cases': 'active_cases',
+    'notifications': 'notifications',
+    'settings': 'settings',
+    'profile': 'profile'
+};
 
         const fileName = fileMap[pageName];
 
@@ -143,17 +142,16 @@ $(document).ready(function() {
         showLoading();
 
         // Map page names to file paths
-        const pageMap = {
-            'dashboard': 'pages/dashboard.php',
-            'mental-health-reports': 'pages/mental_health_reports.php',
-            'student-concerns': 'pages/student_concerns.php',
-            'appointments': 'pages/appointments.php',
-            'incident-reports': 'pages/incident_reports.php',
-            'active-cases': 'pages/active_cases.php',
-            'notifications': 'pages/notifications.php',
-            'settings': 'pages/settings.php',
-            'profile': 'pages/profile.php'
-        };
+const pageMap = {
+    'dashboard': 'pages/dashboard.php',
+    'student-concerns': 'pages/student_concerns.php',
+    'appointments': 'pages/appointments.php',
+    'incident-reports': 'pages/incident_reports.php',
+    'active-cases': 'pages/active_cases.php',
+    'notifications': 'pages/notifications.php',
+    'settings': 'pages/settings.php',
+    'profile': 'pages/profile.php'
+};
 
         const pageFile = pageMap[pageName];
 
@@ -214,16 +212,15 @@ $(document).ready(function() {
     // ============================================
     function updatePageTitle(pageName) {
         const titles = {
-            'dashboard': 'Dashboard',
-            'mental-health-reports': 'Mental Health Reports',
-            'student-concerns': 'Student Concerns',
-            'appointments': 'Appointments',
-            'incident-reports': 'Incident Reports',
-            'active-cases': 'Active Cases',
-            'notifications': 'Notifications',
-            'settings': 'Settings',
-            'profile': 'My Profile'
-        };
+    'dashboard': 'Dashboard',
+    'student-concerns': 'Student Concerns',
+    'appointments': 'Appointments',
+    'incident-reports': 'Incident Reports',
+    'active-cases': 'Active Cases',
+    'notifications': 'Notifications',
+    'settings': 'Settings',
+    'profile': 'My Profile'
+};
 
         const title = titles[pageName] || 'Dashboard';
         
@@ -380,39 +377,7 @@ $(document).ready(function() {
                 html += `</div></div>`;
             }
             
-            // MENTAL HEALTH REPORTS
-            if (results.mental_health.length > 0) {
-                html += `
-                    <div class="result-section">
-                        <h5 class="section-title"><i class="fas fa-brain me-2"></i>Mental Health Reports (${results.mental_health.length})</h5>
-                        <div class="result-list">
-                `;
-                
-                results.mental_health.forEach(mh => {
-                    const severityClass = mh.severity_level === 'Severe' || mh.severity_level === 'Moderately Severe' ? 'danger' : 
-                                         mh.severity_level === 'Moderate' ? 'warning' : 'info';
-                    const statusClass = mh.status === 'pending' ? 'warning' : 'success';
-                    
-                    html += `
-                        <div class="result-item">
-                            <div class="result-icon bg-${severityClass}">
-                                <i class="fas fa-brain"></i>
-                            </div>
-                            <div class="result-content">
-                                <h6>${mh.student_name} - ${mh.assessment_type}</h6>
-                                <p>Score: ${mh.total_score} | Severity: ${mh.severity_level}</p>
-                                <div class="result-meta">
-                                    <span class="badge bg-${severityClass}">${mh.severity_level}</span>
-                                    <span class="badge bg-${statusClass}">${mh.status}</span>
-                                    <span class="text-muted"><i class="far fa-calendar me-1"></i>${mh.date}</span>
-                                </div>
-                            </div>
-                        </div>
-                    `;
-                });
-                
-                html += `</div></div>`;
-            }
+            
             
             // STUDENT CONCERNS
             if (results.concerns.length > 0) {

@@ -27,25 +27,27 @@ try {
     }
 
     $concern_id = $_POST['concern_id'];
-    $counselor_id = $_POST['counselor_id'];
-    $notes = $_POST['notes'] ?? null;
-    $notify_counselor = isset($_POST['notify_counselor']) && $_POST['notify_counselor'] === 'on';
+$counselor_id = $_POST['counselor_id'];
+$counselor_notes = $_POST['counselor_notes'] ?? null;
+$student_notes = $_POST['student_notes'] ?? null;
+$notify_counselor = isset($_POST['notify_counselor']) && $_POST['notify_counselor'] === 'on';
 
     $conn->beginTransaction();
 
-    // Update concern with counselor assignment
-    $sql = "UPDATE tbl_student_concerns 
-            SET assigned_counselor_id = ?,
-                counselor_notes = ?,
-                status = CASE 
-                    WHEN status = 'Pending' THEN 'In Progress' 
-                    ELSE status 
-                END,
-                updated_at = CURRENT_TIMESTAMP
-            WHERE concern_id = ?";
+// Update concern with counselor assignment
+$sql = "UPDATE tbl_student_concerns 
+        SET assigned_counselor_id = ?,
+            counselor_notes = ?,
+            student_notes = ?,
+            status = CASE 
+                WHEN status = 'Pending' THEN 'In Progress' 
+                ELSE status 
+            END,
+            updated_at = CURRENT_TIMESTAMP
+        WHERE concern_id = ?";
 
-    $stmt = $conn->prepare($sql);
-    $stmt->execute([$counselor_id, $notes, $concern_id]);
+$stmt = $conn->prepare($sql);
+$stmt->execute([$counselor_id, $counselor_notes, $student_notes, $concern_id]);
 
     if ($stmt->rowCount() === 0) {
         $conn->rollBack();
@@ -160,9 +162,9 @@ try {
         $counselor_message .= "Please prioritize this concern. ";
     }
     
-    if ($notes) {
-        $counselor_message .= "Admin notes: " . substr($notes, 0, 100) . (strlen($notes) > 100 ? '...' : '');
-    }
+  if ($counselor_notes) {
+    $counselor_message .= "Private notes: " . substr($counselor_notes, 0, 100) . (strlen($counselor_notes) > 100 ? '...' : '');
+}
 
     $stmtCounselorNotif->execute([
         $info['counselor_user_id'],
@@ -225,7 +227,13 @@ try {
             $student_message .= "The counselor will reach out to you soon. ";
     }
     
-    $student_message .= "Your concern status has been updated to 'In Progress'.";
+   $student_message .= "Your concern status has been updated to 'In Progress'. ";
+
+if ($student_notes) {
+    $student_message .= "Message from admin: \"" . $student_notes . "\" ";
+}
+
+$student_message .= "You can now book an appointment with your counselor to discuss your concern further.";
 
     $stmtStudentNotif->execute([
         $info['student_user_id'],

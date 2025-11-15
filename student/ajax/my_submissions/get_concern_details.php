@@ -27,18 +27,20 @@ try {
     $student_id = $student['student_id'];
     
     // Get concern details (ensure it belongs to this student)
-    $stmt = $conn->prepare("
-        SELECT 
-            sc.*,
-            DATE_FORMAT(sc.submitted_at, '%b %d, %Y %h:%i %p') as submitted_at,
-            DATE_FORMAT(sc.resolved_at, '%b %d, %Y %h:%i %p') as resolved_at,
-            CONCAT(u.first_name, ' ', u.last_name) as counselor_name,
-            c.specialization
-        FROM tbl_student_concerns sc
-        LEFT JOIN tbl_counselors c ON sc.assigned_counselor_id = c.counselor_id
-        LEFT JOIN tbl_users u ON c.user_id = u.user_id
-        WHERE sc.concern_id = ? AND sc.student_id = ?
-    ");
+$stmt = $conn->prepare("
+    SELECT 
+        sc.*,
+        sc.student_notes,
+        DATE_FORMAT(sc.submitted_at, '%b %d, %Y %h:%i %p') as submitted_at,
+        DATE_FORMAT(sc.resolved_at, '%b %d, %Y %h:%i %p') as resolved_at,
+        CONCAT(u.first_name, ' ', u.last_name) as counselor_name,
+        c.specialization,
+        c.office_location
+    FROM tbl_student_concerns sc
+    LEFT JOIN tbl_counselors c ON sc.assigned_counselor_id = c.counselor_id
+    LEFT JOIN tbl_users u ON c.user_id = u.user_id
+    WHERE sc.concern_id = ? AND sc.student_id = ?
+");
     $stmt->execute([$concern_id, $student_id]);
     $concern = $stmt->fetch();
     

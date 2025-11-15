@@ -30,17 +30,12 @@ try {
     $stmt = $conn->query("SELECT COUNT(*) as total FROM tbl_student_concerns WHERE status = 'Pending'");
     $pending_concerns = $stmt->fetch()['total'];
 
-    // Mental Health Assessments (Pending Review)
-    $stmt = $conn->query("SELECT COUNT(*) as total FROM tbl_mental_health_assessments WHERE status = 'pending'");
-    $pending_assessments = $stmt->fetch()['total'];
-
     // Unread Notifications
     $stmt = $conn->prepare("SELECT COUNT(*) as total FROM tbl_notifications WHERE user_id = ? AND is_read = 0");
     $stmt->execute([$user_id]);
     $unread_notifications = $stmt->fetch()['total'];
 } catch (PDOException $e) {
     $pending_concerns = 0;
-    $pending_assessments = 0;
     $unread_notifications = 0;
 }
 ?>
@@ -103,15 +98,6 @@ try {
                         <a href="#incidents">
                             <i class="fas fa-file-alt"></i>
                             <span>Incident Management</span>
-                        </a>
-                    </li>
-                    <li class="menu-item" data-page="mental-health">
-                        <a href="#mental-health">
-                            <i class="fas fa-brain"></i>
-                            <span>Mental Health Concerns</span>
-                            <?php if ($pending_assessments > 0): ?>
-                                <span class="badge-notification"><?= $pending_assessments ?></span>
-                            <?php endif; ?>
                         </a>
                     </li>
                     <li class="menu-item" data-page="student-concerns">
