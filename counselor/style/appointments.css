@@ -528,3 +528,74 @@
         font-size: 13px;
     }
 }
+
+/* ============================================
+   APPOINTMENT BADGES - FIXED VISIBILITY
+   ============================================ */
+
+.counselor-appointments-container .badge,
+#viewAppointmentModal .badge {
+    font-size: 11px;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-weight: 600;
+    display: inline-block;
+}
+
+.counselor-appointments-container .badge-pending,
+#viewAppointmentModal .badge-pending {
+    background: #ffc107 !important;
+    color: #000000 !important;
+    border: 1px solid #e0a800;
+}
+
+.counselor-appointments-container .badge-approved,
+#viewAppointmentModal .badge-approved {
+    background: #28a745 !important;
+    color: #ffffff !important;
+    border: 1px solid #20c997;
+}
+
+.counselor-appointments-container .badge-rejected,
+#viewAppointmentModal .badge-rejected {
+    background: #dc3545 !important;
+    color: #ffffff !important;
+    border: 1px solid #c82333;
+}
+
+.counselor-appointments-container .badge-completed,
+#viewAppointmentModal .badge-completed {
+    background: #17a2b8 !important;
+    color: #ffffff !important;
+    border: 1px solid #138496;
+}
+
+.counselor-appointments-container .badge-cancelled,
+#viewAppointmentModal .badge-cancelled {
+    background: #6c757d !important;
+    color: #ffffff !important;
+    border: 1px solid #5a6268;
+}
+
+.counselor-appointments-container .badge-no-show,
+#viewAppointmentModal .badge-no-show {
+    background: #ff6b6b !important;
+    color: #ffffff !important;
+    border: 1px solid #dc3545;
+}
+
+.counselor-appointments-container .badge-secondary,
+#viewAppointmentModal .badge-secondary {
+    background: #6c757d !important;
+    color: #ffffff !important;
+    border: 1px solid #5a6268;
+}
+
+/* Ensure all badge text is visible in modals */
+#viewAppointmentModal .modal-body .badge {
+    color: inherit !important;
+}
+
+#viewAppointmentModal .badge span {
+    color: inherit !important;
+}

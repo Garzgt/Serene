@@ -347,113 +347,172 @@ $(document).ready(function() {
         });
     }
 
-    // ============================================
-    // RENDER APPOINTMENT DETAILS
-    // ============================================
-    function renderAppointmentDetails(data) {
-        const statusBadge = getStatusBadge(data.status);
+  // ============================================
+// RENDER APPOINTMENT DETAILS - FIXED VISIBILITY
+// ============================================
+function renderAppointmentDetails(data) {
+    const statusBadge = getStatusBadge(data.status);
 
-        let html = `
-            <div class="appointment-details-container">
-                <!-- Student Information -->
-                <div class="appointment-detail-section">
-                    <h6><i class="fas fa-user me-2"></i>Student Information</h6>
-                    <div class="row">
-                        <div class="col-md-6">
-                            <div class="detail-row">
-                                <strong>Name:</strong>
-                                <span>${data.first_name} ${data.last_name}</span>
-                            </div>
-                            <div class="detail-row">
-                                <strong>Student Number:</strong>
-                                <span>${data.student_number}</span>
-                            </div>
+    let html = `
+        <div class="appointment-details-container">
+            <!-- Student Information -->
+            <div class="appointment-detail-section">
+                <h6 style="color: #800000 !important;"><i class="fas fa-user me-2"></i>Student Information</h6>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="detail-row">
+                            <strong style="color: #2c3e50 !important;">Name:</strong>
+                            <span style="color: #000000 !important; font-weight: 500;">${data.first_name} ${data.last_name}</span>
                         </div>
-                        <div class="col-md-6">
-                            <div class="detail-row">
-                                <strong>Course:</strong>
-                                <span>${data.course} ${data.year_level}-${data.section}</span>
-                            </div>
-                            <div class="detail-row">
-                                <strong>Contact:</strong>
-                                <span>${data.contact_number || 'N/A'}</span>
-                            </div>
+                        <div class="detail-row">
+                            <strong style="color: #2c3e50 !important;">Student Number:</strong>
+                            <span style="color: #000000 !important; font-weight: 500;">${data.student_number}</span>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="detail-row">
+                            <strong style="color: #2c3e50 !important;">Course:</strong>
+                            <span style="color: #000000 !important; font-weight: 500;">${data.course} ${data.year_level}-${data.section}</span>
+                        </div>
+                        <div class="detail-row">
+                            <strong style="color: #2c3e50 !important;">Contact:</strong>
+                            <span style="color: #000000 !important; font-weight: 500;">${data.contact_number || 'N/A'}</span>
                         </div>
                     </div>
                 </div>
-
-                <!-- Appointment Information -->
-                <div class="appointment-detail-section">
-                    <h6><i class="fas fa-calendar-check me-2"></i>Appointment Details</h6>
-                    <div class="row">
-                        <div class="col-md-6">
-                            <div class="detail-row">
-                                <strong>Date:</strong>
-                                <span>${formatDate(data.appointment_date)}</span>
-                            </div>
-                            <div class="detail-row">
-                                <strong>Time:</strong>
-                                <span>${formatTime(data.appointment_time)}</span>
-                            </div>
-                            <div class="detail-row">
-                                <strong>Type:</strong>
-                                <span>${data.appointment_type}</span>
-                            </div>
-                        </div>
-                        <div class="col-md-6">
-                            <div class="detail-row">
-                                <strong>Mode:</strong>
-                                <span>${data.meeting_mode}</span>
-                            </div>
-                            <div class="detail-row">
-                                <strong>Status:</strong>
-                                <span>${statusBadge}</span>
-                            </div>
-                            <div class="detail-row">
-                                <strong>Created:</strong>
-                                <span>${formatDateTime(data.created_at)}</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="mt-3">
-                        <strong>Reason for Appointment:</strong>
-                        <div class="alert alert-light mt-2">
-                            ${data.reason}
-                        </div>
-                    </div>
-                </div>
-
-                ${data.counselor_remarks ? `
-                    <!-- Counselor Remarks -->
-                    <div class="appointment-detail-section">
-                        <h6><i class="fas fa-sticky-note me-2"></i>Counselor Remarks</h6>
-                        <div class="alert alert-warning">
-                            ${data.counselor_remarks}
-                        </div>
-                    </div>
-                ` : ''}
-
-                ${data.status === 'Pending' ? `
-                    <div class="d-flex gap-2">
-                        <button class="btn btn-success flex-fill" onclick="updateAppointmentFromModal(${data.appointment_id}, 'Approved')">
-                            <i class="fas fa-check me-1"></i>Approve
-                        </button>
-                        <button class="btn btn-danger flex-fill" onclick="updateAppointmentFromModal(${data.appointment_id}, 'Rejected')">
-                            <i class="fas fa-times me-1"></i>Reject
-                        </button>
-                    </div>
-                ` : ''}
-
-                ${data.status === 'Approved' ? `
-                    <button class="btn btn-info w-100" onclick="updateAppointmentFromModal(${data.appointment_id}, 'Completed')">
-                        <i class="fas fa-check-circle me-1"></i>Mark as Completed
-                    </button>
-                ` : ''}
             </div>
-        `;
 
-        $('#appointmentDetailsContent').html(html);
-    }
+            <!-- Appointment Information -->
+            <div class="appointment-detail-section">
+                <h6 style="color: #800000 !important;"><i class="fas fa-calendar-check me-2"></i>Appointment Details</h6>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="detail-row">
+                            <strong style="color: #2c3e50 !important;">Date:</strong>
+                            <span style="color: #000000 !important; font-weight: 500;">${formatDate(data.appointment_date)}</span>
+                        </div>
+                        <div class="detail-row">
+                            <strong style="color: #2c3e50 !important;">Time:</strong>
+                            <span style="color: #000000 !important; font-weight: 500;">${formatTime(data.appointment_time)}</span>
+                        </div>
+                        <div class="detail-row">
+                            <strong style="color: #2c3e50 !important;">Type:</strong>
+                            <span style="color: #000000 !important; font-weight: 500;">${data.appointment_type}</span>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="detail-row">
+                            <strong style="color: #2c3e50 !important;">Mode:</strong>
+                            <span style="color: #000000 !important; font-weight: 500;">${data.meeting_mode}</span>
+                        </div>
+                        <div class="detail-row">
+                            <strong style="color: #2c3e50 !important;">Status:</strong>
+                            <span>${statusBadge}</span>
+                        </div>
+                        <div class="detail-row">
+                            <strong style="color: #2c3e50 !important;">Created:</strong>
+                            <span style="color: #000000 !important; font-weight: 500;">${formatDateTime(data.created_at)}</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="background: #f8f9fa; padding: 15px; border-radius: 8px; margin-top: 15px; border: 1px solid #dee2e6;">
+                    <strong style="color: #2c3e50 !important; display: block; margin-bottom: 10px; font-size: 14px;">Reason for Appointment:</strong>
+                    <div style="
+                        color: #000000 !important; 
+                        background-color: #ffffff !important;
+                        padding: 12px; 
+                        border-radius: 6px;
+                        border: 1px solid #dee2e6;
+                        line-height: 1.7;
+                        font-size: 14px;
+                        font-weight: 400;
+                        min-height: 60px;
+                        white-space: pre-wrap;
+                        word-wrap: break-word;
+                    ">${data.reason}</div>
+                </div>
+            </div>
+
+            ${data.meeting_link ? `
+                <!-- Meeting Link -->
+                <div class="appointment-detail-section">
+                    <h6 style="color: #800000 !important;"><i class="fas fa-link me-2"></i>Meeting Link</h6>
+                    <div style="background: #e7f4ff; padding: 15px; border-radius: 8px; border: 1px solid #17a2b8;">
+                        <a href="${data.meeting_link}" target="_blank" style="color: #0c5460 !important; font-weight: 500; word-break: break-all;">
+                            <i class="fas fa-external-link-alt me-1"></i>${data.meeting_link}
+                        </a>
+                    </div>
+                </div>
+            ` : ''}
+
+            ${data.counselor_remarks ? `
+                <!-- Counselor Remarks -->
+                <div class="appointment-detail-section">
+                    <h6 style="color: #800000 !important;"><i class="fas fa-sticky-note me-2"></i>Counselor Remarks</h6>
+                    <div style="background: #f8f9fa; padding: 15px; border-radius: 8px; margin-top: 15px; border: 1px solid #dee2e6;">
+                        <strong style="color: #2c3e50 !important; display: block; margin-bottom: 10px; font-size: 14px;">Remarks:</strong>
+                        <div style="
+                            color: #000000 !important; 
+                            background-color: #fff9e6 !important;
+                            padding: 12px; 
+                            border-radius: 6px;
+                            border: 1px solid #ffc107;
+                            line-height: 1.7;
+                            font-size: 14px;
+                            font-weight: 400;
+                            min-height: 60px;
+                            white-space: pre-wrap;
+                            word-wrap: break-word;
+                        ">${data.counselor_remarks}</div>
+                    </div>
+                </div>
+            ` : ''}
+
+            ${data.session_notes ? `
+                <!-- Session Notes -->
+                <div class="appointment-detail-section">
+                    <h6 style="color: #800000 !important;"><i class="fas fa-notes-medical me-2"></i>Session Notes</h6>
+                    <div style="background: #f8f9fa; padding: 15px; border-radius: 8px; margin-top: 15px; border: 1px solid #dee2e6;">
+                        <strong style="color: #2c3e50 !important; display: block; margin-bottom: 10px; font-size: 14px;">Notes:</strong>
+                        <div style="
+                            color: #000000 !important; 
+                            background-color: #e8f5e9 !important;
+                            padding: 12px; 
+                            border-radius: 6px;
+                            border: 1px solid #28a745;
+                            line-height: 1.7;
+                            font-size: 14px;
+                            font-weight: 400;
+                            min-height: 60px;
+                            white-space: pre-wrap;
+                            word-wrap: break-word;
+                        ">${data.session_notes}</div>
+                    </div>
+                </div>
+            ` : ''}
+
+            ${data.status === 'Pending' ? `
+                <div class="d-flex gap-2 mt-4">
+                    <button class="btn btn-success flex-fill" onclick="updateAppointmentFromModal(${data.appointment_id}, 'Approved')">
+                        <i class="fas fa-check me-1"></i>Approve Appointment
+                    </button>
+                    <button class="btn btn-danger flex-fill" onclick="updateAppointmentFromModal(${data.appointment_id}, 'Rejected')">
+                        <i class="fas fa-times me-1"></i>Reject Appointment
+                    </button>
+                </div>
+            ` : ''}
+
+            ${data.status === 'Approved' ? `
+                <button class="btn btn-info w-100 mt-4" onclick="updateAppointmentFromModal(${data.appointment_id}, 'Completed')">
+                    <i class="fas fa-check-circle me-1"></i>Mark as Completed
+                </button>
+            ` : ''}
+        </div>
+    `;
+
+    $('#appointmentDetailsContent').html(html);
+}
 
     // ============================================
     // UPDATE APPOINTMENT STATUS

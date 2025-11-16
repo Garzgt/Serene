@@ -501,3 +501,137 @@
         max-height: 500px;
     }
 }
+
+/* ============================================
+   MODAL CONTENT - IMPROVED VISIBILITY
+   ============================================ */
+
+/* Concern Details Container */
+.counselor-concerns-container .concern-details-container {
+    color: #2c3e50;
+}
+
+/* Detail Row - Enhanced Visibility */
+.counselor-concerns-container .detail-row strong {
+    color: #2c3e50 !important;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.counselor-concerns-container .detail-row span {
+    color: #495057 !important; /* Changed from #6c757d to darker */
+    font-size: 14px;
+    font-weight: 500;
+}
+
+/* Description Box - Better Contrast */
+.counselor-concerns-container .concern-description-box {
+    background: #f8f9fa;
+    padding: 15px;
+    border-radius: 8px;
+    margin-top: 10px;
+    border: 1px solid #dee2e6;
+}
+
+.counselor-concerns-container .concern-description-box strong {
+    color: #2c3e50;
+    font-weight: 600;
+    font-size: 14px;
+    display: block;
+    margin-bottom: 8px;
+}
+
+.counselor-concerns-container .concern-description-box p {
+    color: #212529 !important; /* Dark text for readability */
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 0;
+    font-weight: 400;
+}
+
+/* Counselor Notes Box - Enhanced */
+.counselor-concerns-container .counselor-notes-box {
+    background: #fff3cd;
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid #ffc107;
+    margin-top: 10px;
+    color: #856404 !important; /* Dark yellow text */
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* Section Headers */
+.counselor-concerns-container .concern-detail-section h6 {
+    font-size: 15px;
+    font-weight: 700;
+    color: #800000 !important;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #e0e0e0;
+}
+
+.counselor-concerns-container .concern-detail-section h6 i {
+    color: #800000;
+}
+
+/* Add Note Form */
+.counselor-concerns-container .add-note-form label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #2c3e50 !important;
+    margin-bottom: 8px;
+    display: block;
+}
+
+.counselor-concerns-container .add-note-form textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+    resize: vertical;
+    min-height: 100px;
+    font-size: 14px;
+    color: #212529 !important;
+    background: white;
+}
+
+.counselor-concerns-container .add-note-form textarea:focus {
+    border-color: #800000;
+    box-shadow: 0 0 0 3px rgba(128, 0, 0, 0.1);
+    outline: none;
+}
+
+.counselor-concerns-container .add-note-form .form-select {
+    font-size: 14px;
+    color: #212529;
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+}
+
+.counselor-concerns-container .add-note-form .form-select:focus {
+    border-color: #800000;
+    box-shadow: 0 0 0 3px rgba(128, 0, 0, 0.1);
+}
+
+/* Modal Body Padding */
+#viewConcernModal .modal-body {
+    padding: 25px;
+    background: white;
+}
+
+/* Ensure all text is visible */
+#viewConcernModal .modal-body * {
+    color: inherit;
+}
+
+#viewConcernModal .modal-body p,
+#viewConcernModal .modal-body span,
+#viewConcernModal .modal-body div {
+    color: #212529;
+}
+
+/* Row spacing */
+.counselor-concerns-container .concern-detail-section .row {
+    margin-bottom: 10px;
+}

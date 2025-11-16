@@ -280,171 +280,211 @@ $(document).ready(function() {
         });
     }
 
-    // ============================================
-    // VIEW CASE DETAILS
-    // ============================================
-    function viewCaseDetails(caseId) {
-        $('#viewCaseModal').modal('show');
-        $('#caseDetailsContent').html(`
-            <div class="text-center py-4">
-                <div class="spinner-border text-maroon" role="status"></div>
-                <p class="text-muted mt-2">Loading case details...</p>
-            </div>
-        `);
+   // ============================================
+// VIEW CASE DETAILS - WITH DEBUGGING
+// ============================================
+function viewCaseDetails(caseId) {
+    $('#viewCaseModal').modal('show');
+    $('#caseDetailsContent').html(`
+        <div class="text-center py-4">
+            <div class="spinner-border text-maroon" role="status"></div>
+            <p class="text-muted mt-2">Loading case details...</p>
+        </div>
+    `);
 
-        $.ajax({
-            url: 'ajax/active_cases/get_case_details.php',
-            method: 'POST',
-            data: { case_id: caseId },
-            dataType: 'json',
-            success: function(response) {
-                if (response.success) {
-                    renderCaseDetails(response.data);
-                } else {
-                    $('#caseDetailsContent').html(`
-                        <div class="alert alert-danger">
-                            <i class="fas fa-exclamation-triangle me-2"></i>
-                            ${response.message}
-                        </div>
-                    `);
-                }
-            },
-            error: function() {
+    $.ajax({
+        url: 'ajax/active_cases/get_case_details.php',
+        method: 'POST',
+        data: { case_id: caseId },
+        dataType: 'json',
+        success: function(response) {
+            if (response.success) {
+                // 👇 ADD THESE DEBUG LINES
+                console.log('Full Case Data:', response.data);
+                console.log('Case Description:', response.data.case_description);
+                console.log('Description Length:', response.data.case_description ? response.data.case_description.length : 0);
+                
+                renderCaseDetails(response.data);
+            } else {
                 $('#caseDetailsContent').html(`
                     <div class="alert alert-danger">
                         <i class="fas fa-exclamation-triangle me-2"></i>
-                        Failed to load case details
+                        ${response.message}
                     </div>
                 `);
             }
-        });
-    }
+        },
+        error: function() {
+            $('#caseDetailsContent').html(`
+                <div class="alert alert-danger">
+                    <i class="fas fa-exclamation-triangle me-2"></i>
+                    Failed to load case details
+                </div>
+            `);
+        }
+    });
+}
+   // ============================================
+// RENDER CASE DETAILS - FIXED VISIBILITY
+// ============================================
+function renderCaseDetails(data) {
+    const severityBadge = getSeverityBadge(data.severity);
+    const statusBadge = getStatusBadge(data.status);
+    
+    // Ensure description is visible
+    const descriptionText = data.case_description ? data.case_description.trim() : 'No description provided';
 
-    // ============================================
-    // RENDER CASE DETAILS
-    // ============================================
-    function renderCaseDetails(data) {
-        const severityBadge = getSeverityBadge(data.severity);
-        const statusBadge = getStatusBadge(data.status);
-
-        let html = `
-            <div class="case-details-container">
-                <div class="row">
-                    <!-- Left Column -->
-                    <div class="col-md-6">
-                        <!-- Student Information -->
-                        <div class="case-detail-section">
-                            <h6><i class="fas fa-user me-2"></i>Student Information</h6>
-                            <div class="detail-row">
-                                <strong>Name:</strong>
-                                <span>${data.first_name} ${data.last_name}</span>
-                            </div>
-                            <div class="detail-row">
-                                <strong>Student Number:</strong>
-                                <span>${data.student_number}</span>
-                            </div>
-                            <div class="detail-row">
-                                <strong>Course:</strong>
-                                <span>${data.course} ${data.year_level}-${data.section}</span>
-                            </div>
+    let html = `
+        <div class="case-details-container">
+            <div class="row">
+                <!-- Left Column -->
+                <div class="col-md-6">
+                    <!-- Student Information -->
+                    <div class="case-detail-section">
+                        <h6 style="color: #800000 !important;"><i class="fas fa-user me-2"></i>Student Information</h6>
+                        <div class="detail-row">
+                            <strong style="color: #2c3e50 !important;">Name:</strong>
+                            <span style="color: #000000 !important; font-weight: 500;">${data.first_name} ${data.last_name}</span>
                         </div>
-
-                        <!-- Case Information -->
-                        <div class="case-detail-section">
-                            <h6><i class="fas fa-folder me-2"></i>Case Information</h6>
-                            <div class="detail-row">
-                                <strong>Case Number:</strong>
-                                <span>${data.case_number}</span>
-                            </div>
-                            <div class="detail-row">
-                                <strong>Case Type:</strong>
-                                <span>${data.case_type}</span>
-                            </div>
-                            <div class="detail-row">
-                                <strong>Severity:</strong>
-                                <span>${severityBadge}</span>
-                            </div>
-                            <div class="detail-row">
-                                <strong>Status:</strong>
-                                <span>${statusBadge}</span>
-                            </div>
-                            <div class="detail-row">
-                                <strong>Sessions Count:</strong>
-                                <span>${data.sessions_count}</span>
-                            </div>
-                            <div class="detail-row">
-                                <strong>Created:</strong>
-                                <span>${formatDate(data.created_at)}</span>
-                            </div>
+                        <div class="detail-row">
+                            <strong style="color: #2c3e50 !important;">Student Number:</strong>
+                            <span style="color: #000000 !important; font-weight: 500;">${data.student_number}</span>
+                        </div>
+                        <div class="detail-row">
+                            <strong style="color: #2c3e50 !important;">Course:</strong>
+                            <span style="color: #000000 !important; font-weight: 500;">${data.course} ${data.year_level}-${data.section}</span>
                         </div>
                     </div>
 
-                    <!-- Right Column -->
-                    <div class="col-md-6">
-                        <!-- Case Details -->
-                        <div class="case-detail-section">
-                            <h6><i class="fas fa-clipboard me-2"></i>Case Details</h6>
-                            <p><strong>Title:</strong> ${data.case_title}</p>
-                            <p><strong>Description:</strong></p>
-                            <div class="alert alert-light">
-                                ${data.case_description || 'No description provided'}
-                            </div>
+                    <!-- Case Information -->
+                    <div class="case-detail-section">
+                        <h6 style="color: #800000 !important;"><i class="fas fa-folder me-2"></i>Case Information</h6>
+                        <div class="detail-row">
+                            <strong style="color: #2c3e50 !important;">Case Number:</strong>
+                            <span style="color: #000000 !important; font-weight: 500;">${data.case_number}</span>
                         </div>
-
-                        <!-- Intervention Plan -->
-                        ${data.intervention_plan ? `
-                            <div class="case-detail-section">
-                                <h6><i class="fas fa-clipboard-list me-2"></i>Intervention Plan</h6>
-                                <div class="alert alert-info">
-                                    ${data.intervention_plan}
-                                </div>
-                            </div>
-                        ` : ''}
-
-                        <!-- Goals -->
-                        ${data.goals ? `
-                            <div class="case-detail-section">
-                                <h6><i class="fas fa-bullseye me-2"></i>Goals</h6>
-                                <div class="alert alert-warning">
-                                    ${data.goals}
-                                </div>
-                            </div>
-                        ` : ''}
+                        <div class="detail-row">
+                            <strong style="color: #2c3e50 !important;">Case Type:</strong>
+                            <span style="color: #000000 !important; font-weight: 500;">${data.case_type}</span>
+                        </div>
+                        <div class="detail-row">
+                            <strong style="color: #2c3e50 !important;">Severity:</strong>
+                            <span>${severityBadge}</span>
+                        </div>
+                        <div class="detail-row">
+                            <strong style="color: #2c3e50 !important;">Status:</strong>
+                            <span>${statusBadge}</span>
+                        </div>
+                        <div class="detail-row">
+                            <strong style="color: #2c3e50 !important;">Sessions Count:</strong>
+                            <span style="color: #000000 !important; font-weight: 500;">${data.sessions_count}</span>
+                        </div>
+                        <div class="detail-row">
+                            <strong style="color: #2c3e50 !important;">Created:</strong>
+                            <span style="color: #000000 !important; font-weight: 500;">${formatDate(data.created_at)}</span>
+                        </div>
                     </div>
                 </div>
 
-                <!-- Session History -->
-                <div class="case-detail-section">
-                    <h6><i class="fas fa-history me-2"></i>Session History</h6>
-                    <div class="d-flex justify-content-between align-items-center mb-3">
-                        <span>Total Sessions: ${data.sessions ? data.sessions.length : 0}</span>
-                        <button class="btn btn-sm btn-maroon" onclick="openSessionModal(${data.case_id})">
-                            <i class="fas fa-plus me-1"></i>Add Session
-                        </button>
+                <!-- Right Column -->
+                <div class="col-md-6">
+                    <!-- Case Details -->
+                    <div class="case-detail-section">
+                        <h6 style="color: #800000 !important;"><i class="fas fa-clipboard me-2"></i>Case Details</h6>
+                        <p style="color: #000000 !important;"><strong style="color: #2c3e50 !important;">Title:</strong> ${data.case_title}</p>
+                        
+                        <div style="background: #f8f9fa; padding: 15px; border-radius: 8px; margin-top: 15px; border: 1px solid #dee2e6;">
+                            <strong style="color: #2c3e50 !important; display: block; margin-bottom: 10px; font-size: 14px;">Description:</strong>
+                            <div style="
+                                color: #000000 !important; 
+                                background-color: #ffffff !important;
+                                padding: 12px; 
+                                border-radius: 6px;
+                                border: 1px solid #dee2e6;
+                                line-height: 1.7;
+                                font-size: 14px;
+                                font-weight: 400;
+                                min-height: 80px;
+                                white-space: pre-wrap;
+                                word-wrap: break-word;
+                            ">${descriptionText}</div>
+                        </div>
                     </div>
-                    <div class="session-history">
-                        ${renderSessionHistory(data.sessions || [])}
-                    </div>
-                </div>
 
-                <!-- Action Buttons -->
-                <div class="text-center mt-4">
-                    ${data.status !== 'Closed' ? `
-                        <button class="btn btn-success me-2" onclick="updateCaseStatus(${data.case_id}, 'Closed')">
-                            <i class="fas fa-check me-1"></i>Close Case
-                        </button>
+                    <!-- Intervention Plan -->
+                    ${data.intervention_plan ? `
+                        <div class="case-detail-section">
+                            <h6 style="color: #800000 !important;"><i class="fas fa-clipboard-list me-2"></i>Intervention Plan</h6>
+                            <div style="background: #f8f9fa; padding: 15px; border-radius: 8px; margin-top: 15px; border: 1px solid #dee2e6;">
+                                <div style="
+                                    color: #000000 !important; 
+                                    background-color: #e7f4ff !important;
+                                    padding: 12px; 
+                                    border-radius: 6px;
+                                    border: 1px solid #17a2b8;
+                                    line-height: 1.7;
+                                    font-size: 14px;
+                                    font-weight: 400;
+                                    white-space: pre-wrap;
+                                ">${data.intervention_plan}</div>
+                            </div>
+                        </div>
                     ` : ''}
-                    ${data.status === 'Active' ? `
-                        <button class="btn btn-warning me-2" onclick="updateCaseStatus(${data.case_id}, 'On-hold')">
-                            <i class="fas fa-pause me-1"></i>Put On Hold
-                        </button>
+
+                    <!-- Goals -->
+                    ${data.goals ? `
+                        <div class="case-detail-section">
+                            <h6 style="color: #800000 !important;"><i class="fas fa-bullseye me-2"></i>Goals</h6>
+                            <div style="background: #f8f9fa; padding: 15px; border-radius: 8px; margin-top: 15px; border: 1px solid #dee2e6;">
+                                <div style="
+                                    color: #000000 !important; 
+                                    background-color: #fff9e6 !important;
+                                    padding: 12px; 
+                                    border-radius: 6px;
+                                    border: 1px solid #ffc107;
+                                    line-height: 1.7;
+                                    font-size: 14px;
+                                    font-weight: 400;
+                                    white-space: pre-wrap;
+                                ">${data.goals}</div>
+                            </div>
+                        </div>
                     ` : ''}
                 </div>
             </div>
-        `;
 
-        $('#caseDetailsContent').html(html);
-    }
+            <!-- Session History -->
+            <div class="case-detail-section">
+                <h6 style="color: #800000 !important;"><i class="fas fa-history me-2"></i>Session History</h6>
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <span style="color: #000000 !important; font-weight: 500;">Total Sessions: ${data.sessions ? data.sessions.length : 0}</span>
+                    <button class="btn btn-sm btn-maroon" onclick="openSessionModal(${data.case_id})">
+                        <i class="fas fa-plus me-1"></i>Add Session
+                    </button>
+                </div>
+                <div class="session-history">
+                    ${renderSessionHistory(data.sessions || [])}
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="text-center mt-4">
+                ${data.status !== 'Closed' ? `
+                    <button class="btn btn-success me-2" onclick="updateCaseStatus(${data.case_id}, 'Closed')">
+                        <i class="fas fa-check me-1"></i>Close Case
+                    </button>
+                ` : ''}
+                ${data.status === 'Active' ? `
+                    <button class="btn btn-warning me-2" onclick="updateCaseStatus(${data.case_id}, 'On-hold')">
+                        <i class="fas fa-pause me-1"></i>Put On Hold
+                    </button>
+                ` : ''}
+            </div>
+        </div>
+    `;
+
+    $('#caseDetailsContent').html(html);
+}
 
     // ============================================
     // RENDER SESSION HISTORY
@@ -588,26 +628,28 @@ $(document).ready(function() {
     // ============================================
     // HELPER FUNCTIONS
     // ============================================
-    function getSeverityBadge(severity) {
-        const badges = {
-            'Critical': '<span class="badge badge-critical">Critical</span>',
-            'High': '<span class="badge badge-high">High</span>',
-            'Medium': '<span class="badge badge-medium">Medium</span>',
-            'Low': '<span class="badge badge-low">Low</span>'
-        };
-        return badges[severity] || severity;
-    }
-
-    function getStatusBadge(status) {
-        const badges = {
-            'Active': '<span class="badge badge-active">Active</span>',
-            'On-hold': '<span class="badge badge-on-hold">On-hold</span>',
-            'Follow-up Required': '<span class="badge badge-follow-up">Follow-up Required</span>',
-            'Closed': '<span class="badge badge-closed">Closed</span>',
-            'Referred': '<span class="badge badge-referred">Referred</span>'
-        };
-        return badges[status] || status;
-    }
+ function getSeverityBadge(severity) {
+    const badges = {
+        'Critical': '<span class="badge badge-critical" style="background: #dc3545 !important; color: #ffffff !important; padding: 6px 12px; border-radius: 6px; font-weight: 600;">Critical</span>',
+        'High': '<span class="badge badge-high" style="background: #ff6b6b !important; color: #ffffff !important; padding: 6px 12px; border-radius: 6px; font-weight: 600;">High</span>',
+        'Medium': '<span class="badge badge-medium" style="background: #ffc107 !important; color: #000000 !important; padding: 6px 12px; border-radius: 6px; font-weight: 600;">Medium</span>',
+        'Low': '<span class="badge badge-low" style="background: #6c757d !important; color: #ffffff !important; padding: 6px 12px; border-radius: 6px; font-weight: 600;">Low</span>'
+    };
+    return badges[severity] || `<span class="badge" style="background: #6c757d !important; color: #ffffff !important; padding: 6px 12px; border-radius: 6px; font-weight: 600;">${severity}</span>`;
+}
+// ============================================
+// GET STATUS BADGE - FIXED VISIBILITY
+// ============================================
+function getStatusBadge(status) {
+    const badges = {
+        'Active': '<span class="badge badge-active" style="background: #28a745 !important; color: #ffffff !important; padding: 6px 12px; border-radius: 6px; font-weight: 600;">Active</span>',
+        'On-hold': '<span class="badge badge-on-hold" style="background: #ffc107 !important; color: #000000 !important; padding: 6px 12px; border-radius: 6px; font-weight: 600;">On-hold</span>',
+        'Follow-up Required': '<span class="badge badge-follow-up" style="background: #17a2b8 !important; color: #ffffff !important; padding: 6px 12px; border-radius: 6px; font-weight: 600;">Follow-up Required</span>',
+        'Closed': '<span class="badge badge-closed" style="background: #343a40 !important; color: #ffffff !important; padding: 6px 12px; border-radius: 6px; font-weight: 600;">Closed</span>',
+        'Referred': '<span class="badge badge-referred" style="background: #6c757d !important; color: #ffffff !important; padding: 6px 12px; border-radius: 6px; font-weight: 600;">Referred</span>'
+    };
+    return badges[status] || `<span class="badge" style="background: #6c757d !important; color: #ffffff !important; padding: 6px 12px; border-radius: 6px; font-weight: 600;">${status}</span>`;
+}
 
     function calculateProgress(sessions) {
         // Simple progress calculation (max at 10 sessions = 100%)

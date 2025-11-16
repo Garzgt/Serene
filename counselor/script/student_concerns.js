@@ -191,120 +191,191 @@ $(document).ready(function() {
         });
     }
 
-    // ============================================
-    // RENDER CONCERN DETAILS
-    // ============================================
-    function renderConcernDetails(data) {
-        const urgencyBadge = getUrgencyBadge(data.urgency);
-        const statusBadge = getStatusBadge(data.status);
+// ============================================
+// RENDER CONCERN DETAILS - FIXED VISIBILITY
+// ============================================
+function renderConcernDetails(data) {
+    const urgencyBadge = getUrgencyBadge(data.urgency);
+    const statusBadge = getStatusBadge(data.status);
+    
+    // Ensure description is visible - handle null/undefined/empty
+    const descriptionText = data.description ? data.description.trim() : 'No description provided';
 
-        let html = `
-            <div class="concern-details-container">
-                <!-- Student Information -->
-                <div class="concern-detail-section">
-                    <h6><i class="fas fa-user me-2"></i>Student Information</h6>
-                    <div class="row">
-                        <div class="col-md-6">
-                            <div class="detail-row">
-                                <strong>Name:</strong>
-                                <span>${data.first_name} ${data.last_name}</span>
-                            </div>
-                            <div class="detail-row">
-                                <strong>Student Number:</strong>
-                                <span>${data.student_number}</span>
-                            </div>
+    let html = `
+        <div class="concern-details-container">
+            <!-- Student Information -->
+            <div class="concern-detail-section">
+                <h6 style="color: #800000 !important;"><i class="fas fa-user me-2"></i>Student Information</h6>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="detail-row">
+                            <strong style="color: #2c3e50 !important;">Name:</strong>
+                            <span style="color: #000000 !important; font-weight: 500;">${data.first_name} ${data.last_name}</span>
                         </div>
-                        <div class="col-md-6">
-                            <div class="detail-row">
-                                <strong>Course:</strong>
-                                <span>${data.course} ${data.year_level}-${data.section}</span>
-                            </div>
-                            <div class="detail-row">
-                                <strong>Email:</strong>
-                                <span>${data.email}</span>
-                            </div>
+                        <div class="detail-row">
+                            <strong style="color: #2c3e50 !important;">Student Number:</strong>
+                            <span style="color: #000000 !important; font-weight: 500;">${data.student_number}</span>
                         </div>
                     </div>
-                </div>
-
-                <!-- Concern Information -->
-                <div class="concern-detail-section">
-                    <h6><i class="fas fa-comment-dots me-2"></i>Concern Details</h6>
-                    <div class="row">
-                        <div class="col-md-6">
-                            <div class="detail-row">
-                                <strong>Type:</strong>
-                                <span>${data.concern_type}</span>
-                            </div>
-                            <div class="detail-row">
-                                <strong>Title:</strong>
-                                <span>${data.concern_title || 'No title'}</span>
-                            </div>
-                            <div class="detail-row">
-                                <strong>Urgency:</strong>
-                                <span>${urgencyBadge}</span>
-                            </div>
+                    <div class="col-md-6">
+                        <div class="detail-row">
+                            <strong style="color: #2c3e50 !important;">Course:</strong>
+                            <span style="color: #000000 !important; font-weight: 500;">${data.course} ${data.year_level}-${data.section}</span>
                         </div>
-                        <div class="col-md-6">
-                            <div class="detail-row">
-                                <strong>Status:</strong>
-                                <span>${statusBadge}</span>
-                            </div>
-                            <div class="detail-row">
-                                <strong>Preferred Response:</strong>
-                                <span>${data.preferred_response}</span>
-                            </div>
-                            <div class="detail-row">
-                                <strong>Submitted:</strong>
-                                <span>${formatDateTime(data.submitted_at)}</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="concern-description-box">
-                        <strong>Description:</strong>
-                        <p class="mt-2 mb-0">${data.description}</p>
-                    </div>
-                </div>
-
-                ${data.counselor_notes ? `
-                    <!-- Counselor Notes -->
-                    <div class="concern-detail-section">
-                        <h6><i class="fas fa-sticky-note me-2"></i>Counselor Notes</h6>
-                        <div class="counselor-notes-box">
-                            ${data.counselor_notes}
-                        </div>
-                    </div>
-                ` : ''}
-
-                <!-- Add Note / Update Status -->
-                <div class="add-note-form">
-                    <label><i class="fas fa-edit me-1"></i>Add Counselor Note</label>
-                    <textarea id="counselorNote" class="form-control" placeholder="Enter your notes here..."></textarea>
-                    
-                    <div class="row mt-3">
-                        <div class="col-md-6">
-                            <label><i class="fas fa-tasks me-1"></i>Update Status</label>
-                            <select class="form-select" id="updateStatus">
-                                <option value="">Keep Current Status</option>
-                                <option value="In Progress" ${data.status === 'Pending' ? '' : 'disabled'}>In Progress</option>
-                                <option value="Resolved" ${data.status === 'Resolved' ? 'disabled' : ''}>Resolved</option>
-                                <option value="Closed" ${data.status === 'Closed' ? 'disabled' : ''}>Closed</option>
-                            </select>
-                        </div>
-                        <div class="col-md-6 d-flex align-items-end">
-                            <button class="btn btn-maroon w-100" onclick="updateConcern(${data.concern_id})">
-                                <i class="fas fa-save me-1"></i>Save Changes
-                            </button>
+                        <div class="detail-row">
+                            <strong style="color: #2c3e50 !important;">Email:</strong>
+                            <span style="color: #000000 !important; font-weight: 500;">${data.email}</span>
                         </div>
                     </div>
                 </div>
             </div>
-        `;
 
-        $('#concernDetailsContent').html(html);
-    }
+            <!-- Concern Information -->
+            <div class="concern-detail-section">
+                <h6 style="color: #800000 !important;"><i class="fas fa-comment-dots me-2"></i>Concern Details</h6>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="detail-row">
+                            <strong style="color: #2c3e50 !important;">Type:</strong>
+                            <span style="color: #000000 !important; font-weight: 500;">${data.concern_type}</span>
+                        </div>
+                        <div class="detail-row">
+                            <strong style="color: #2c3e50 !important;">Title:</strong>
+                            <span style="color: #000000 !important; font-weight: 500;">${data.concern_title || 'No title'}</span>
+                        </div>
+                        <div class="detail-row">
+                            <strong style="color: #2c3e50 !important;">Urgency:</strong>
+                            <span>${urgencyBadge}</span>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="detail-row">
+                            <strong style="color: #2c3e50 !important;">Status:</strong>
+                            <span>${statusBadge}</span>
+                        </div>
+                        <div class="detail-row">
+                            <strong style="color: #2c3e50 !important;">Preferred Response:</strong>
+                            <span style="color: #000000 !important; font-weight: 500;">${data.preferred_response}</span>
+                        </div>
+                        <div class="detail-row">
+                            <strong style="color: #2c3e50 !important;">Submitted:</strong>
+                            <span style="color: #000000 !important; font-weight: 500;">${formatDateTime(data.submitted_at)}</span>
+                        </div>
+                    </div>
+                </div>
 
+                <div class="concern-description-box" style="background: #f8f9fa; padding: 15px; border-radius: 8px; margin-top: 15px; border: 1px solid #dee2e6;">
+                    <strong style="color: #2c3e50 !important; display: block; margin-bottom: 10px; font-size: 14px;">Description:</strong>
+                    <div style="
+                        color: #000000 !important; 
+                        background-color: #ffffff !important;
+                        padding: 12px; 
+                        border-radius: 6px;
+                        border: 1px solid #dee2e6;
+                        line-height: 1.7;
+                        font-size: 14px;
+                        font-weight: 400;
+                        min-height: 80px;
+                        white-space: pre-wrap;
+                        word-wrap: break-word;
+                    ">${descriptionText}</div>
+                </div>
+            </div>
+
+        ${data.counselor_notes ? `
+    <!-- Counselor Notes (Internal) -->
+    <div class="concern-detail-section">
+        <h6 style="color: #800000 !important;"><i class="fas fa-sticky-note me-2"></i>Counselor Notes (Internal)</h6>
+        <div style="background: #f8f9fa; padding: 15px; border-radius: 8px; margin-top: 15px; border: 1px solid #dee2e6;">
+            <strong style="color: #2c3e50 !important; display: block; margin-bottom: 10px; font-size: 14px;">Notes:</strong>
+            <div style="
+                color: #000000 !important; 
+                background-color: #fff9e6 !important;
+                padding: 12px; 
+                border-radius: 6px;
+                border: 1px solid #ffc107;
+                line-height: 1.7;
+                font-size: 14px;
+                font-weight: 400;
+                min-height: 80px;
+                white-space: pre-wrap;
+                word-wrap: break-word;
+            ">${data.counselor_notes}</div>
+        </div>
+    </div>
+` : ''}
+
+          ${data.student_notes ? `
+    <!-- Student Notes (Admin Guidance) -->
+    <div class="concern-detail-section">
+        <h6 style="color: #800000 !important;"><i class="fas fa-info-circle me-2"></i>Admin Guidance to Student</h6>
+        <div style="background: #f8f9fa; padding: 15px; border-radius: 8px; margin-top: 15px; border: 1px solid #dee2e6;">
+            <strong style="color: #2c3e50 !important; display: block; margin-bottom: 10px; font-size: 14px;">Guidance:</strong>
+            <div style="
+                color: #000000 !important; 
+                background-color: #e7f4ff !important;
+                padding: 12px; 
+                border-radius: 6px;
+                border: 1px solid #17a2b8;
+                line-height: 1.7;
+                font-size: 14px;
+                font-weight: 400;
+                min-height: 80px;
+                white-space: pre-wrap;
+                word-wrap: break-word;
+            ">${data.student_notes}</div>
+        </div>
+    </div>
+` : ''}
+
+            <!-- Add Note / Update Status -->
+            <div class="add-note-form" style="margin-top: 25px; padding-top: 20px; border-top: 2px solid #e0e0e0;">
+                <label style="color: #2c3e50 !important; font-weight: 600; font-size: 14px; display: block; margin-bottom: 8px;">
+                    <i class="fas fa-edit me-1"></i>Add Counselor Note (Internal)
+                </label>
+                <textarea 
+                    id="counselorNote" 
+                    class="form-control" 
+                    placeholder="Enter your notes here..." 
+                    style="
+                        color: #000000 !important; 
+                        background-color: #ffffff !important;
+                        min-height: 100px;
+                        font-size: 14px;
+                        border: 1px solid #dee2e6;
+                        border-radius: 8px;
+                        padding: 12px;
+                    "
+                ></textarea>
+                
+                <div class="row mt-3">
+                    <div class="col-md-6">
+                        <label style="color: #2c3e50 !important; font-weight: 600; font-size: 14px; display: block; margin-bottom: 8px;">
+                            <i class="fas fa-tasks me-1"></i>Update Status
+                        </label>
+                        <select 
+                            class="form-select" 
+                            id="updateStatus" 
+                            style="color: #000000 !important; font-size: 14px;"
+                        >
+                            <option value="">Keep Current Status</option>
+                            <option value="In Progress" ${data.status === 'Pending' ? '' : 'disabled'}>In Progress</option>
+                            <option value="Resolved" ${data.status === 'Resolved' ? 'disabled' : ''}>Resolved</option>
+                            <option value="Closed" ${data.status === 'Closed' ? 'disabled' : ''}>Closed</option>
+                        </select>
+                    </div>
+                    <div class="col-md-6 d-flex align-items-end">
+                        <button class="btn btn-maroon w-100" onclick="updateConcern(${data.concern_id})">
+                            <i class="fas fa-save me-1"></i>Save Changes
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    `;
+
+    $('#concernDetailsContent').html(html);
+}
     // ============================================
     // UPDATE CONCERN
     // ============================================
@@ -361,29 +432,29 @@ $(document).ready(function() {
         });
     };
 
-    // ============================================
-    // HELPER FUNCTIONS
-    // ============================================
-    function getUrgencyBadge(urgency) {
-        const badges = {
-            'Critical': '<span class="badge badge-critical">Critical</span>',
-            'High': '<span class="badge badge-high">High</span>',
-            'Medium': '<span class="badge badge-medium">Medium</span>',
-            'Low': '<span class="badge badge-low">Low</span>'
-        };
-        return badges[urgency] || urgency;
-    }
+  // ============================================
+// HELPER FUNCTIONS - FIXED VISIBILITY
+// ============================================
+function getUrgencyBadge(urgency) {
+    const badges = {
+        'Critical': '<span class="badge badge-critical" style="background: #dc3545 !important; color: #ffffff !important; padding: 6px 12px; border-radius: 6px; font-weight: 600;">Critical</span>',
+        'High': '<span class="badge badge-high" style="background: #ff6b6b !important; color: #ffffff !important; padding: 6px 12px; border-radius: 6px; font-weight: 600;">High</span>',
+        'Medium': '<span class="badge badge-medium" style="background: #ffc107 !important; color: #000000 !important; padding: 6px 12px; border-radius: 6px; font-weight: 600;">Medium</span>',
+        'Low': '<span class="badge badge-low" style="background: #6c757d !important; color: #ffffff !important; padding: 6px 12px; border-radius: 6px; font-weight: 600;">Low</span>'
+    };
+    return badges[urgency] || `<span class="badge" style="background: #6c757d !important; color: #ffffff !important; padding: 6px 12px; border-radius: 6px; font-weight: 600;">${urgency}</span>`;
+}
 
-    function getStatusBadge(status) {
-        const badges = {
-            'Pending': '<span class="badge badge-pending">Pending</span>',
-            'In Progress': '<span class="badge badge-in-progress">In Progress</span>',
-            'Resolved': '<span class="badge badge-resolved">Resolved</span>',
-            'Closed': '<span class="badge badge-closed">Closed</span>',
-            'Cancelled': '<span class="badge badge-cancelled">Cancelled</span>'
-        };
-        return badges[status] || status;
-    }
+function getStatusBadge(status) {
+    const badges = {
+        'Pending': '<span class="badge badge-pending" style="background: #ffc107 !important; color: #000000 !important; padding: 6px 12px; border-radius: 6px; font-weight: 600;">Pending</span>',
+        'In Progress': '<span class="badge badge-in-progress" style="background: #17a2b8 !important; color: #ffffff !important; padding: 6px 12px; border-radius: 6px; font-weight: 600;">In Progress</span>',
+        'Resolved': '<span class="badge badge-resolved" style="background: #28a745 !important; color: #ffffff !important; padding: 6px 12px; border-radius: 6px; font-weight: 600;">Resolved</span>',
+        'Closed': '<span class="badge badge-closed" style="background: #6c757d !important; color: #ffffff !important; padding: 6px 12px; border-radius: 6px; font-weight: 600;">Closed</span>',
+        'Cancelled': '<span class="badge badge-cancelled" style="background: #dc3545 !important; color: #ffffff !important; padding: 6px 12px; border-radius: 6px; font-weight: 600;">Cancelled</span>'
+    };
+    return badges[status] || `<span class="badge" style="background: #6c757d !important; color: #ffffff !important; padding: 6px 12px; border-radius: 6px; font-weight: 600;">${status}</span>`;
+}
 
     function truncateText(text, maxLength) {
         if (text.length > maxLength) {

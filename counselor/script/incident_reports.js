@@ -496,26 +496,32 @@ function printIncident(incidentId) {
         $('#incidentTime').val(time);
     }
 
-    function getCategoryBadge(category) {
-        const badges = {
-            'Critical': '<span class="badge badge-critical">Critical</span>',
-            'Major': '<span class="badge badge-major">Major</span>',
-            'Moderate': '<span class="badge badge-moderate">Moderate</span>',
-            'Minor': '<span class="badge badge-minor">Minor</span>'
-        };
-        return badges[category] || category;
-    }
+ // ============================================
+// GET CATEGORY BADGE - FIXED VISIBILITY
+// ============================================
+function getCategoryBadge(category) {
+    const badges = {
+        'Critical': '<span class="badge badge-critical" style="background: #dc3545 !important; color: #ffffff !important; padding: 6px 12px; border-radius: 6px; font-weight: 600;">Critical</span>',
+        'Major': '<span class="badge badge-major" style="background: #ff6b6b !important; color: #ffffff !important; padding: 6px 12px; border-radius: 6px; font-weight: 600;">Major</span>',
+        'Moderate': '<span class="badge badge-moderate" style="background: #ffc107 !important; color: #000000 !important; padding: 6px 12px; border-radius: 6px; font-weight: 600;">Moderate</span>',
+        'Minor': '<span class="badge badge-minor" style="background: #6c757d !important; color: #ffffff !important; padding: 6px 12px; border-radius: 6px; font-weight: 600;">Minor</span>'
+    };
+    return badges[category] || `<span class="badge" style="background: #6c757d !important; color: #ffffff !important; padding: 6px 12px; border-radius: 6px; font-weight: 600;">${category}</span>`;
+}
 
-    function getStatusBadge(status) {
-        const badges = {
-            'Draft': '<span class="badge badge-draft">Draft</span>',
-            'Submitted': '<span class="badge badge-submitted">Submitted</span>',
-            'Under Review': '<span class="badge badge-under-review">Under Review</span>',
-            'Reviewed': '<span class="badge badge-reviewed">Reviewed</span>',
-            'Closed': '<span class="badge badge-closed">Closed</span>'
-        };
-        return badges[status] || status;
-    }
+ // ============================================
+// GET STATUS BADGE - FIXED VISIBILITY
+// ============================================
+function getStatusBadge(status) {
+    const badges = {
+        'Draft': '<span class="badge badge-draft" style="background: #6c757d !important; color: #ffffff !important; padding: 6px 12px; border-radius: 6px; font-weight: 600;">Draft</span>',
+        'Submitted': '<span class="badge badge-submitted" style="background: #17a2b8 !important; color: #ffffff !important; padding: 6px 12px; border-radius: 6px; font-weight: 600;">Submitted</span>',
+        'Under Review': '<span class="badge badge-under-review" style="background: #ffc107 !important; color: #000000 !important; padding: 6px 12px; border-radius: 6px; font-weight: 600;">Under Review</span>',
+        'Reviewed': '<span class="badge badge-reviewed" style="background: #28a745 !important; color: #ffffff !important; padding: 6px 12px; border-radius: 6px; font-weight: 600;">Reviewed</span>',
+        'Closed': '<span class="badge badge-closed" style="background: #343a40 !important; color: #ffffff !important; padding: 6px 12px; border-radius: 6px; font-weight: 600;">Closed</span>'
+    };
+    return badges[status] || `<span class="badge" style="background: #6c757d !important; color: #ffffff !important; padding: 6px 12px; border-radius: 6px; font-weight: 600;">${status}</span>`;
+}
 
     function formatDate(dateString) {
         const date = new Date(dateString);
