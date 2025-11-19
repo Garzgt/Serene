@@ -81,36 +81,89 @@ try {
     
     $concern_id = $conn->lastInsertId();
     
-    // Create notification for admins if critical or high urgency
-    if ($urgency === 'Critical' || $urgency === 'High') {
-        // Get student name
-        $stmt = $conn->prepare("SELECT CONCAT(u.first_name, ' ', u.last_name) as name, s.student_number 
-                                FROM tbl_users u 
-                                JOIN tbl_students s ON u.user_id = s.user_id 
-                                WHERE u.user_id = ?");
-        $stmt->execute([$user_id]);
-        $student_info = $stmt->fetch();
+    // ============================================
+    // ✅ NOTIFY ALL ADMINS (FOR ALL SUBMISSIONS)
+    // ============================================
+    
+    // Get student info
+    $stmt = $conn->prepare("
+        SELECT 
+            CONCAT(u.first_name, ' ', u.last_name) as student_name, 
+            s.student_number,
+            s.course,
+            s.year_level,
+            s.section
+        FROM tbl_users u 
+        JOIN tbl_students s ON u.user_id = s.user_id 
+        WHERE u.user_id = ?
+    ");
+    $stmt->execute([$user_id]);
+    $student_info = $stmt->fetch();
+    
+    // Get all active admin users
+    $stmt = $conn->prepare("SELECT user_id FROM tbl_users WHERE role = 'admin' AND status = 'active'");
+    $stmt->execute();
+    $admins = $stmt->fetchAll();
+    
+    // ✅ Create notification for each admin based on urgency
+    foreach ($admins as $admin) {
         
-        // Get all admin users
-        $stmt = $conn->query("SELECT user_id FROM tbl_users WHERE role = 'admin'");
-        $admins = $stmt->fetchAll();
-        
-        // Create notification for each admin
-        foreach ($admins as $admin) {
-            $title = $urgency === 'Critical' ? "CRITICAL: Student Concern" : "High Priority Student Concern";
-            $message = "{$student_info['name']} ({$student_info['student_number']}) submitted a {$urgency} priority {$concern_type} concern";
-            $priority = $urgency === 'Critical' ? 'urgent' : 'high';
-            
-            $stmt = $conn->prepare("
-                INSERT INTO tbl_notifications 
-                (user_id, title, message, type, related_to, related_id, priority) 
-                VALUES (?, ?, ?, 'warning', 'concern', ?, ?)
-            ");
-            $stmt->execute([$admin['user_id'], $title, $message, $concern_id, $priority]);
+        // Determine notification details based on urgency
+        switch($urgency) {
+            case 'Critical':
+                $title = "🚨 CRITICAL: Student Concern Submitted";
+                $notif_type = 'danger';
+                $priority = 'urgent';
+                break;
+            case 'High':
+                $title = "⚠️ High Priority: Student Concern Submitted";
+                $notif_type = 'warning';
+                $priority = 'high';
+                break;
+            case 'Medium':
+                $title = "📝 New Student Concern Submitted";
+                $notif_type = 'info';
+                $priority = 'normal';
+                break;
+            case 'Low':
+                $title = "📋 Student Concern Submitted";
+                $notif_type = 'info';
+                $priority = 'normal';
+                break;
+            default:
+                $title = "📝 New Student Concern Submitted";
+                $notif_type = 'info';
+                $priority = 'normal';
         }
+        
+        // Build notification message
+        $message = "{$student_info['student_name']} ({$student_info['student_number']}) from {$student_info['course']} {$student_info['year_level']}-{$student_info['section']} submitted a {$urgency} priority {$concern_type} concern";
+        
+        if ($concern_title) {
+            $message .= ": \"{$concern_title}\"";
+        }
+        
+        $message .= ". Preferred response: {$preferred_response}.";
+        
+        // Insert notification
+        $stmt = $conn->prepare("
+            INSERT INTO tbl_notifications 
+            (user_id, title, message, type, related_to, related_id, priority, created_at) 
+            VALUES (?, ?, ?, ?, 'concern', ?, ?, NOW())
+        ");
+        $stmt->execute([
+            $admin['user_id'], 
+            $title, 
+            $message, 
+            $notif_type, 
+            $concern_id, 
+            $priority
+        ]);
     }
     
-    // Success response
+    // ============================================
+    // SUCCESS RESPONSE
+    // ============================================
     $response_message = "Your concern has been submitted successfully. ";
     
     switch($urgency) {

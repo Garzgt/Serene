@@ -74,19 +74,20 @@ $counselor_name = $_SESSION['first_name'] . ' ' . $_SESSION['last_name'];
             </div>
 
             <!-- Status Filter -->
-            <div class="col-md-2">
-                <div class="filter-group">
-                    <label><i class="fas fa-tasks me-1"></i> Status</label>
-                    <select class="form-select" id="filterStatus">
-                        <option value="">All Status</option>
-                        <option value="Active">Active</option>
-                        <option value="On-hold">On-hold</option>
-                        <option value="Follow-up Required">Follow-up Required</option>
-                        <option value="Closed">Closed</option>
-                        <option value="Referred">Referred</option>
-                    </select>
-                </div>
-            </div>
+<div class="col-md-2">
+    <div class="filter-group">
+        <label><i class="fas fa-tasks me-1"></i> Status</label>
+        <select class="form-select" id="filterStatus">
+            <option value="">All Status</option>
+            <option value="Active">Active</option>
+            <option value="On-hold">On-hold</option>
+            <option value="Follow-up Required">Follow-up Required</option>
+            <option value="Resolved">Resolved</option>
+            <option value="Closed">Closed</option>
+            <option value="Referred">Referred</option>
+        </select>
+    </div>
+</div>
 
             <!-- Refresh Button -->
             <div class="col-md-2">
@@ -276,65 +277,153 @@ $counselor_name = $_SESSION['first_name'] . ' ' . $_SESSION['last_name'];
 
 <!-- Add Session Modal -->
 <div class="modal fade" id="addSessionModal" tabindex="-1">
-    <div class="modal-dialog">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
         <div class="modal-content">
             <div class="modal-header bg-maroon text-white">
-                <h5 class="modal-title"><i class="fas fa-plus me-2"></i>Add Session Notes</h5>
+                <h5 class="modal-title">
+                    <i class="fas fa-plus me-2"></i>Add Session Note
+                </h5>
                 <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
             </div>
-            <form id="sessionForm">
-                <div class="modal-body">
+            <div class="modal-body">
+                <form id="sessionForm">
                     <input type="hidden" id="sessionCaseId">
-                    
-                    <!-- Session Date -->
-                    <div class="mb-3">
-                        <label class="form-label">Session Date</label>
-                        <input type="date" class="form-control" id="sessionDate" required>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Session Date <span class="text-danger">*</span></label>
+                            <input type="date" class="form-control" id="sessionDate" required>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Session Time</label>
+                            <input type="time" class="form-control" id="sessionTime">
+                        </div>
                     </div>
 
-                    <!-- Session Type -->
-                    <div class="mb-3">
-                        <label class="form-label">Session Type</label>
-                        <select class="form-select" id="sessionType" required>
-                            <option value="Individual">Individual</option>
-                            <option value="Group">Group</option>
-                            <option value="Family">Family</option>
-                            <option value="Online">Online</option>
-                            <option value="Phone">Phone</option>
-                        </select>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Session Type <span class="text-danger">*</span></label>
+                            <select class="form-select" id="sessionType" required>
+                                <option value="">Select Type</option>
+                                <option value="Individual">Individual</option>
+                                <option value="Group">Group</option>
+                                <option value="Family">Family</option>
+                                <option value="Online">Online</option>
+                                <option value="Phone">Phone</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Duration (minutes)</label>
+                            <input type="number" class="form-control" id="sessionDuration" min="15" max="180" placeholder="60">
+                        </div>
                     </div>
 
-                    <!-- Session Notes -->
-                    <div class="mb-3">
-                        <label class="form-label">Session Notes</label>
-                        <textarea class="form-control" id="sessionNotes" rows="4" placeholder="Enter session notes..." required></textarea>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Attendance Status</label>
+                            <select class="form-select" id="attendanceStatus">
+                                <option value="Present" selected>Present</option>
+                                <option value="Absent">Absent</option>
+                                <option value="Late">Late</option>
+                                <option value="Cancelled">Cancelled</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Student Mood</label>
+                            <select class="form-select" id="studentMood">
+                                <option value="">Not assessed</option>
+                                <option value="Positive">Positive</option>
+                                <option value="Neutral">Neutral</option>
+                                <option value="Negative">Negative</option>
+                                <option value="Distressed">Distressed</option>
+                            </select>
+                        </div>
                     </div>
 
-                    <!-- Student Mood -->
                     <div class="mb-3">
-                        <label class="form-label">Student Mood</label>
-                        <select class="form-select" id="studentMood">
-                            <option value="">Select mood...</option>
-                            <option value="Positive">Positive</option>
-                            <option value="Neutral">Neutral</option>
-                            <option value="Negative">Negative</option>
-                            <option value="Distressed">Distressed</option>
-                        </select>
+                        <label class="form-label">Session Notes <span class="text-danger">*</span></label>
+                        <textarea class="form-control" id="sessionNotes" rows="4" required placeholder="What was discussed during this session..."></textarea>
                     </div>
 
-                    <!-- Progress Rating -->
                     <div class="mb-3">
                         <label class="form-label">Progress Rating (1-10)</label>
-                        <input type="number" class="form-control" id="progressRating" min="1" max="10" placeholder="Rate progress from 1-10">
+                        <input type="range" class="form-range" id="progressRating" min="1" max="10" value="5">
+                        <div class="d-flex justify-content-between">
+                            <small class="text-muted">Poor (1)</small>
+                            <strong id="progressRatingValue">5</strong>
+                            <small class="text-muted">Excellent (10)</small>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Homework/Tasks Assigned</label>
+                        <textarea class="form-control" id="homeworkAssigned" rows="2" placeholder="Tasks or activities for the student..."></textarea>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Next Session Plan</label>
+                        <textarea class="form-control" id="nextSessionPlan" rows="2" placeholder="Plans for the next session..."></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="submit" class="btn btn-maroon" form="sessionForm">
+                    <i class="fas fa-save me-1"></i>Save Session
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Close Case Reason Modal -->
+<div class="modal fade" id="closeCaseReasonModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header bg-secondary text-white">
+                <h5 class="modal-title">
+                    <i class="fas fa-times-circle me-2"></i>Close Case
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" id="closeCaseId">
+                
+                <div class="alert alert-warning">
+                    <i class="fas fa-exclamation-triangle me-2"></i>
+                    <strong>Warning:</strong> This action will close the case permanently.
+                </div>
+                
+                <p>Are you sure you want to close this case?</p>
+                
+                <div class="mb-3">
+                    <label for="closureReasonTextarea" class="form-label">
+                        Reason for Closing <span class="text-danger">*</span>
+                    </label>
+                    <textarea 
+                        class="form-control" 
+                        id="closureReasonTextarea" 
+                        rows="4" 
+                        placeholder="Please provide a detailed reason for closing this case..."
+                        required
+                    ></textarea>
+                    <div class="form-text">
+                        <i class="fas fa-info-circle me-1"></i>
+                        Both student and admin will be notified with this reason.
                     </div>
                 </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
-                    <button type="submit" class="btn btn-maroon">
-                        <i class="fas fa-save me-1"></i>Save Session
-                    </button>
-                </div>
-            </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                    <i class="fas fa-times me-1"></i>Cancel
+                </button>
+                <button type="button" class="btn btn-danger" id="confirmCloseCase">
+                    <i class="fas fa-times-circle me-1"></i>Close Case
+                </button>
+            </div>
         </div>
     </div>
 </div>

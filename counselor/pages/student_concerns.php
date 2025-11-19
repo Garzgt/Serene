@@ -30,10 +30,10 @@ $counselor_id = $_SESSION['counselor_id'] ?? 0;
             <div class="col-md-4">
                 <div class="filter-group">
                     <label><i class="fas fa-search me-1"></i> Search</label>
-                    <input 
-                        type="text" 
-                        class="form-control" 
-                        id="searchInput" 
+                    <input
+                        type="text"
+                        class="form-control"
+                        id="searchInput"
                         placeholder="Search student name or concern...">
                 </div>
             </div>
@@ -79,6 +79,7 @@ $counselor_id = $_SESSION['counselor_id'] ?? 0;
                         <option value="">All Status</option>
                         <option value="Pending">Pending</option>
                         <option value="In Progress">In Progress</option>
+                        <option value="On Hold">On Hold</option>
                         <option value="Resolved">Resolved</option>
                         <option value="Closed">Closed</option>
                         <option value="Cancelled">Cancelled</option>
@@ -126,6 +127,16 @@ $counselor_id = $_SESSION['counselor_id'] ?? 0;
             <div class="stat-info">
                 <h4 id="statInProgress">0</h4>
                 <p>In Progress</p>
+            </div>
+        </div>
+        <div class="concern-stat-card stat-on-hold">
+            <div class="stat-icon">
+                <!-- ✅ Unicode Pause Icon as Fallback -->
+                <span style="font-size: 28px; font-weight: bold; color: white;">⏸</span>
+            </div>
+            <div class="stat-info">
+                <h4 id="statOnHold">0</h4>
+                <p>On Hold</p>
             </div>
         </div>
         <div class="concern-stat-card stat-resolved">

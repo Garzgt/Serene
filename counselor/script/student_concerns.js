@@ -1,29 +1,30 @@
 /**
  * SERENE Counselor - Student Concerns Script
  * Auto-refresh on search/filter changes
+ * WITH DEBUGGING FOR ON HOLD STATUS
  */
 
-$(document).ready(function() {
+$(document).ready(function () {
 
     // Load concerns on page load
     loadConcerns();
 
     // Search input - auto refresh on typing (debounced)
     let searchTimeout;
-    $('#searchInput').on('input', function() {
+    $('#searchInput').on('input', function () {
         clearTimeout(searchTimeout);
-        searchTimeout = setTimeout(function() {
+        searchTimeout = setTimeout(function () {
             loadConcerns();
         }, 500); // 500ms delay after user stops typing
     });
 
     // Filter changes - auto refresh immediately
-    $('#filterType, #filterUrgency, #filterStatus').on('change', function() {
+    $('#filterType, #filterUrgency, #filterStatus').on('change', function () {
         loadConcerns();
     });
 
     // Refresh button
-    $('#refreshBtn').on('click', function() {
+    $('#refreshBtn').on('click', function () {
         $(this).find('i').addClass('fa-spin');
         loadConcerns();
         setTimeout(() => {
@@ -32,7 +33,7 @@ $(document).ready(function() {
     });
 
     // View concern details
-    $(document).on('click', '.btn-view-concern', function() {
+    $(document).on('click', '.btn-view-concern', function () {
         const concernId = $(this).data('id');
         viewConcernDetails(concernId);
     });
@@ -48,12 +49,15 @@ $(document).ready(function() {
             status: $('#filterStatus').val()
         };
 
+        console.log('Loading concerns with filters:', filters); // DEBUG
+
         $.ajax({
             url: 'ajax/student_concerns/get_concerns.php',
             method: 'POST',
             data: filters,
             dataType: 'json',
-            success: function(response) {
+            success: function (response) {
+                console.log('Concerns loaded:', response); // DEBUG
                 if (response.success) {
                     renderConcernsTable(response.data);
                     updateStatistics(response.stats);
@@ -61,7 +65,8 @@ $(document).ready(function() {
                     showError(response.message);
                 }
             },
-            error: function() {
+            error: function (xhr, status, error) {
+                console.error('Ajax Error:', status, error); // DEBUG
                 showError('Failed to load student concerns');
             }
         });
@@ -71,6 +76,8 @@ $(document).ready(function() {
     // RENDER CONCERNS TABLE
     // ============================================
     function renderConcernsTable(data) {
+        console.log('Rendering table with data:', data); // DEBUG
+
         if (data.length === 0) {
             const emptyHtml = `
                 <div class="empty-state-sc">
@@ -101,6 +108,7 @@ $(document).ready(function() {
         `;
 
         data.forEach(item => {
+            console.log('Item status:', item.status); // DEBUG each item's status
             const initials = item.first_name.charAt(0) + item.last_name.charAt(0);
             const urgencyBadge = getUrgencyBadge(item.urgency);
             const statusBadge = getStatusBadge(item.status);
@@ -144,10 +152,12 @@ $(document).ready(function() {
     // UPDATE STATISTICS
     // ============================================
     function updateStatistics(stats) {
+        console.log('Updating statistics:', stats); // DEBUG
         $('#statTotal').text(stats.total || 0);
         $('#statCritical').text(stats.critical || 0);
         $('#statPending').text(stats.pending || 0);
         $('#statInProgress').text(stats.in_progress || 0);
+        $('#statOnHold').text(stats.on_hold || 0);
         $('#statResolved').text(stats.resolved || 0);
     }
 
@@ -155,6 +165,8 @@ $(document).ready(function() {
     // VIEW CONCERN DETAILS
     // ============================================
     function viewConcernDetails(concernId) {
+        console.log('Viewing concern ID:', concernId); // DEBUG
+        
         $('#viewConcernModal').modal('show');
         $('#concernDetailsContent').html(`
             <div class="text-center py-4">
@@ -168,7 +180,8 @@ $(document).ready(function() {
             method: 'POST',
             data: { concern_id: concernId },
             dataType: 'json',
-            success: function(response) {
+            success: function (response) {
+                console.log('Concern details loaded:', response); // DEBUG
                 if (response.success) {
                     renderConcernDetails(response.data);
                 } else {
@@ -180,7 +193,8 @@ $(document).ready(function() {
                     `);
                 }
             },
-            error: function() {
+            error: function (xhr, status, error) {
+                console.error('Load details error:', status, error); // DEBUG
                 $('#concernDetailsContent').html(`
                     <div class="alert alert-danger">
                         <i class="fas fa-exclamation-triangle me-2"></i>
@@ -191,17 +205,17 @@ $(document).ready(function() {
         });
     }
 
-// ============================================
-// RENDER CONCERN DETAILS - FIXED VISIBILITY
-// ============================================
-function renderConcernDetails(data) {
-    const urgencyBadge = getUrgencyBadge(data.urgency);
-    const statusBadge = getStatusBadge(data.status);
-    
-    // Ensure description is visible - handle null/undefined/empty
-    const descriptionText = data.description ? data.description.trim() : 'No description provided';
+    // ============================================
+    // RENDER CONCERN DETAILS - WITH ON HOLD STATUS
+    // ============================================
+    function renderConcernDetails(data) {
+        console.log('Rendering concern with status:', data.status); // DEBUG
+        
+        const urgencyBadge = getUrgencyBadge(data.urgency);
+        const statusBadge = getStatusBadge(data.status);
+        const descriptionText = data.description ? data.description.trim() : 'No description provided';
 
-    let html = `
+        let html = `
         <div class="concern-details-container">
             <!-- Student Information -->
             <div class="concern-detail-section">
@@ -216,6 +230,10 @@ function renderConcernDetails(data) {
                             <strong style="color: #2c3e50 !important;">Student Number:</strong>
                             <span style="color: #000000 !important; font-weight: 500;">${data.student_number}</span>
                         </div>
+                        <div class="detail-row">
+                            <strong style="color: #2c3e50 !important;">Email:</strong>
+                            <span style="color: #000000 !important; font-weight: 500;">${data.email}</span>
+                        </div>
                     </div>
                     <div class="col-md-6">
                         <div class="detail-row">
@@ -223,8 +241,10 @@ function renderConcernDetails(data) {
                             <span style="color: #000000 !important; font-weight: 500;">${data.course} ${data.year_level}-${data.section}</span>
                         </div>
                         <div class="detail-row">
-                            <strong style="color: #2c3e50 !important;">Email:</strong>
-                            <span style="color: #000000 !important; font-weight: 500;">${data.email}</span>
+                            <strong style="color: #2c3e50 !important;">Phone Number:</strong>
+                            <span style="color: #000000 !important; font-weight: 500;">
+                                ${data.contact_number ? `<a href="tel:${data.contact_number}" style="color: #800000; text-decoration: none;"><i class="fas fa-phone me-1"></i>${data.contact_number}</a>` : '<span class="text-muted">Not provided</span>'}
+                            </span>
                         </div>
                     </div>
                 </div>
@@ -282,51 +302,51 @@ function renderConcernDetails(data) {
                 </div>
             </div>
 
-        ${data.counselor_notes ? `
-    <!-- Counselor Notes (Internal) -->
-    <div class="concern-detail-section">
-        <h6 style="color: #800000 !important;"><i class="fas fa-sticky-note me-2"></i>Counselor Notes (Internal)</h6>
-        <div style="background: #f8f9fa; padding: 15px; border-radius: 8px; margin-top: 15px; border: 1px solid #dee2e6;">
-            <strong style="color: #2c3e50 !important; display: block; margin-bottom: 10px; font-size: 14px;">Notes:</strong>
-            <div style="
-                color: #000000 !important; 
-                background-color: #fff9e6 !important;
-                padding: 12px; 
-                border-radius: 6px;
-                border: 1px solid #ffc107;
-                line-height: 1.7;
-                font-size: 14px;
-                font-weight: 400;
-                min-height: 80px;
-                white-space: pre-wrap;
-                word-wrap: break-word;
-            ">${data.counselor_notes}</div>
-        </div>
-    </div>
-` : ''}
+            ${data.counselor_notes ? `
+            <!-- Counselor Notes (Internal) -->
+            <div class="concern-detail-section">
+                <h6 style="color: #800000 !important;"><i class="fas fa-sticky-note me-2"></i>Counselor Notes (Internal)</h6>
+                <div style="background: #f8f9fa; padding: 15px; border-radius: 8px; margin-top: 15px; border: 1px solid #dee2e6;">
+                    <strong style="color: #2c3e50 !important; display: block; margin-bottom: 10px; font-size: 14px;">Notes:</strong>
+                    <div style="
+                        color: #000000 !important; 
+                        background-color: #fff9e6 !important;
+                        padding: 12px; 
+                        border-radius: 6px;
+                        border: 1px solid #ffc107;
+                        line-height: 1.7;
+                        font-size: 14px;
+                        font-weight: 400;
+                        min-height: 80px;
+                        white-space: pre-wrap;
+                        word-wrap: break-word;
+                    ">${data.counselor_notes}</div>
+                </div>
+            </div>
+            ` : ''}
 
-          ${data.student_notes ? `
-    <!-- Student Notes (Admin Guidance) -->
-    <div class="concern-detail-section">
-        <h6 style="color: #800000 !important;"><i class="fas fa-info-circle me-2"></i>Admin Guidance to Student</h6>
-        <div style="background: #f8f9fa; padding: 15px; border-radius: 8px; margin-top: 15px; border: 1px solid #dee2e6;">
-            <strong style="color: #2c3e50 !important; display: block; margin-bottom: 10px; font-size: 14px;">Guidance:</strong>
-            <div style="
-                color: #000000 !important; 
-                background-color: #e7f4ff !important;
-                padding: 12px; 
-                border-radius: 6px;
-                border: 1px solid #17a2b8;
-                line-height: 1.7;
-                font-size: 14px;
-                font-weight: 400;
-                min-height: 80px;
-                white-space: pre-wrap;
-                word-wrap: break-word;
-            ">${data.student_notes}</div>
-        </div>
-    </div>
-` : ''}
+            ${data.student_notes ? `
+            <!-- Student Notes (Admin Guidance) -->
+            <div class="concern-detail-section">
+                <h6 style="color: #800000 !important;"><i class="fas fa-info-circle me-2"></i>Admin Guidance to Student</h6>
+                <div style="background: #f8f9fa; padding: 15px; border-radius: 8px; margin-top: 15px; border: 1px solid #dee2e6;">
+                    <strong style="color: #2c3e50 !important; display: block; margin-bottom: 10px; font-size: 14px;">Guidance:</strong>
+                    <div style="
+                        color: #000000 !important; 
+                        background-color: #e7f4ff !important;
+                        padding: 12px; 
+                        border-radius: 6px;
+                        border: 1px solid #17a2b8;
+                        line-height: 1.7;
+                        font-size: 14px;
+                        font-weight: 400;
+                        min-height: 80px;
+                        white-space: pre-wrap;
+                        word-wrap: break-word;
+                    ">${data.student_notes}</div>
+                </div>
+            </div>
+            ` : ''}
 
             <!-- Add Note / Update Status -->
             <div class="add-note-form" style="margin-top: 25px; padding-top: 20px; border-top: 2px solid #e0e0e0;">
@@ -351,17 +371,14 @@ function renderConcernDetails(data) {
                 <div class="row mt-3">
                     <div class="col-md-6">
                         <label style="color: #2c3e50 !important; font-weight: 600; font-size: 14px; display: block; margin-bottom: 8px;">
-                            <i class="fas fa-tasks me-1"></i>Update Status
+                            <i class="fas fa-tasks me-1"></i>Update Status (Current: ${data.status})
                         </label>
-                        <select 
-                            class="form-select" 
-                            id="updateStatus" 
-                            style="color: #000000 !important; font-size: 14px;"
-                        >
+                        <select class="form-select" id="updateStatus" style="color: #000000 !important; font-size: 14px;">
                             <option value="">Keep Current Status</option>
-                            <option value="In Progress" ${data.status === 'Pending' ? '' : 'disabled'}>In Progress</option>
-                            <option value="Resolved" ${data.status === 'Resolved' ? 'disabled' : ''}>Resolved</option>
-                            <option value="Closed" ${data.status === 'Closed' ? 'disabled' : ''}>Closed</option>
+                            <option value="In Progress">In Progress</option>
+                            <option value="On Hold">On Hold</option>
+                            <option value="Resolved">Resolved</option>
+                            <option value="Closed">Closed</option>
                         </select>
                     </div>
                     <div class="col-md-6 d-flex align-items-end">
@@ -372,16 +389,35 @@ function renderConcernDetails(data) {
                 </div>
             </div>
         </div>
-    `;
+        `;
 
-    $('#concernDetailsContent').html(html);
-}
+        $('#concernDetailsContent').html(html);
+        
+        // DEBUG: Check if select is properly created
+        setTimeout(() => {
+            console.log('Status dropdown created:', $('#updateStatus'));
+            console.log('Options:', $('#updateStatus option').length);
+        }, 100);
+    }
+
     // ============================================
-    // UPDATE CONCERN
+    // UPDATE CONCERN - WITH DEBUGGING
     // ============================================
-    window.updateConcern = function(concernId) {
+    window.updateConcern = function (concernId) {
         const note = $('#counselorNote').val().trim();
         const status = $('#updateStatus').val();
+        
+        // DEBUG LINES
+        console.log('=== UPDATE CONCERN DEBUG ===');
+        console.log('Concern ID:', concernId);
+        console.log('Selected Status:', status);
+        console.log('Status Element:', $('#updateStatus'));
+        console.log('Status Element Value:', $('#updateStatus').val());
+        console.log('All Options:', $('#updateStatus option').map(function() {
+            return $(this).val() + ': ' + $(this).text();
+        }).get());
+        console.log('Note:', note);
+        console.log('===========================');
 
         if (!note && !status) {
             Swal.fire({
@@ -393,6 +429,13 @@ function renderConcernDetails(data) {
             return;
         }
 
+        // DEBUG LINE
+        console.log('Sending to server:', {
+            concern_id: concernId,
+            note: note,
+            status: status
+        });
+
         $.ajax({
             url: 'ajax/student_concerns/update_status.php',
             method: 'POST',
@@ -402,7 +445,10 @@ function renderConcernDetails(data) {
                 status: status
             },
             dataType: 'json',
-            success: function(response) {
+            success: function (response) {
+                console.log('Update Response:', response);
+                console.log('Debug Status from server:', response.debug_status);
+                
                 if (response.success) {
                     Swal.fire({
                         icon: 'success',
@@ -421,7 +467,8 @@ function renderConcernDetails(data) {
                     });
                 }
             },
-            error: function() {
+            error: function (xhr, status, error) {
+                console.error('Update error:', status, error);
                 Swal.fire({
                     icon: 'error',
                     title: 'Error',
@@ -432,29 +479,31 @@ function renderConcernDetails(data) {
         });
     };
 
-  // ============================================
-// HELPER FUNCTIONS - FIXED VISIBILITY
-// ============================================
-function getUrgencyBadge(urgency) {
-    const badges = {
-        'Critical': '<span class="badge badge-critical" style="background: #dc3545 !important; color: #ffffff !important; padding: 6px 12px; border-radius: 6px; font-weight: 600;">Critical</span>',
-        'High': '<span class="badge badge-high" style="background: #ff6b6b !important; color: #ffffff !important; padding: 6px 12px; border-radius: 6px; font-weight: 600;">High</span>',
-        'Medium': '<span class="badge badge-medium" style="background: #ffc107 !important; color: #000000 !important; padding: 6px 12px; border-radius: 6px; font-weight: 600;">Medium</span>',
-        'Low': '<span class="badge badge-low" style="background: #6c757d !important; color: #ffffff !important; padding: 6px 12px; border-radius: 6px; font-weight: 600;">Low</span>'
-    };
-    return badges[urgency] || `<span class="badge" style="background: #6c757d !important; color: #ffffff !important; padding: 6px 12px; border-radius: 6px; font-weight: 600;">${urgency}</span>`;
-}
+    // ============================================
+    // HELPER FUNCTIONS
+    // ============================================
+    function getUrgencyBadge(urgency) {
+        const badges = {
+            'Critical': '<span class="badge badge-critical" style="background: #dc3545 !important; color: #ffffff !important; padding: 6px 12px; border-radius: 6px; font-weight: 600;">Critical</span>',
+            'High': '<span class="badge badge-high" style="background: #ff6b6b !important; color: #ffffff !important; padding: 6px 12px; border-radius: 6px; font-weight: 600;">High</span>',
+            'Medium': '<span class="badge badge-medium" style="background: #ffc107 !important; color: #000000 !important; padding: 6px 12px; border-radius: 6px; font-weight: 600;">Medium</span>',
+            'Low': '<span class="badge badge-low" style="background: #6c757d !important; color: #ffffff !important; padding: 6px 12px; border-radius: 6px; font-weight: 600;">Low</span>'
+        };
+        return badges[urgency] || `<span class="badge" style="background: #6c757d !important; color: #ffffff !important; padding: 6px 12px; border-radius: 6px; font-weight: 600;">${urgency}</span>`;
+    }
 
-function getStatusBadge(status) {
-    const badges = {
-        'Pending': '<span class="badge badge-pending" style="background: #ffc107 !important; color: #000000 !important; padding: 6px 12px; border-radius: 6px; font-weight: 600;">Pending</span>',
-        'In Progress': '<span class="badge badge-in-progress" style="background: #17a2b8 !important; color: #ffffff !important; padding: 6px 12px; border-radius: 6px; font-weight: 600;">In Progress</span>',
-        'Resolved': '<span class="badge badge-resolved" style="background: #28a745 !important; color: #ffffff !important; padding: 6px 12px; border-radius: 6px; font-weight: 600;">Resolved</span>',
-        'Closed': '<span class="badge badge-closed" style="background: #6c757d !important; color: #ffffff !important; padding: 6px 12px; border-radius: 6px; font-weight: 600;">Closed</span>',
-        'Cancelled': '<span class="badge badge-cancelled" style="background: #dc3545 !important; color: #ffffff !important; padding: 6px 12px; border-radius: 6px; font-weight: 600;">Cancelled</span>'
-    };
-    return badges[status] || `<span class="badge" style="background: #6c757d !important; color: #ffffff !important; padding: 6px 12px; border-radius: 6px; font-weight: 600;">${status}</span>`;
-}
+    function getStatusBadge(status) {
+        console.log('Creating badge for status:', status); // DEBUG
+        const badges = {
+            'Pending': '<span class="badge badge-pending" style="background: #ffc107 !important; color: #000000 !important; padding: 6px 12px; border-radius: 6px; font-weight: 600;">Pending</span>',
+            'In Progress': '<span class="badge badge-in-progress" style="background: #17a2b8 !important; color: #ffffff !important; padding: 6px 12px; border-radius: 6px; font-weight: 600;">In Progress</span>',
+            'On Hold': '<span class="badge badge-on-hold" style="background: #fd7e14 !important; color: #ffffff !important; padding: 6px 12px; border-radius: 6px; font-weight: 600;">⏸ On Hold</span>',
+            'Resolved': '<span class="badge badge-resolved" style="background: #28a745 !important; color: #ffffff !important; padding: 6px 12px; border-radius: 6px; font-weight: 600;">Resolved</span>',
+            'Closed': '<span class="badge badge-closed" style="background: #6c757d !important; color: #ffffff !important; padding: 6px 12px; border-radius: 6px; font-weight: 600;">Closed</span>',
+            'Cancelled': '<span class="badge badge-cancelled" style="background: #dc3545 !important; color: #ffffff !important; padding: 6px 12px; border-radius: 6px; font-weight: 600;">Cancelled</span>'
+        };
+        return badges[status] || `<span class="badge" style="background: #6c757d !important; color: #ffffff !important; padding: 6px 12px; border-radius: 6px; font-weight: 600;">${status}</span>`;
+    }
 
     function truncateText(text, maxLength) {
         if (text.length > maxLength) {

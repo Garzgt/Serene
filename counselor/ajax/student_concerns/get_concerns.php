@@ -88,13 +88,14 @@ try {
     $stmt->execute($params);
     $data = $stmt->fetchAll();
 
-    // Get statistics
+    // ✅ UPDATED: Get statistics including "On Hold"
     $statsQuery = "
         SELECT 
             COUNT(*) as total,
             SUM(CASE WHEN urgency = 'Critical' THEN 1 ELSE 0 END) as critical,
             SUM(CASE WHEN status = 'Pending' THEN 1 ELSE 0 END) as pending,
             SUM(CASE WHEN status = 'In Progress' THEN 1 ELSE 0 END) as in_progress,
+            SUM(CASE WHEN status = 'On Hold' THEN 1 ELSE 0 END) as on_hold,
             SUM(CASE WHEN status = 'Resolved' THEN 1 ELSE 0 END) as resolved
         FROM tbl_student_concerns
         WHERE assigned_counselor_id = ?
@@ -112,6 +113,7 @@ try {
             'critical' => (int)$stats['critical'],
             'pending' => (int)$stats['pending'],
             'in_progress' => (int)$stats['in_progress'],
+            'on_hold' => (int)$stats['on_hold'],  // ✅ ADDED
             'resolved' => (int)$stats['resolved']
         ]
     ]);

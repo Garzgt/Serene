@@ -467,19 +467,28 @@ function renderCaseDetails(data) {
                 </div>
             </div>
 
-            <!-- Action Buttons -->
-            <div class="text-center mt-4">
-                ${data.status !== 'Closed' ? `
-                    <button class="btn btn-success me-2" onclick="updateCaseStatus(${data.case_id}, 'Closed')">
-                        <i class="fas fa-check me-1"></i>Close Case
-                    </button>
-                ` : ''}
-                ${data.status === 'Active' ? `
-                    <button class="btn btn-warning me-2" onclick="updateCaseStatus(${data.case_id}, 'On-hold')">
-                        <i class="fas fa-pause me-1"></i>Put On Hold
-                    </button>
-                ` : ''}
-            </div>
+      <!-- Action Buttons -->
+<div class="text-center mt-4">
+    ${data.status !== 'Closed' && data.status !== 'Resolved' ? `
+        <button class="btn btn-success me-2" onclick="resolveCaseStatus(${data.case_id})">
+            <i class="fas fa-check-circle me-1"></i>Resolved
+        </button>
+        <button class="btn btn-secondary me-2" onclick="closeCaseWithReason(${data.case_id})">
+            <i class="fas fa-times-circle me-1"></i>Close Case
+        </button>
+    ` : ''}
+    ${data.status === 'Active' ? `
+        <button class="btn btn-warning me-2" onclick="updateCaseStatus(${data.case_id}, 'On-hold', '')">
+            <i class="fas fa-pause me-1"></i>Put On Hold
+        </button>
+    ` : ''}
+    ${data.status === 'Resolved' || data.status === 'Closed' ? `
+        <div class="alert alert-${data.status === 'Resolved' ? 'success' : 'secondary'} mt-3">
+            <i class="fas fa-${data.status === 'Resolved' ? 'check-circle' : 'times-circle'} me-2"></i>
+            This case has been ${data.status.toLowerCase()}.
+        </div>
+    ` : ''}
+</div>
         </div>
     `;
 
@@ -527,103 +536,283 @@ function renderCaseDetails(data) {
 
     window.openSessionModal = openSessionModal;
 
-    // ============================================
-    // SUBMIT SESSION
-    // ============================================
-    function submitSession() {
-        const formData = {
-            case_id: $('#sessionCaseId').val(),
-            session_date: $('#sessionDate').val(),
-            session_type: $('#sessionType').val(),
-            session_notes: $('#sessionNotes').val(),
-            student_mood: $('#studentMood').val(),
-            progress_rating: $('#progressRating').val()
-        };
+  // ============================================
+// SUBMIT SESSION (ENHANCED VERSION)
+// ============================================
+function submitSession() {
+    const formData = {
+        case_id: $('#sessionCaseId').val(),
+        session_date: $('#sessionDate').val(),
+        session_time: $('#sessionTime').val() || null,
+        duration_minutes: $('#sessionDuration').val() || null,
+        session_type: $('#sessionType').val(),
+        attendance_status: $('#attendanceStatus').val() || 'Present',
+        session_notes: $('#sessionNotes').val(),
+        student_mood: $('#studentMood').val() || null,
+        progress_rating: $('#progressRating').val() || null,
+        homework_assigned: $('#homeworkAssigned').val() || null,
+        next_session_plan: $('#nextSessionPlan').val() || null
+    };
 
-        $.ajax({
-            url: 'ajax/active_cases/add_session.php',
-            method: 'POST',
-            data: formData,
-            dataType: 'json',
-            success: function(response) {
-                if (response.success) {
-                    Swal.fire({
-                        icon: 'success',
-                        title: 'Success',
-                        text: 'Session added successfully',
-                        confirmButtonColor: '#800000'
-                    });
-                    $('#addSessionModal').modal('hide');
-                    loadCases();
-                    // Reload case details if modal is open
-                    if ($('#viewCaseModal').hasClass('show')) {
-                        viewCaseDetails(formData.case_id);
-                    }
-                } else {
-                    Swal.fire({
-                        icon: 'error',
-                        title: 'Error',
-                        text: response.message,
-                        confirmButtonColor: '#800000'
-                    });
+    // Validate required fields
+    if (!formData.case_id || !formData.session_date || !formData.session_type || !formData.session_notes) {
+        Swal.fire({
+            icon: 'warning',
+            title: 'Incomplete Form',
+            text: 'Please fill all required fields.',
+            confirmButtonColor: '#800000'
+        });
+        return;
+    }
+
+    $.ajax({
+        url: 'ajax/active_cases/add_session.php',
+        method: 'POST',
+        data: formData,
+        dataType: 'json',
+        beforeSend: function() {
+            // Disable submit button during processing
+            $('#sessionForm button[type="submit"]').prop('disabled', true).html('<i class="fas fa-spinner fa-spin me-1"></i>Saving...');
+        },
+        success: function(response) {
+            if (response.success) {
+                Swal.fire({
+                    icon: 'success',
+                    title: 'Success',
+                    text: response.message,
+                    confirmButtonColor: '#800000'
+                });
+                $('#addSessionModal').modal('hide');
+                loadCases();
+                // Reload case details if modal is open
+                if ($('#viewCaseModal').hasClass('show')) {
+                    viewCaseDetails(formData.case_id);
                 }
-            },
-            error: function() {
+            } else {
                 Swal.fire({
                     icon: 'error',
                     title: 'Error',
-                    text: 'Failed to add session',
+                    text: response.message,
                     confirmButtonColor: '#800000'
                 });
             }
-        });
-    }
+        },
+        error: function() {
+            Swal.fire({
+                icon: 'error',
+                title: 'Error',
+                text: 'Failed to add session',
+                confirmButtonColor: '#800000'
+            });
+        },
+        complete: function() {
+            // Re-enable submit button
+            $('#sessionForm button[type="submit"]').prop('disabled', false).html('<i class="fas fa-save me-1"></i>Save Session');
+        }
+    });
+}
+
+// ============================================
+// PROGRESS RATING SLIDER UPDATE
+// ============================================
+$('#progressRating').on('input', function() {
+    $('#progressRatingValue').text($(this).val());
+});
 
     // ============================================
-    // UPDATE CASE STATUS
-    // ============================================
-    window.updateCaseStatus = function(caseId, status) {
-        Swal.fire({
-            title: 'Update Case Status',
-            text: `Are you sure you want to change status to "${status}"?`,
-            icon: 'question',
-            showCancelButton: true,
-            confirmButtonColor: '#800000',
-            confirmButtonText: 'Yes, Update',
-            cancelButtonText: 'Cancel'
-        }).then((result) => {
-            if (result.isConfirmed) {
-                $.ajax({
-                    url: 'ajax/active_cases/update_case.php',
-                    method: 'POST',
-                    data: {
-                        case_id: caseId,
-                        status: status
-                    },
-                    dataType: 'json',
-                    success: function(response) {
-                        if (response.success) {
-                            Swal.fire({
-                                icon: 'success',
-                                title: 'Success',
-                                text: 'Case status updated successfully',
-                                confirmButtonColor: '#800000'
-                            });
-                            $('#viewCaseModal').modal('hide');
-                            loadCases();
-                        } else {
-                            Swal.fire({
-                                icon: 'error',
-                                title: 'Error',
-                                text: response.message,
-                                confirmButtonColor: '#800000'
-                            });
-                        }
+// UPDATE CASE STATUS (Enhanced with closure_reason)
+// ============================================
+window.updateCaseStatus = function(caseId, status, closureReason = '') {
+    Swal.fire({
+        title: 'Update Case Status',
+        text: `Are you sure you want to change status to "${status}"?`,
+        icon: 'question',
+        showCancelButton: true,
+        confirmButtonColor: '#800000',
+        confirmButtonText: 'Yes, Update',
+        cancelButtonText: 'Cancel'
+    }).then((result) => {
+        if (result.isConfirmed) {
+            $.ajax({
+                url: 'ajax/active_cases/update_case.php',
+                method: 'POST',
+                data: {
+                    case_id: caseId,
+                    status: status,
+                    closure_reason: closureReason // ✅ NEW: Send closure reason
+                },
+                dataType: 'json',
+                success: function(response) {
+                    if (response.success) {
+                        Swal.fire({
+                            icon: 'success',
+                            title: 'Success',
+                            text: 'Case status updated successfully',
+                            confirmButtonColor: '#800000'
+                        });
+                        $('#viewCaseModal').modal('hide');
+                        loadCases();
+                    } else {
+                        Swal.fire({
+                            icon: 'error',
+                            title: 'Error',
+                            text: response.message,
+                            confirmButtonColor: '#800000'
+                        });
                     }
+                }
+            });
+        }
+    });
+};
+
+// ============================================
+// ✅ RESOLVE CASE STATUS (UPDATED)
+// ============================================
+window.resolveCaseStatus = function(caseId) {
+    Swal.fire({
+        title: 'Mark Case as Resolved',
+        html: `
+            <p>Are you sure this case has been successfully resolved?</p>
+            <p class="text-muted small">The student and admin will be notified.</p>
+        `,
+        icon: 'question',
+        showCancelButton: true,
+        confirmButtonColor: '#28a745',
+        cancelButtonColor: '#6c757d',
+        confirmButtonText: '<i class="fas fa-check-circle me-1"></i> Yes, Mark as Resolved',
+        cancelButtonText: 'Cancel'
+    }).then((result) => {
+        if (result.isConfirmed) {
+            $.ajax({
+                url: 'ajax/active_cases/update_case.php',
+                method: 'POST',
+                data: {
+                    case_id: caseId,
+                    status: 'Resolved', // ✅ Changed from 'Closed' to 'Resolved'
+                    closure_reason: 'Case resolved successfully'
+                },
+                dataType: 'json',
+                success: function(response) {
+                    if (response.success) {
+                        Swal.fire({
+                            icon: 'success',
+                            title: 'Case Resolved!',
+                            html: `
+                                <p>Case has been marked as resolved.</p>
+                                <p class="text-muted small">Notifications sent to student and admin.</p>
+                            `,
+                            confirmButtonColor: '#800000'
+                        });
+                        $('#viewCaseModal').modal('hide');
+                        loadCases();
+                    } else {
+                        Swal.fire({
+                            icon: 'error',
+                            title: 'Error',
+                            text: response.message,
+                            confirmButtonColor: '#800000'
+                        });
+                    }
+                },
+                error: function() {
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Error',
+                        text: 'Failed to update case status',
+                        confirmButtonColor: '#800000'
+                    });
+                }
+            });
+        }
+    });
+};
+
+// ============================================
+// ✅ CLOSE CASE WITH REASON (BOOTSTRAP MODAL)
+// ============================================
+window.closeCaseWithReason = function(caseId) {
+    // Store case ID and clear previous reason
+    $('#closeCaseId').val(caseId);
+    $('#closureReasonTextarea').val('');
+    
+    // Show Bootstrap modal
+    $('#closeCaseReasonModal').modal('show');
+};
+
+// Handle confirm button click
+$(document).on('click', '#confirmCloseCase', function() {
+    const caseId = $('#closeCaseId').val();
+    const closureReason = $('#closureReasonTextarea').val().trim();
+    
+    // Validate
+    if (!closureReason) {
+        Swal.fire({
+            icon: 'warning',
+            title: 'Reason Required',
+            text: 'Please provide a reason for closing the case.',
+            confirmButtonColor: '#800000'
+        });
+        $('#closureReasonTextarea').focus();
+        return;
+    }
+    
+    // Hide the modal
+    $('#closeCaseReasonModal').modal('hide');
+    
+    // Show loading
+    Swal.fire({
+        title: 'Closing Case...',
+        html: 'Please wait...',
+        allowOutsideClick: false,
+        showConfirmButton: false,
+        didOpen: () => {
+            Swal.showLoading();
+        }
+    });
+    
+    // Send AJAX request
+    $.ajax({
+        url: 'ajax/active_cases/update_case.php',
+        method: 'POST',
+        data: {
+            case_id: caseId,
+            status: 'Closed',
+            closure_reason: closureReason
+        },
+        dataType: 'json',
+        success: function(response) {
+            if (response.success) {
+                Swal.fire({
+                    icon: 'success',
+                    title: 'Case Closed!',
+                    html: `
+                        <p>The case has been closed successfully.</p>
+                        <p class="text-muted small">Notifications sent to student and admin.</p>
+                    `,
+                    confirmButtonColor: '#800000'
+                });
+                $('#viewCaseModal').modal('hide');
+                loadCases();
+            } else {
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Error',
+                    text: response.message,
+                    confirmButtonColor: '#800000'
                 });
             }
-        });
-    };
+        },
+        error: function() {
+            Swal.fire({
+                icon: 'error',
+                title: 'Error',
+                text: 'Failed to close case. Please try again.',
+                confirmButtonColor: '#800000'
+            });
+        }
+    });
+});
 
     // ============================================
     // HELPER FUNCTIONS
@@ -638,13 +827,14 @@ function renderCaseDetails(data) {
     return badges[severity] || `<span class="badge" style="background: #6c757d !important; color: #ffffff !important; padding: 6px 12px; border-radius: 6px; font-weight: 600;">${severity}</span>`;
 }
 // ============================================
-// GET STATUS BADGE - FIXED VISIBILITY
+// GET STATUS BADGE - WITH RESOLVED STATUS
 // ============================================
 function getStatusBadge(status) {
     const badges = {
         'Active': '<span class="badge badge-active" style="background: #28a745 !important; color: #ffffff !important; padding: 6px 12px; border-radius: 6px; font-weight: 600;">Active</span>',
         'On-hold': '<span class="badge badge-on-hold" style="background: #ffc107 !important; color: #000000 !important; padding: 6px 12px; border-radius: 6px; font-weight: 600;">On-hold</span>',
         'Follow-up Required': '<span class="badge badge-follow-up" style="background: #17a2b8 !important; color: #ffffff !important; padding: 6px 12px; border-radius: 6px; font-weight: 600;">Follow-up Required</span>',
+        'Resolved': '<span class="badge badge-resolved" style="background: #28a745 !important; color: #ffffff !important; padding: 6px 12px; border-radius: 6px; font-weight: 600;">✓ Resolved</span>',
         'Closed': '<span class="badge badge-closed" style="background: #343a40 !important; color: #ffffff !important; padding: 6px 12px; border-radius: 6px; font-weight: 600;">Closed</span>',
         'Referred': '<span class="badge badge-referred" style="background: #6c757d !important; color: #ffffff !important; padding: 6px 12px; border-radius: 6px; font-weight: 600;">Referred</span>'
     };

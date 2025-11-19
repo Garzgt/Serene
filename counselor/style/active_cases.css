@@ -572,3 +572,31 @@
         width: 80px;
     }
 }
+
+/* Close Case Modal Styling */
+#closeCaseReasonModal .modal-header {
+    background: #6c757d !important;
+}
+
+#closureReasonTextarea {
+    border: 2px solid #dee2e6;
+    border-radius: 8px;
+    resize: vertical;
+    min-height: 100px;
+}
+
+#closureReasonTextarea:focus {
+    border-color: #800000;
+    box-shadow: 0 0 0 0.2rem rgba(128, 0, 0, 0.25);
+}
+
+#confirmCloseCase {
+    background: #dc3545;
+    border: none;
+    padding: 10px 20px;
+    font-weight: 600;
+}
+
+#confirmCloseCase:hover {
+    background: #c82333;
+}

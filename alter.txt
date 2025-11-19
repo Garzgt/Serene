@@ -1,0 +1,8 @@
+-- Add 'Resolved' to the status ENUM in tbl_active_cases
+ALTER TABLE tbl_active_cases 
+MODIFY COLUMN status ENUM('Active', 'On-hold', 'Follow-up Required', 'Resolved', 'Closed', 'Referred') DEFAULT 'Active';
+
+
+    -- Add 'On Hold' to the status ENUM in tbl_student_concerns
+    ALTER TABLE tbl_student_concerns 
+    MODIFY COLUMN status ENUM('Pending', 'In Progress', 'On Hold', 'Resolved', 'Closed', 'Cancelled') DEFAULT 'Pending';

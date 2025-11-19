@@ -38,6 +38,7 @@ try {
     // Store in session for future use
     $_SESSION['first_name'] = $counselor['first_name'];
     $_SESSION['last_name'] = $counselor['last_name'];
+    $_SESSION['counselor_id'] = $counselor['counselor_id']; // ✅ ADDED: Store counselor_id in session
 
     $counselor_name = $counselor['first_name'] . ' ' . $counselor['last_name'];
     $counselor_id = $counselor['counselor_id'];
@@ -57,10 +58,8 @@ $active_cases = 0;
 $unread_notifications = 0;
 
 try {
-   
-
     // My Concerns
-    $stmt = $conn->prepare("SELECT COUNT(*) as total FROM tbl_student_concerns WHERE assigned_counselor_id = ? AND status IN ('Pending', 'In Progress')");
+    $stmt = $conn->prepare("SELECT COUNT(*) as total FROM tbl_student_concerns WHERE assigned_counselor_id = ? AND status IN ('Pending', 'In Progress', 'On Hold')");
     $stmt->execute([$counselor_id]);
     $result = $stmt->fetch();
     $my_concerns = $result ? (int)$result['total'] : 0;
@@ -106,8 +105,8 @@ try {
     <!-- Bootstrap Icons -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
     
-    <!-- Font Awesome -->
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
+    <!-- ✅ FIXED: Font Awesome with Integrity Check -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" integrity="sha512-z3gLpd7yknf1YoNbCzqRKc4qyor8gaKU1qmn+CShxbuBusANI9QpRohGBreCFkKxLhei6S9CQXFEbbKuqLg0DA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
     
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -231,8 +230,6 @@ try {
                 <li class="nav-divider">
                     <span>Student Support</span>
                 </li>
-                
-                
                 
                 <li class="nav-item" data-page="student-concerns">
                     <a href="#student-concerns">

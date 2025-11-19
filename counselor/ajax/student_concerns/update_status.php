@@ -25,6 +25,9 @@ if (empty($concern_id)) {
 try {
     $conn->beginTransaction();
 
+    // ✅ DEBUG: Log what status we're trying to update
+    error_log("UPDATE STATUS DEBUG: Concern ID: $concern_id, New Status: '$status'");
+
     // Update status if provided
     if (!empty($status)) {
         $stmt = $conn->prepare("
@@ -34,6 +37,10 @@ try {
             WHERE concern_id = ?
         ");
         $stmt->execute([$status, $concern_id]);
+        
+        // ✅ DEBUG: Check if update was successful
+        $rowsAffected = $stmt->rowCount();
+        error_log("UPDATE STATUS DEBUG: Rows affected: $rowsAffected");
 
         // If resolved, set resolved_at timestamp
         if ($status === 'Resolved') {
@@ -44,6 +51,12 @@ try {
             ");
             $stmt->execute([$concern_id]);
         }
+        
+        // ✅ DEBUG: Verify the status after update
+        $verifyStmt = $conn->prepare("SELECT status FROM tbl_student_concerns WHERE concern_id = ?");
+        $verifyStmt->execute([$concern_id]);
+        $currentStatus = $verifyStmt->fetchColumn();
+        error_log("UPDATE STATUS DEBUG: Status after update: '$currentStatus'");
     }
 
     // Add counselor note if provided
@@ -70,13 +83,16 @@ try {
 
     $conn->commit();
 
+    // ✅ Return the actual status for debugging
     echo json_encode([
         'success' => true,
-        'message' => 'Concern updated successfully'
+        'message' => 'Concern updated successfully',
+        'debug_status' => $currentStatus ?? $status  // Add this for debugging
     ]);
 
 } catch (PDOException $e) {
     $conn->rollBack();
+    error_log("UPDATE STATUS ERROR: " . $e->getMessage());
     echo json_encode([
         'success' => false,
         'message' => 'Database error: ' . $e->getMessage()

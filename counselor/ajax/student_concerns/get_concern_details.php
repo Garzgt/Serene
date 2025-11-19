@@ -27,6 +27,7 @@ try {
             u.first_name,
             u.last_name,
             u.email,
+            u.contact_number,
             s.student_number,
             s.course,
             s.year_level,
