@@ -53,13 +53,9 @@ try {
     $stmt = $conn->query("SELECT COUNT(*) as total FROM tbl_active_cases WHERE status = 'Active'");
     $total_active_cases = $stmt->fetch()['total'];
 
-    
-
     // Pending Appointments
     $stmt = $conn->query("SELECT COUNT(*) as total FROM tbl_appointments WHERE status = 'Pending'");
     $pending_appointments = $stmt->fetch()['total'];
-
-  
 
     // ============================================
     // RECENT ACTIVITIES (Last 5)
@@ -81,8 +77,6 @@ try {
     ");
     $recent_concerns = $stmt->fetchAll();
 
-
-
     // ============================================
     // CONCERNS BY STATUS (For Chart)
     // ============================================
@@ -94,8 +88,6 @@ try {
         GROUP BY status
     ");
     $concerns_by_status = $stmt->fetchAll();
-
-
 
 } catch (PDOException $e) {
     echo '<div class="alert alert-danger">Error loading dashboard data: ' . $e->getMessage() . '</div>';
@@ -110,7 +102,7 @@ try {
     <div class="dashboard-welcome">
         <div>
             <h2>Welcome back, <?= htmlspecialchars($_SESSION['first_name']) ?>! 👋</h2>
-            <p class="text-muted">Here's what's happening with your system today.</p>
+            <p style="color: white; opacity: 0.95;">Here's what's happening with your system today.</p>
         </div>
         <div class="dashboard-date">
             <i class="fas fa-calendar-alt"></i>
@@ -167,8 +159,6 @@ try {
 
     <!-- Alert Cards for Critical Items -->
     <div class="dashboard-alerts">
-       
-
         <?php if ($pending_appointments > 0): ?>
         <div class="alert-card alert-warning-custom">
             <i class="fas fa-calendar-check"></i>
@@ -221,15 +211,13 @@ try {
             </div>
         </div>
 
-       
-
     </div>
 
-    <!-- Charts Row -->
-    <div class="dashboard-charts">
+    <!-- Charts Row with Side Stats -->
+    <div class="dashboard-charts-wrapper">
         
-        <!-- Concerns Status Chart -->
-        <div class="dashboard-card">
+        <!-- LEFT: Concerns Status Chart -->
+        <div class="dashboard-card chart-card">
             <div class="card-header">
                 <h5><i class="fas fa-chart-pie me-2"></i>Concerns by Status</h5>
             </div>
@@ -238,43 +226,85 @@ try {
             </div>
         </div>
 
-       
+        <!-- RIGHT: Quick Stats Vertical Cards -->
+        <div class="dashboard-quick-stats">
+            <div class="quick-stat-card stat-success">
+                <div class="quick-stat-icon">
+                    <i class="fas fa-calendar-check"></i>
+                </div>
+                <div class="quick-stat-content">
+                    <strong><?= $pending_appointments ?></strong>
+                    <span>Pending Appointments</span>
+                </div>
+            </div>
+
+            <div class="quick-stat-card stat-info">
+                <div class="quick-stat-icon">
+                    <i class="fas fa-comment-dots"></i>
+                </div>
+                <div class="quick-stat-content">
+                    <strong><?= $pending_concerns ?></strong>
+                    <span>Pending Concerns</span>
+                </div>
+            </div>
+
+            <div class="quick-stat-card stat-primary">
+                <div class="quick-stat-icon">
+                    <i class="fas fa-folder-open"></i>
+                </div>
+                <div class="quick-stat-content">
+                    <strong><?= $total_active_cases ?></strong>
+                    <span>Active Cases</span>
+                </div>
+            </div>
+        </div>
 
     </div>
-<!-- Quick Stats Footer -->
-<div class="dashboard-footer">
-    <div class="footer-stat">
-        <i class="fas fa-calendar-check text-success"></i>
-        <div>
-            <strong><?= $pending_appointments ?></strong>
-            <span>Pending Appointments</span>
-        </div>
-    </div>
-    <div class="footer-stat">
-        <i class="fas fa-comment-dots text-info"></i>
-        <div>
-            <strong><?= $pending_concerns ?></strong>
-            <span>Pending Concerns</span>
-        </div>
-    </div>
-    <div class="footer-stat">
-        <i class="fas fa-folder-open text-primary"></i>
-        <div>
-            <strong><?= $total_active_cases ?></strong>
-            <span>Active Cases</span>
-        </div>
-    </div>
-</div>
 
 </div>
+
+<!-- ============================================
+     SCRIPTS AND DATA
+     ============================================ -->
 
 <!-- Pass data to JavaScript -->
 <script>
-// Chart Data
+console.log('🔍 DEBUG: Dashboard PHP loaded');
+console.log('📊 Concerns data:', <?= json_encode($concerns_by_status) ?>);
+
+// Make data globally available
 const concernsStatusData = <?= json_encode($concerns_by_status) ?>;
+
+// Debug: Check if jQuery is loaded
+if (typeof jQuery === 'undefined') {
+    console.error('❌ jQuery is NOT loaded!');
+} else {
+    console.log('✅ jQuery loaded:', jQuery.fn.jquery);
+}
 </script>
 
-<!-- Load Dashboard JS -->
+<!-- Load Dashboard CSS -->
 <link rel="stylesheet" href="style/dashboard.css">
+
+<!-- Load Chart.js FIRST (Critical for chart rendering) -->
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script>
+// Debug: Check if Chart.js loaded successfully
+if (typeof Chart === 'undefined') {
+    console.error('❌ Chart.js FAILED to load from CDN!');
+} else {
+    console.log('✅ Chart.js loaded successfully:', Chart.version);
+}
+</script>
+
+<!-- Load Dashboard JavaScript AFTER Chart.js -->
 <script src="script/dashboard.js"></script>
+
+<!-- Debug: Verify all scripts loaded -->
+<script>
+console.log('🔍 DEBUG: Script loading order check:');
+console.log('  - jQuery:', typeof jQuery !== 'undefined' ? '✅' : '❌');
+console.log('  - Chart.js:', typeof Chart !== 'undefined' ? '✅' : '❌');
+console.log('  - Canvas element:', document.getElementById('concernsStatusChart') ? '✅' : '❌');
+console.log('  - Concerns data:', typeof concernsStatusData !== 'undefined' ? '✅ (' + concernsStatusData.length + ' items)' : '❌');
+</script>

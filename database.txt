@@ -128,7 +128,7 @@ CREATE TABLE tbl_student_concerns (
     description TEXT NOT NULL,
     urgency ENUM('Low', 'Medium', 'High', 'Critical') DEFAULT 'Low',
     preferred_response ENUM('Chat', 'Call', 'Face-to-face', 'Email') DEFAULT 'Face-to-face',
-    status ENUM('Pending', 'In Progress', 'Resolved', 'Closed', 'Cancelled') DEFAULT 'Pending',
+    status ENUM('Pending', 'In Progress', 'On Hold', 'Resolved', 'Closed', 'Cancelled') DEFAULT 'Pending',
     priority TINYINT DEFAULT 0,
     counselor_notes TEXT DEFAULT NULL,             -- Private notes for counselor only
     student_notes TEXT DEFAULT NULL,               -- ✅ NEW COLUMN - Notes visible to student
